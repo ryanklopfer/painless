@@ -151,3 +151,38 @@ Next step once this design is approved: commit it to `docs/specs/`, then write t
 
 ## Left to the builder
 Exact action versions, Prettier options, label colors, template wording, ADR prose, `.gitkeep` vs README stubs.
+
+## Amendment 1 (2026-12-01): Pebble design layer
+
+The founder picked **Pebble** as the design and approved this amendment the same day. It moves "theme tokens" from the non-goals into PR 2. Building Pebble's 11 components stays a non-goal: each one is a later job.
+
+**Source of truth: the design system, flowing into the repo** (founder's pick; the alternatives were repo → design system via `/design-sync`, or a hand-copied theme file). The claude.ai design system https://claude.ai/artifact/UfP53tWM2X9Fr2wFKrbezp is where tokens are designed. The repo keeps an exact copy and generates code from it:
+
+```
+design/
+├── tokens.json         # byte-for-byte copy of the design system's project/tokens.json
+└── README.md           # source link, synced version, how to resync
+scripts/sync-tokens.js  # design/tokens.json → src/theme/tokens.ts (`--check` = fail on drift)
+src/theme/
+├── tokens.ts           # GENERATED, never edited by hand
+└── index.ts            # re-exports tokens + hand-written helpers (painRamp)
+```
+
+- **Names:** Pebble's token names in camelCase. The family prefix is dropped for space, radius, shadow and size: `ink-muted` → `colors.inkMuted`, `space-4` → `space[4]`, `radius-pill` → `radius.pill`, `shadow-card` → `shadow.card`, `size-control-lg` → `size.controlLg`. Text styles go under `type` (`type.bodySm`).
+- **Conversion for React Native:**
+  - Lengths in `px` become numbers, and `letterSpacing` in `em` becomes px.
+  - Colour aliases like `{mint-200}` are resolved.
+  - Shadows stay CSS strings for React Native's `boxShadow`.
+  - Each `fontWeight` maps to its Nunito face (`900` → `Nunito_900Black`).
+  - Anything the generator can't convert stops it with an error rather than being dropped.
+- **Checks:** `npm run tokens:check` is part of `npm run check` and CI. A test fails if any colour falls in the red hue band.
+- **Font:** Nunito, through `@expo-google-fonts/nunito` (weights 500, 600, 700, 800, 900), loaded at runtime in the root layout while the splash screen stays up. That works in Expo Go and on web.
+- **Mascot:** both images come from the design system's asset store:
+  - The cutout becomes `assets/images/mascot.png`: the splash image on `ground` and the home screen.
+  - The original (512×512, on white) becomes the app icon and favicon. Higher-resolution store icons are left for the EAS job.
+- **Placeholder home screen:** the mascot, the "PainLess" wordmark in `type.display` and the tagline, on `colors.ground`.
+- **Docs:**
+  - ADR 0004 records the decision.
+  - AGENTS.md: the style example uses Pebble names; UI rules point to the design system README instead of repeating it; Structure lists `design/` and `src/theme/`; Commands lists `tokens:sync` and `tokens:check`; Never adds "edit `src/theme/tokens.ts` or `design/tokens.json` by hand".
+  - The walkthrough's question 1 is marked answered (Pebble; its tab bar is Today, Plan, Progress, You).
+- **Known limit:** CI catches drift between `design/tokens.json` and the generated theme, but not between the design system and `design/tokens.json`. Resyncing is a deliberate step: a session copies the file and opens a PR.
