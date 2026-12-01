@@ -22,11 +22,15 @@ The design has to handle six forces:
 - **Accounts:** every install signs in anonymously at first launch. After the first completed session, the user is asked to save their progress by linking Sign in with Apple (iOS), Google or an email code. Linking keeps the same user id. No passwords, no SMS.
 - **Offline:** the phone keeps the working copy in SQLite (`expo-sqlite`) and syncs through the Supabase API:
   - an outbox of client-id upserts going up;
-  - pulls by a server-set `updated_at` cursor coming down;
-  - soft deletes;
+  - pulls by a server-set `(updated_at, id)` cursor coming down;
+  - server-stamped soft deletes that spread from parents to children;
   - last write wins.
-- **Data model:** normalised user tables in `public`, with append-only history for consents, safety screens and plan adjustments. Each plan adjustment stores its reason and a copy of its inputs. Exercise and program content ships in the app and is referenced by slug.
-- **Access:** RLS on every table, owner-only (`user_id = auth.uid()`). No client hard deletes. Nothing for the `anon` role. Composite foreign keys keep child rows on their owner's parents.
+- **Data model:** normalised user tables in `public`, with append-only history for consents, safety screens and plan adjustments. Each plan adjustment stores its reason and a copy of its inputs, and survives the deletion of the workout it came from. Exercise and program content ships in the app and is referenced by slug.
+- **Access:**
+  - RLS on every table, owner-only (`user_id = auth.uid()`).
+  - Exact grants: no client deletes, nothing for the `anon` role.
+  - A database-enforced consent gate on every health table.
+  - Composite foreign keys keep child rows on their owner's parents.
 - **Keys:** the publishable key goes in app config as `EXPO_PUBLIC_…`. The secret key never leaves the Supabase dashboard.
 - **Migrations:** Supabase CLI migrations in `supabase/` at the repo root, tested in CI with pgTAP against local Postgres, and pushed to the hosted projects by the founder.
 - **Privacy:**
