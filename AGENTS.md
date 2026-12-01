@@ -12,6 +12,14 @@ PainLess is an auto-regulating therapeutic strength-training app for iOS and And
 - **Research:** [docs/research/](docs/research/README.md). **Feature reference:** [docs/reference/walkthrough/](docs/reference/walkthrough/README.md).
 - **Decisions and specs:** [docs/decisions/](docs/decisions/README.md), [docs/specs/](docs/specs/).
 
+### Expo has changed: don't trust your training data
+
+Expo ships breaking changes in every SDK release. APIs you remember are likely renamed, moved or removed. Before writing any code that touches an Expo, EAS or React Native API:
+
+1. Read the major version of the `expo` package in `package.json` (SDK 58 today).
+2. Fetch the matching versioned docs: `https://docs.expo.dev/versions/v<major>.0.0/`.
+3. For anything else, fetch https://docs.expo.dev/llms.txt, an index of all Expo docs with corrections to common LLM misconceptions, and follow its links. Never answer from memory.
+
 ## Commands
 
 ```bash
@@ -22,8 +30,12 @@ npm test -- <path>         # one test file
 npm run test:coverage      # tests with coverage (what CI runs)
 npm run format             # fix formatting
 npx expo install <pkg>     # the ONLY way to add a package (-- --save-dev for dev tools)
+npx expo install --fix     # fix SDK-incompatible package versions
+npx expo-doctor            # diagnose dependency and config issues
 CI=1 EXPO_OFFLINE=1 npx expo start --web --port 8081   # web preview in a cloud session
 ```
+
+- **Building with EAS** (`eas build`, `eas submit`, `eas update`) happens in Expo's cloud, from the founder's computer or EAS Workflows, never from a Claude cloud session. Run it as `npx eas-cli@latest <command>`. Docs: https://docs.expo.dev/eas/index.md
 
 - **`EXPO_OFFLINE=1`:** Claude cloud sessions can't reach `api.expo.dev`, so the Expo CLI must run offline there. Never run `eas` from a cloud session.
 - **Seeing a change work:** follow [.claude/skills/verify/SKILL.md](.claude/skills/verify/SKILL.md) (web build + Playwright screenshot).
@@ -53,6 +65,16 @@ Single Expo app at the repo root (see [ADR 0001](docs/decisions/0001-single-app-
 | `scripts/` | Repo scripts run with `node scripts/<name>.js` (none yet) |
 | `docs/` | `research/`, `reference/`, `specs/` (PRD and designs), `decisions/` (ADRs) |
 | `.github/` | CI, PR and issue templates, Dependabot, ruleset JSON |
+
+### Routing
+
+Use **Expo Router** for all navigation. Import `Link`, `router` and `useLocalSearchParams` from `expo-router`. A route file only reads params and renders its screen from `src/screens/`. Docs: https://docs.expo.dev/router/introduction.md
+
+### Native code
+
+- `ios/` and `android/` don't exist: they are generated (Continuous Native Generation). Configure native behavior in `app.json` and config plugins.
+- Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build.
+- Prefer Expo's own modules over third-party libraries. Check your available skills before adding a dependency. Docs: https://docs.expo.dev/versions/latest/index.md
 
 ## Code style
 
