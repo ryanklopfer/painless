@@ -1,0 +1,9 @@
+# npm is deliberately absent: Expo packages must be upgraded together with
+# `npx expo install --fix`. npm gets Dependabot alerts and security updates only
+# (repo setting), not version-update PRs.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
