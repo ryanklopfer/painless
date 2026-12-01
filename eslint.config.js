@@ -6,5 +6,5 @@ const prettierConfig = require('eslint-config-prettier/flat');
 module.exports = defineConfig([
   expoConfig,
   prettierConfig,
-  { ignores: ['dist/*', 'docs/*', 'coverage/*'] },
+  { ignores: ['dist/*', 'docs/*', 'coverage/*', '.superpowers/*'] },
 ]);
