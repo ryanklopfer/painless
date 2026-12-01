@@ -8,6 +8,7 @@ PainLess is an auto-regulating therapeutic strength-training app for iOS and And
 
 - **Brand:** always write "PainLess" (capital P and L). Font is Nunito; the palette is sage/teal from the mascot. **No red anywhere in the UI.**
 - **Design system (the Pebble theme; build all UI from it):** https://claude.ai/artifact/UfP53tWM2X9Fr2wFKrbezp
+- **UI rules live in the design system's README:** colour roles, pain shown by size and depth (never by hue), type roles, spacing, one primary button per screen, mascot use and copy tone. Read it before building any screen, and rebuild its 11 components (Button, PainScale, NarratorCard and the rest) natively with `@/theme` tokens. The tab bar is Today, Plan, Progress and You. See [ADR 0004](docs/decisions/0004-pebble-design-system.md).
 - **Theme directions canvas (Pebble picked 2026-12-01; Instrument and Lamplight are unused alternatives):** https://claude.ai/artifact/5i62a5wfq1xsw5HkiXzuUd
 - **Research:** [docs/research/](docs/research/README.md). **Feature reference:** [docs/reference/walkthrough/](docs/reference/walkthrough/README.md).
 - **Decisions and specs:** [docs/decisions/](docs/decisions/README.md), [docs/specs/](docs/specs/).
@@ -29,6 +30,8 @@ npm run check              # typecheck + lint + format check + tests — run bef
 npm test -- <path>         # one test file
 npm run test:coverage      # tests with coverage (what CI runs)
 npm run format             # fix formatting
+npm run tokens:sync        # regenerate src/theme/tokens.ts from design/tokens.json
+npm run tokens:check       # fail if the generated theme drifted (part of npm run check)
 npx expo install <pkg>     # the ONLY way to add a package (-- --save-dev for dev tools)
 npx expo install --fix     # fix SDK-incompatible package versions
 npx expo-doctor            # diagnose dependency and config issues
@@ -43,7 +46,7 @@ CI=1 EXPO_OFFLINE=1 npx expo start --web --port 8081   # web preview in a cloud 
 
 ## Testing
 
-- **Framework:** Jest with the `jest-expo` preset; React Native Testing Library for components.
+- **Framework:** Jest with the `jest-expo` preset; React Native Testing Library (v14) for components. In v14 `render` is async: write `await render(<Home />)` inside an `async` test.
 - **Where:** next to the file under test, as `name.test.ts` or `name.test.tsx`. No `__tests__/` folders.
 - **Engine:** every rule in `src/engine/` has tests, including edge cases (pain exactly at a threshold, missing check-ins, first session). Coverage on `src/engine/**` must stay at or above 90% lines and branches. The threshold is switched on in `package.json` by the PR that adds the first engine file.
 - **What to test:** behavior a user would notice, not layout or styling.
@@ -53,18 +56,20 @@ CI=1 EXPO_OFFLINE=1 npx expo start --web --port 8081   # web preview in a cloud 
 
 Single Expo app at the repo root (see [ADR 0001](docs/decisions/0001-single-app-at-root.md)).
 
-| Path                               | What goes there                                                                                                     |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `src/app/`                         | Expo Router routes **only**. Every file is a screen; `_layout.tsx` defines navigators                               |
-| `src/screens/`                     | Screen bodies that routes render, with their private sub-components                                                 |
-| `src/components/`                  | Shared UI (button, card, pain meter). Kebab-case files, one named export each                                       |
-| `src/engine/`                      | Autoregulation rules (pain, effort, readiness, progression). Plain TypeScript; **no React or React Native imports** |
-| `src/hooks/`, `src/utils/`         | Reusable hooks; standalone helpers                                                                                  |
-| `src/theme.ts`, `src/constants.ts` | Design tokens; app constants                                                                                        |
-| `assets/`                          | Icons, splash, mascot, fonts                                                                                        |
-| `scripts/`                         | Repo scripts run with `node scripts/<name>.js` (none yet)                                                           |
-| `docs/`                            | `research/`, `reference/`, `specs/` (PRD and designs), `decisions/` (ADRs)                                          |
-| `.github/`                         | CI, PR and issue templates, Dependabot, ruleset JSON                                                                |
+| Path                       | What goes there                                                                                                                  |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `src/app/`                 | Expo Router routes **only**. Every file is a screen; `_layout.tsx` defines navigators                                            |
+| `src/screens/`             | Screen bodies that routes render, with their private sub-components                                                              |
+| `src/components/`          | Shared UI (button, card, pain meter). Kebab-case files, one named export each                                                    |
+| `src/engine/`              | Autoregulation rules (pain, effort, readiness, progression). Plain TypeScript; **no React or React Native imports**              |
+| `src/hooks/`, `src/utils/` | Reusable hooks; standalone helpers                                                                                               |
+| `src/theme/`               | `tokens.ts` is GENERATED from `design/tokens.json` (never edit it); `index.ts` re-exports it and adds helpers such as `painRamp` |
+| `src/constants.ts`         | App constants (name, tagline)                                                                                                    |
+| `design/`                  | `tokens.json`, a byte-exact copy of the design system's tokens, and a README on how to resync it                                 |
+| `assets/`                  | Icons, splash, mascot, fonts                                                                                                     |
+| `scripts/`                 | Repo scripts run with `node scripts/<name>.js` (none yet)                                                                        |
+| `docs/`                    | `research/`, `reference/`, `specs/` (PRD and designs), `decisions/` (ADRs)                                                       |
+| `.github/`                 | CI, PR and issue templates, Dependabot, ruleset JSON                                                                             |
 
 ### Routing
 
@@ -78,13 +83,13 @@ Use **Expo Router** for all navigation. Import `Link`, `router` and `useLocalSea
 
 ## Code style
 
-TypeScript, strict. Kebab-case file names, named exports, `@/` imports, colors and spacing from `@/theme` (never hex literals in components), and `StyleSheet.create` at the bottom of the file:
+TypeScript, strict. Kebab-case file names, named exports, `@/` imports, and `StyleSheet.create` at the bottom of the file. Colours, type, spacing, radii, shadows and sizes come from `@/theme`, never as literals in components. Token names are Pebble's in camelCase: `ink-muted` → `colors.inkMuted`, `space-4` → `space[4]`, `radius-pill` → `radius.pill`, `body-sm` → `type.bodySm`.
 
 ```tsx
 // src/components/pain-chip.tsx
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, spacing } from '@/theme';
+import { colors, radius, space, type } from '@/theme';
 
 type PainChipProps = { score: number };
 
@@ -99,10 +104,10 @@ export function PainChip({ score }: PainChipProps) {
 const styles = StyleSheet.create({
   chip: {
     backgroundColor: colors.surface,
-    padding: spacing.sm,
-    borderRadius: spacing.sm,
+    padding: space[3],
+    borderRadius: radius.md,
   },
-  label: { color: colors.text },
+  label: { ...type.label, color: colors.ink },
 });
 ```
 
@@ -145,3 +150,4 @@ Prettier formats everything (`npm run format`); ESLint uses `eslint-config-expo`
 - Edit `node_modules/`.
 - Use red in UI.
 - Put non-route files in `src/app/`.
+- Edit `src/theme/tokens.ts` or `design/tokens.json` by hand. Change tokens in the design system, then resync (see `design/README.md`).
