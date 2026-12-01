@@ -26,21 +26,22 @@ Expo ships breaking changes in every SDK release. APIs you remember are likely r
 ```bash
 npm ci                     # install exactly what package-lock.json says
 npm start                  # Expo dev server
-npm run check              # typecheck + lint + format check + tests — run before every commit
+npm run check              # typecheck + lint + format check + tokens check + tests — run before every commit
 npm test -- <path>         # one test file
 npm run test:coverage      # tests with coverage (what CI runs)
 npm run format             # fix formatting
 npm run tokens:sync        # regenerate src/theme/tokens.ts from design/tokens.json
 npm run tokens:check       # fail if the generated theme drifted (part of npm run check)
 npx expo install <pkg>     # the ONLY way to add a package (-- --save-dev for dev tools)
-npx expo install --fix     # fix SDK-incompatible package versions
-npx expo-doctor            # diagnose dependency and config issues
+npx expo install --fix     # fix SDK-incompatible package versions (needs api.expo.dev)
+npx expo-doctor            # diagnose dependency and config issues (needs api.expo.dev)
 CI=1 EXPO_OFFLINE=1 npx expo start --web --port 8081   # web preview in a cloud session
 ```
 
-- **Building with EAS** (`eas build`, `eas submit`, `eas update`) happens in Expo's cloud, from the founder's computer or EAS Workflows, never from a Claude cloud session. Run it as `npx eas-cli@latest <command>`. Docs: https://docs.expo.dev/eas/index.md
+- **Building with EAS** (`eas build`, `eas submit`, `eas update`) happens in Expo's cloud, from the founder's computer or EAS Workflows, never from a Claude cloud session. Run it as `npx eas-cli@latest <command>`; any `eas` command is Ask first (see Boundaries). Docs: https://docs.expo.dev/eas/index.md
 
 - **`EXPO_OFFLINE=1`:** Claude cloud sessions can't reach `api.expo.dev`, so the Expo CLI must run offline there. Never run `eas` from a cloud session.
+- **`expo-doctor` and `expo install --fix` need `api.expo.dev`,** so they only run in CI and on the founder's computer, not in a cloud session. If CI's `expo-doctor` fails on code nobody changed, Expo has published newer SDK 58 patches: bump the listed packages to the versions it names in `package.json`, run `npm install`, and open a `chore(deps)` PR.
 - **Seeing a change work:** follow [.claude/skills/verify/SKILL.md](.claude/skills/verify/SKILL.md) (web build + Playwright screenshot).
 - CI also runs `npx expo-doctor` and a web export. If you touched `src/engine/`, run `npm run test:coverage` before opening the PR.
 
@@ -67,7 +68,7 @@ Single Expo app at the repo root (see [ADR 0001](docs/decisions/0001-single-app-
 | `src/constants.ts`         | App constants (name, tagline)                                                                                                    |
 | `design/`                  | `tokens.json`, a byte-exact copy of the design system's tokens, and a README on how to resync it                                 |
 | `assets/`                  | Icons, splash, mascot, fonts                                                                                                     |
-| `scripts/`                 | Repo scripts run with `node scripts/<name>.js` (none yet)                                                                        |
+| `scripts/`                 | Repo scripts run with `node scripts/<name>.js`, e.g. `sync-tokens.js` (behind `npm run tokens:sync`)                             |
 | `docs/`                    | `research/`, `reference/`, `specs/` (PRD and designs), `decisions/` (ADRs)                                                       |
 | `.github/`                 | CI, PR and issue templates, Dependabot, ruleset JSON                                                                             |
 
@@ -83,7 +84,7 @@ Use **Expo Router** for all navigation. Import `Link`, `router` and `useLocalSea
 
 ## Code style
 
-TypeScript, strict. Kebab-case file names, named exports, `@/` imports, and `StyleSheet.create` at the bottom of the file. Colours, type, spacing, radii, shadows and sizes come from `@/theme`, never as literals in components. Token names are Pebble's in camelCase: `ink-muted` → `colors.inkMuted`, `space-4` → `space[4]`, `radius-pill` → `radius.pill`, `body-sm` → `type.bodySm`.
+TypeScript, strict. Kebab-case file names, named exports, `@/` imports, and `StyleSheet.create` at the bottom of the file. Colours, type, spacing, radii, shadows and sizes come from `@/theme`, never as literals in components. The one exception is a dimension with no token (such as an image's width and height): write it as a literal with a short comment. Token names are Pebble's in camelCase: `ink-muted` → `colors.inkMuted`, `space-4` → `space[4]`, `radius-pill` → `radius.pill`, `body-sm` → `type.bodySm`.
 
 ```tsx
 // src/components/pain-chip.tsx
@@ -105,7 +106,7 @@ const styles = StyleSheet.create({
   chip: {
     backgroundColor: colors.surface,
     padding: space[3],
-    borderRadius: radius.md,
+    borderRadius: radius.pill,
   },
   label: { ...type.label, color: colors.ink },
 });

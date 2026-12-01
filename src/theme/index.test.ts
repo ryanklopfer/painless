@@ -21,10 +21,10 @@ function hueAndSaturation(hex: string) {
   return { hue, saturation };
 }
 
-/** Red band: hue in [350°, 360°] ∪ [0°, 10°] with saturation above 0.35. */
+/** Red band: hue in [340°, 360°] ∪ [0°, 10°] with saturation above 0.35 (catches crimson and cherry). */
 function isRed(hex: string) {
   const { hue, saturation } = hueAndSaturation(hex);
-  return saturation > 0.35 && (hue >= 350 || hue <= 10);
+  return saturation > 0.35 && (hue >= 340 || hue <= 10);
 }
 
 describe('painRamp', () => {
@@ -47,6 +47,8 @@ describe('no red in the theme', () => {
   test('the guard flags red and passes warm non-reds', () => {
     expect(isRed('#FF0000')).toBe(true);
     expect(isRed('#CC3333')).toBe(true);
+    expect(isRed('#DC143C')).toBe(true); // crimson, about 348°
+    expect(isRed('#D2042D')).toBe(true); // cherry, about 347°
     expect(isRed('#FDA185')).toBe(false); // coral-400, about 14°
     expect(isRed('#F3E9E9')).toBe(false); // red hue, too grey to read as red
   });

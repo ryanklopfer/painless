@@ -183,8 +183,71 @@ function formatExport(name, entries) {
   return [`export const ${name} = {`, ...lines, '} as const;'].join('\n');
 }
 
+/** Throws if `object` has a key outside `allowed`, so nothing is dropped silently. */
+function assertKeys(object, allowed, where) {
+  for (const key of Object.keys(object)) {
+    if (!allowed.includes(key)) {
+      throw new Error(
+        `unknown key "${key}" in ${where}: teach scripts/sync-tokens.js to convert it`,
+      );
+    }
+  }
+}
+
+const TOKEN_KEYS = ['name', 'value', 'usage'];
+const STYLE_KEYS = [
+  'name',
+  'fontSize',
+  'lineHeight',
+  'fontWeight',
+  'letterSpacing',
+  'sample',
+  'usage',
+];
+
+/** Checks every level of tokens.json against the fields this generator knows. */
+function assertKnownShape(tokens) {
+  assertKeys(
+    tokens,
+    ['name', 'version', 'color', 'type', 'spacing', 'radius', 'shadow', 'size'],
+    'tokens.json',
+  );
+  assertKeys(tokens.color, ['note', 'themes', 'tokens'], 'color');
+  if (tokens.color.themes.length !== 1) {
+    throw new Error(
+      `expected one colour theme, found ${tokens.color.themes.length}: the app has no theme switching yet`,
+    );
+  }
+  for (const token of tokens.color.tokens) {
+    assertKeys(token, TOKEN_KEYS, `colour token "${token.name}"`);
+  }
+  for (const family of ['spacing', 'radius', 'shadow', 'size']) {
+    assertKeys(tokens[family], ['note', 'tokens'], family);
+    for (const token of tokens[family].tokens) {
+      assertKeys(token, TOKEN_KEYS, `${family} token "${token.name}"`);
+    }
+  }
+  assertKeys(tokens.type, ['note', 'fonts', 'families', 'groups'], 'type');
+  if (tokens.type.fonts.length > 0) {
+    throw new Error(
+      'type.fonts lists font files: the app loads Nunito from @expo-google-fonts, so add new faces there and to FONT_FACES',
+    );
+  }
+  for (const group of tokens.type.groups) {
+    assertKeys(
+      group,
+      ['name', 'family', 'styles'],
+      `type group "${group.name}"`,
+    );
+    for (const style of group.styles) {
+      assertKeys(style, STYLE_KEYS, `type style "${style.name}"`);
+    }
+  }
+}
+
 /** Pure: the full text of src/theme/tokens.ts for the given tokens object. */
 function buildThemeSource(tokens) {
+  assertKnownShape(tokens);
   const sections = [
     formatExport('colors', resolveColors(tokens.color.tokens)),
     formatExport('space', lengths(tokens.spacing.tokens, 'space')),

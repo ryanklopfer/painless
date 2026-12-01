@@ -244,6 +244,45 @@ describe('buildThemeSource stops on tokens it cannot convert', () => {
   });
 });
 
+describe('buildThemeSource refuses fields it would otherwise drop', () => {
+  test('a new top-level section', () => {
+    const input = tokensWith((t) => {
+      t.opacity = { tokens: [{ name: 'opacity-50', value: '0.5' }] };
+    });
+    expect(() => buildThemeSource(input)).toThrow(/unknown key "opacity"/);
+  });
+
+  test('an unknown field on a text style', () => {
+    const input = tokensWith((t) => {
+      t.type.groups[0].styles[0].textTransform = 'uppercase';
+    });
+    expect(() => buildThemeSource(input)).toThrow(
+      /unknown key "textTransform" in type style "display"/,
+    );
+  });
+
+  test('a bundled font file', () => {
+    const input = tokensWith((t) => {
+      t.type.fonts = [{ family: 'Nunito', file: 'fonts/Nunito.woff2' }];
+    });
+    expect(() => buildThemeSource(input)).toThrow(/type\.fonts/);
+  });
+
+  test('a second colour theme', () => {
+    const input = tokensWith((t) => {
+      t.color.themes.push({ id: 'dark', name: 'Dark' });
+    });
+    expect(() => buildThemeSource(input)).toThrow(/one colour theme/);
+  });
+
+  test('an unknown field on a token', () => {
+    const input = tokensWith((t) => {
+      t.color.tokens[0].dark = '#000000';
+    });
+    expect(() => buildThemeSource(input)).toThrow(/unknown key "dark"/);
+  });
+});
+
 describe('the command line', () => {
   let dir;
   const script = () => path.join(dir, 'scripts', 'sync-tokens.js');
