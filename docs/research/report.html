@@ -76,6 +76,19 @@ tbody th{font-weight:700;width:18%}
 .list li{margin:0 0 10px}
 .list li b{display:block}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.swot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.q{border-radius:16px;padding:18px 20px;border:1px solid var(--line);background:var(--card)}
+.q h3{display:flex;align-items:center;gap:8px;font-size:19px;margin-bottom:10px}
+.q .d{width:12px;height:12px;border-radius:50%;flex:none}
+.q-s{background:var(--mint);border-color:transparent}
+.q-o{background:color-mix(in srgb,var(--sage) 30%,var(--card));border-color:transparent}
+.q .list li{margin-bottom:7px}
+.q .list li b{display:inline}
+.threats .li{display:block;font-size:13px;font-weight:700;color:var(--muted)}
+.mt{margin-top:32px}
+.tows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tows p{margin:6px 0 0}
+@media(max-width:700px){.swot,.tows{grid-template-columns:minmax(0,1fr)}}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 20px}
 .tab{font:inherit;font-weight:800;font-size:15px;border-radius:999px;border:1.5px solid var(--teal6);background:transparent;color:var(--ink);padding:9px 18px;min-height:44px;cursor:pointer}
 .tab[aria-selected=true]{background:var(--teal6);color:var(--onteal)}
@@ -245,14 +258,68 @@ footer p{margin:0 0 8px;max-width:80ch}
   </div>
 </section>
 
-<section class="band" id="teardowns">
+<section class="band" id="swot-at-a-glance">
   <div class="wrap">
-    <h2>Full teardowns</h2>
-    <p class="sub">Each covers the onboarding screen by screen, core workflows with diagrams, and a PRD worked backwards from the product. Tags: <span class="ev ev-o">O</span> observed, <span class="ev ev-r">R</span> reported, <span class="ev ev-i">I</span> inferred. Source numbers link to the list at the end of each tab.</p>
-    <div class="tabs" role="tablist" aria-label="Competitor teardowns">
+    <h2>PainLess SWOT: a strong position, nothing proven yet</h2>
+    <p class="sub">PainLess is pre-launch, so its strengths and weaknesses describe the concept, brand and research that exist today. Items resting on assumptions are flagged in the full SWOT tab below.</p>
+    <div class="swot">
+      <div class="q q-s"><h3><span class="d" style="background:var(--teal6)"></span>Strengths</h3><ul class="list">
+        <li>A position no major rival holds: load adapts per set to effort <b>and</b> pain</li>
+        <li>Answers documented complaints about all three rivals</li>
+        <li>A calm, pain-aware brand already designed (no red, pain as "4/10")</li>
+        <li>Lean consumer model: no employer gate, no care-team payroll</li>
+        <li>Core rule backed by an RCT and already taught in rivals' own content</li></ul></div>
+      <div class="q q-w"><h3><span class="d" style="background:var(--muted)"></span>Weaknesses</h3><ul class="list">
+        <li>Pre-product: no engine, users or data</li>
+        <li>No outcomes evidence yet</li>
+        <li>Clinical sign-off not confirmed (assumption)</li>
+        <li>No audience or distribution yet (assumption)</li>
+        <li>Relies on self-reported effort and pain</li>
+        <li>Regulatory stance undecided; thin content library</li></ul></div>
+      <div class="q q-o"><h3><span class="d" style="background:var(--sage4)"></span>Opportunities</h3><ul class="list">
+        <li>No major rival feeds per-set pain into the dose</li>
+        <li>Users between and after care: ~96% of Hinge-eligible people never enroll</li>
+        <li>Trust: both consumer rivals draw billing complaints</li>
+        <li>People already pay $200–350 a year</li>
+        <li>Clinicians want home-program tools</li>
+        <li>A graduation path from rehab to real strength</li></ul></div>
+      <div class="q q-t"><h3><span class="d" style="background:var(--coral)"></span>Threats</h3><ul class="list threats">
+        <li>Incumbents bolt on pain input <span class="li">Likely M–H · Impact high</span></li>
+        <li>Small apps converging on the idea <span class="li">Already happening · Impact medium</span></li>
+        <li>Medical-device rules <span class="li">Likely medium · Impact high</span></li>
+        <li>Safety and liability <span class="li">Likely low–medium · Impact high</span></li>
+        <li>Hinge is $0 to covered users <span class="li">Likely high · Impact medium</span></li>
+        <li>Home-exercise adherence decays <span class="li">Likely high · Impact medium</span></li></ul></div>
+    </div>
+    <h3 class="mt">Moves that follow (TOWS)</h3>
+    <div class="tows">
+      <div class="box"><b>Use strengths on opportunities</b><p>Lead with the pain and effort loop for "after rehab" users. One trial rule for every plan, value before the paywall. Show the progression rule and its evidence in the app.</p></div>
+      <div class="box"><b>Use strengths against threats</b><p>Ship pain scale, 24 h re-check, flare mode and explanations as one system, not a single flag. Clinician-reviewed safety screen. Serve the uncovered, not Hinge's members.</p></div>
+      <div class="box"><b>Fix weaknesses with opportunities</b><p>Recruit clinical advisors. Pilot with PT clinics as a home-program tool. Collect validated pain and function scores from day one. Teach the effort scale gradually.</p></div>
+      <div class="box"><b>Limit weaknesses facing threats</b><p>Early regulatory advice and wellness-appropriate claims. Start narrow: a few body regions done deeply. Retention that doesn't need humans.</p></div>
+    </div>
+    <h3 class="mt">Small apps already doing a slice</h3>
+    <p class="sub">Checked on the App Store on 1 Dec 2026. All are tiny, but they show the basic idea is easy to copy, so PainLess's edge has to be depth and trust.</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>App</th><th>What overlaps</th><th>Scale</th><th>What it lacks</th></tr></thead>
+      <tbody>
+        <tr><th>Repsense</th><td data-l="What overlaps">Each set logged Easy, Controlled, Hard or Pain; load backs off on pain; deloads from data</td><td data-l="Scale">$5.99 one-off; too few ratings to show</td><td data-l="What it lacks">Binary pain flag; no 24 h check or safety screen; lifters only</td></tr>
+        <tr><th>PRISM</th><td data-l="What overlaps">Knee exercises adjust to pain and difficulty feedback</td><td data-l="Scale">27 ratings</td><td data-l="What it lacks">Knee only; no equipment, so no load</td></tr>
+        <tr><th>FlexPath</th><td data-l="What overlaps">Effort (RPE) and pain notes generate the next session; PT clinic partners</td><td data-l="Scale">5 ratings</td><td data-l="What it lacks">Pain as notes, not a dosing scale</td></tr>
+        <tr><th>RehabFlow</th><td data-l="What overlaps">Pain 1–10 before and after each session, with a trend</td><td data-l="Scale">Free with a 7-day trial</td><td data-l="What it lacks">Doesn't change the dose</td></tr>
+      </tbody></table></div>
+  </div>
+</section>
+
+<section class="band tint" id="teardowns">
+  <div class="wrap">
+    <h2>Full teardowns and SWOT</h2>
+    <p class="sub">Each teardown covers the onboarding screen by screen, core workflows with diagrams, and a PRD worked backwards from the product. The SWOT tab adds detail, a SWOT for each competitor, and the inputs we still need. Tags: <span class="ev ev-o">O</span> observed, <span class="ev ev-r">R</span> reported, <span class="ev ev-i">I</span> inferred. Source numbers link to the list at the end of each tab.</p>
+    <div class="tabs" role="tablist" aria-label="Research documents">
       <button class="tab" role="tab" id="t-juggernautai" aria-controls="juggernautai" aria-selected="true">JuggernautAI</button>
       <button class="tab" role="tab" id="t-prehab" aria-controls="prehab" aria-selected="false">[P]rehab</button>
       <button class="tab" role="tab" id="t-hinge-health" aria-controls="hinge-health" aria-selected="false">Hinge Health</button>
+      <button class="tab" role="tab" id="t-swot" aria-controls="swot" aria-selected="false">Full SWOT</button>
     </div>
     <div class="panel" role="tabpanel" id="juggernautai" aria-labelledby="t-juggernautai"><p class="asof">As of 2026-12 · Researched by Claude for PainLess · Overall confidence: Medium-High (the onboarding is observed screen by screen in a timed capture, the pricing comes from official code, and the autoregulation rules come from the official help center read in full; the remaining gaps are the screens after the paywall, exact numeric adjustment rules, and missed-session handling; no hands-on use)</p>
 <div class="md"><h2 id="juggernautai-1-snapshot">1. Snapshot</h2>
@@ -760,7 +827,7 @@ footer p{margin:0 0 8px;max-width:80ch}
   W1 --&gt;|&quot;no&quot;| NX[&quot;Next rehab week: lower box or block, user-judged&quot;]
   NX --&gt; W1
 </pre></div>
-<h3 id="juggernautai-3-4-program-completion-amp-progression">3.4 Program completion &amp; progression</h3>
+<h3 id="juggernautai-3-4-program-completion-progression">3.4 Program completion &amp; progression</h3>
 <p>A program runs these phases, planned backward from a test or meet date with blocks from 4 weeks (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#juggernautai-s19">S19</a> <a class="src" href="#juggernautai-s8">S8</a>):
 - <strong>Preparatory:</strong> days until the start date
 - <strong>Hypertrophy:</strong> "increasing number of sets from week to week"
@@ -781,7 +848,7 @@ footer p{margin:0 0 8px;max-width:80ch}
   M1 --&gt; E1[&quot;End of program check-in: how did it go&quot;]
   E1 --&gt; N1[&quot;Next program: volume and frequency adjusted&quot;]
 </pre></div>
-<h3 id="juggernautai-3-5-re-engagement-amp-retention-mechanics">3.5 Re-engagement &amp; retention mechanics</h3>
+<h3 id="juggernautai-3-5-re-engagement-retention-mechanics">3.5 Re-engagement &amp; retention mechanics</h3>
 <ul>
 <li><strong>Habit and progress loops:</strong> a full-year habit tracker, SBD and total on the dashboard, graphs, and share cards for workout summaries (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#juggernautai-s12">S12</a> <a class="src" href="#juggernautai-s3">S3</a>).</li>
 <li><strong>Social:</strong> a public leaderboard by age and weight class, refreshed every 24 h (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#juggernautai-s11">S11</a>); a "private community of lifters and coaches", which is a Facebook group the help center invites users to join (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#juggernautai-s7">S7</a> <a class="src" href="#juggernautai-s29">S29</a>).</li>
@@ -793,7 +860,7 @@ footer p{margin:0 0 8px;max-width:80ch}
 <li><strong>Notifications:</strong> push reminders are unknown; the only notification observed is the rest timer (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#juggernautai-s3">S3</a>).</li>
 </ul>
 <h2 id="juggernautai-4-work-backwards-prd">4. Work-backwards PRD</h2>
-<h3 id="juggernautai-4-1-users-amp-jobs-to-be-done">4.1 Users &amp; jobs to be done</h3>
+<h3 id="juggernautai-4-1-users-jobs-to-be-done">4.1 Users &amp; jobs to be done</h3>
 <ul>
 <li><strong>Competitive powerlifter:</strong> "Peak me for a meet date and pick my attempts" (meet date, Meet Day Advisor) (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#juggernautai-s8">S8</a> <a class="src" href="#juggernautai-s6">S6</a>).</li>
 <li><strong>Self-coached intermediate:</strong> "Stop me programming myself and tell me exactly what to do, including warm-ups" (<span class="ev ev-r" title="Reported">R</span> <a class="src" href="#juggernautai-s4">S4</a>).</li>
@@ -1149,7 +1216,7 @@ footer p{margin:0 0 8px;max-width:80ch}
 </tbody>
 </table></div>
 <p>Quote to note: "We use every set you log to fine-tune your training, from your next set to your next session to your next program" (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#juggernautai-s6">S6</a>).</p>
-<h3 id="juggernautai-4-6-monetization-amp-paywall">4.6 Monetization &amp; paywall</h3>
+<h3 id="juggernautai-4-6-monetization-paywall">4.6 Monetization &amp; paywall</h3>
 <ul>
 <li><strong>Model:</strong> subscription only. App Store has one IAP ($34.99/mo) (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#juggernautai-s3">S3</a>); Play lists $29.99–$34.99 (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#juggernautai-s5">S5</a>); the web sells Monthly $34.99, Yearly $349.99 (about 17% off) and referral monthly $31.99 (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#juggernautai-s7">S7</a>).</li>
 <li><strong>Trials:</strong> 2 weeks, web only, for eligible new users; none with a referral and none on BFCM plans (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#juggernautai-s8">S8</a> <a class="src" href="#juggernautai-s7">S7</a>). The help center confirms that subscriptions are identical and "the only difference is the purchasing platform. Thanks to our web portal however, we are able to offer a free trial and discount through the website" (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#juggernautai-s38">S38</a>). The in-app paywall at onboarding's end shows no trial (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#juggernautai-s1">S1</a> <a class="src" href="#juggernautai-s2">S2</a>).</li>
@@ -1168,7 +1235,7 @@ footer p{margin:0 0 8px;max-width:80ch}
 <li><strong>Billing:</strong> Stripe on the web, plus store billing (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#juggernautai-s7">S7</a>).</li>
 <li><strong>Referral:</strong> Cello (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#juggernautai-s6">S6</a>).</li>
 </ul>
-<h3 id="juggernautai-4-8-safety-clinical-amp-compliance">4.8 Safety, clinical &amp; compliance</h3>
+<h3 id="juggernautai-4-8-safety-clinical-compliance">4.8 Safety, clinical &amp; compliance</h3>
 <ul>
 <li><strong>Disclaimers:</strong> not medical advice; "SHOULD YOU HAVE AN EMERGENCY, CALL YOUR PHYSICIAN OR 911"; assumption of risk; liability capped at the greater of $50 or 12 months' fees (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#juggernautai-s10">S10</a>). The GLP-1 FAQ says to "consult your doctor... You train at your own risk" (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#juggernautai-s8">S8</a>).</li>
 <li><strong>Screening:</strong> none in onboarding (<span class="ev ev-o" title="Observed">O</span> absence <a class="src" href="#juggernautai-s1">S1</a>); injury handling is opt-in, in the daily questionnaire (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#juggernautai-s17">S17</a>). Injury articles advise seeing a physical therapist or healthcare professional if pain "persists, worsens, or extends beyond typical soreness". They list no red-flag symptoms, even for sciatica (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#juggernautai-s36">S36</a> <a class="src" href="#juggernautai-s37">S37</a>).</li>
@@ -1211,7 +1278,7 @@ footer p{margin:0 0 8px;max-width:80ch}
 8. <strong>Make scheduling flexible.</strong> Let users move or skip days and handle missed sessions explicitly with a re-entry dose.
 9. <strong>Use one source of truth for caps.</strong> Readiness and pain caps must bind warm-ups and every set (JuggernautAI's documented bug).
 10. <strong>Turn low-readiness advice into action.</strong> JuggernautAI only advises a user below 10/30 to switch to a bridge block; PainLess can offer a one-tap deload or flare week.</p>
-<h2 id="juggernautai-6-gaps-amp-unknowns">6. Gaps &amp; unknowns</h2>
+<h2 id="juggernautai-6-gaps-unknowns">6. Gaps &amp; unknowns</h2>
 <ul>
 <li><strong>Help center read in full</strong> (help.jtsstrength.com, now allowed). The readiness article still describes the pre-v3 0–30 scale; how its bands map onto the v3 0–100 zones is unknown.</li>
 <li><strong>appadvice.com was unreachable</strong> (HTTP 502, retried once). jtsstrength.com now 301-redirects to juggernautai.app, so the legacy JTS pages couldn't be read. Reddit can't be fetched; one thread is cited via a search-indexed mirror.</li>
@@ -1814,7 +1881,7 @@ footer p{margin:0 0 8px;max-width:80ch}
   A3 --&gt; N3[&quot;New program recommendation&quot;]
   Z1[&quot;Not found: flare check-in, auto deload, clinician escalation&quot;]
 </pre></div>
-<h3 id="prehab-3-4-program-completion-amp-progression">3.4 Program completion &amp; progression</h3>
+<h3 id="prehab-3-4-program-completion-progression">3.4 Program completion &amp; progression</h3>
 <p>Every program publishes a one-line focus for each week. Knee Rehab, Week 5: "Earn back a full functional squat". Shoulder Rehab, Week 1: "Calm shoulder pain… isometric exercises" <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prehab-s12">S12</a> <a class="src" href="#prehab-s13">S13</a>. In the recording, finishing Week 1's four sessions showed Week 2 (05:03). Whether weeks unlock by completion or by calendar is unknown <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prehab-s1">S1</a> <span class="ev ev-i" title="Inferred">I</span>. Programs chain Rehab → Prehab → Full Body Prehab → Performance/Fitness <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prehab-s11">S11</a> <a class="src" href="#prehab-s14">S14</a>. Completion screens push recommended workouts and programs, and an App Store rating prompt follows sessions <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prehab-s1">S1</a> <span class="ev ev-r" title="Reported">R</span> <a class="src" href="#prehab-s2">S2</a>.</p>
 <div class="scroll diagram"><pre class="mermaid">flowchart LR
   R1[&quot;Rehab: 8 wk, pain 5+/10&quot;] --&gt;|&quot;feels easy&quot;| P1[&quot;Prehab: 12 wk, pain 0-4/10&quot;]
@@ -1823,7 +1890,7 @@ footer p{margin:0 0 8px;max-width:80ch}
   P1 --&gt;|&quot;step back&quot;| R1
   W1[&quot;Week N sessions complete&quot;] --&gt; W2[&quot;Week N+1 shown&quot;]
 </pre></div>
-<h3 id="prehab-3-5-re-engagement-amp-retention-mechanics">3.5 Re-engagement &amp; retention mechanics</h3>
+<h3 id="prehab-3-5-re-engagement-retention-mechanics">3.5 Re-engagement &amp; retention mechanics</h3>
 <p>Retention tools observed:
 - Reminders on chosen days, plus a separate "daily prehab" notification <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prehab-s1">S1</a>.
 - The daily-exercise card and the weekly tracker <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prehab-s1">S1</a>.
@@ -1843,7 +1910,7 @@ footer p{margin:0 0 8px;max-width:80ch}
   C1 --&gt; G1[&quot;Guest Pass referral, 25 USD credit&quot;]
 </pre></div>
 <h2 id="prehab-4-work-backwards-prd">4. Work-backwards PRD</h2>
-<h3 id="prehab-4-1-users-amp-jobs-to-be-done">4.1 Users &amp; jobs to be done</h3>
+<h3 id="prehab-4-1-users-jobs-to-be-done">4.1 Users &amp; jobs to be done</h3>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -2220,7 +2287,7 @@ footer p{margin:0 0 8px;max-width:80ch}
 </tbody>
 </table></div>
 <p><strong>Assessment:</strong> Prehab is a well-organized content library with an intake router and, since 2026, a recommender. Its adaptivity works at the level of choosing a program. Session-level dose changes from effort or pain feedback, which is PainLess's core, are not shown or specifically claimed <span class="ev ev-i" title="Inferred">I</span>.</p>
-<h3 id="prehab-4-6-monetization-amp-paywall">4.6 Monetization &amp; paywall</h3>
+<h3 id="prehab-4-6-monetization-paywall">4.6 Monetization &amp; paywall</h3>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -2288,7 +2355,7 @@ footer p{margin:0 0 8px;max-width:80ch}
 <li><strong>Stack:</strong> Flutter, Mixpanel, RevenueCat + RevenueCatUI and Stripe, per an SDK scan <span class="ev ev-r" title="Reported">R</span> <a class="src" href="#prehab-s28">S28</a>. The website config exposes Google Analytics, Meta Pixel, HubSpot and Tolt (affiliate tracking) <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prehab-s17">S17</a>.</li>
 <li><strong>Partners and channels:</strong> Truemed <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prehab-s4">S4</a>; Prehab Professional ↔ Patient Portal, with SMS for provider-assigned programs <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prehab-s20">S20</a> <a class="src" href="#prehab-s19">S19</a>. No wearables found <span class="ev ev-i" title="Inferred">I</span>.</li>
 </ul>
-<h3 id="prehab-4-8-safety-clinical-amp-compliance">4.8 Safety, clinical &amp; compliance</h3>
+<h3 id="prehab-4-8-safety-clinical-compliance">4.8 Safety, clinical &amp; compliance</h3>
 <ul>
 <li><strong>Disclaimers:</strong> "for informational purposes only and does not constitute professional medical advice, diagnosis, treatment"; "not for medical emergencies… call 9-1-1" <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prehab-s3">S3</a> <a class="src" href="#prehab-s19">S19</a>.</li>
 <li><strong>Screening:</strong> there is no red-flag screening, yet Rehab programs explicitly target people with 5+/10 pain and no triage is visible <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prehab-s1">S1</a> <a class="src" href="#prehab-s11">S11</a> <span class="ev ev-i" title="Inferred">I</span>.</li>
@@ -2325,7 +2392,7 @@ footer p{margin:0 0 8px;max-width:80ch}
 5. <strong>Show value before the paywall</strong>, with intake plus a test-retest first, and apply one trial rule to every plan <span class="ev ev-r" title="Reported">R</span> <a class="src" href="#prehab-s4">S4</a> <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prehab-s17">S17</a>.
 6. <strong>Screen for red flags before high-pain users start</strong>, instead of routing 5+/10 pain straight into Rehab programs <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prehab-s11">S11</a>.
 7. <strong>Measure outcomes continuously</strong> with baseline and weekly pain/function scores, rather than surveying current members once <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prehab-s8">S8</a> <span class="ev ev-i" title="Inferred">I</span>.</p>
-<h2 id="prehab-6-gaps-amp-unknowns">6. Gaps &amp; unknowns</h2>
+<h2 id="prehab-6-gaps-unknowns">6. Gaps &amp; unknowns</h2>
 <ul>
 <li><strong>The recording is old.</strong> The only screen-level source is from Nov 2024, while the live app is v4.67.1 (Nov 22, 2026). The 2026 onboarding (mini-session, Coach, generated plans) was not observed screen by screen <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prehab-s1">S1</a> <a class="src" href="#prehab-s3">S3</a>.</li>
 <li><strong>BodyScan wording is unknown.</strong> The goal options and the existence or scale of a pain question are not legible; the pain band is inferred from program pages <span class="ev ev-i" title="Inferred">I</span>.</li>
@@ -2864,7 +2931,7 @@ footer p{margin:0 0 8px;max-width:80ch}
   D2 --&gt;|&quot;escalate&quot;| T9[&quot;PT video visit, add Enso, ortho video consult&quot;]
   T9 --&gt; T10[&quot;HingeSelect in-person PT, imaging, injections, surgery support&quot;]
 </pre></div>
-<h3 id="hinge-health-3-4-program-completion-amp-progression">3.4 Program completion &amp; progression</h3>
+<h3 id="hinge-health-3-4-program-completion-progression">3.4 Program completion &amp; progression</h3>
 <p>Outcomes are framed at 12 weeks (e.g. "68% average pain reduction in 12 weeks") <span class="ev ev-o" title="Observed">O</span><a class="src" href="#hinge-health-s36">S36</a>, but a member's paid subscription runs 12 months <span class="ev ev-o" title="Observed">O</span><a class="src" href="#hinge-health-s33">S33</a>. The acute program moves to chronic "if pain persists beyond 12 weeks", and members without suitable pain, or who have finished a program, go to a free Prevention program <span class="ev ev-o" title="Observed">O</span><a class="src" href="#hinge-health-s33">S33</a>. At the final level, Hinge's own advice is to "start over at Level 1" and add "two to five repetitions" <span class="ev ev-o" title="Observed">O</span><a class="src" href="#hinge-health-s16">S16</a>; a separate Hinge tips article suggests resistance with "small dumbbells, water bottles, or cans of soup" <span class="ev ev-o" title="Observed">O</span><a class="src" href="#hinge-health-s46">S46</a>. Other options: do more than one playlist a day, pick levels at random, or "switch to another pathway" <span class="ev ev-o" title="Observed">O</span><a class="src" href="#hinge-health-s16">S16</a>. This exposes a <strong>low strength ceiling</strong>. Hinge does not track or prescribe progressive load <span class="ev ev-i" title="Inferred">I</span>.</p>
 <div class="scroll diagram"><pre class="mermaid">flowchart LR
   L1[&quot;Acute program&quot;] --&gt;|&quot;pain beyond 12 weeks&quot;| L2[&quot;Chronic program, levels 1 to 40 or 55&quot;]
@@ -2874,7 +2941,7 @@ footer p{margin:0 0 8px;max-width:80ch}
   L3 --&gt; L6[&quot;Prevention program, free to client&quot;]
   L2 --&gt;|&quot;12-month subscription ends&quot;| L7[&quot;Re-enroll when pain recurs&quot;]
 </pre></div>
-<h3 id="hinge-health-3-5-re-engagement-amp-retention-mechanics">3.5 Re-engagement &amp; retention mechanics</h3>
+<h3 id="hinge-health-3-5-re-engagement-retention-mechanics">3.5 Re-engagement &amp; retention mechanics</h3>
 <ul>
 <li><strong>Goals and streaks:</strong> a weekly goal (1–7 sessions, Monday to Sunday), a weekly-goal streak with a lightning-bolt icon, a "First Week Streak" (3 playlists in 7 days), and badges, including holiday and "secret" badges <span class="ev ev-o" title="Observed">O</span><a class="src" href="#hinge-health-s8">S8</a><a class="src" href="#hinge-health-s12">S12</a>.</li>
 <li><strong>Reminders:</strong> the Action Plan sends push or SMS reminders, which the coach reviews at 2 weeks and then every 4 weeks <span class="ev ev-o" title="Observed">O</span><a class="src" href="#hinge-health-s15">S15</a>. "Smarter program reminders that pre-select days based on your weekly goals" (v1.202) and device-calendar reminders (v1.219) <span class="ev ev-o" title="Observed">O</span><a class="src" href="#hinge-health-s36">S36</a>.</li>
@@ -2884,7 +2951,7 @@ footer p{margin:0 0 8px;max-width:80ch}
 <li><strong>Payer-side re-enrollment:</strong> campaigns timed to New Year and open enrollment. Claims and EHR triggers (HingeConnect) reach members "when they are most likely to benefit". Members "cycle in and out of pain" over years <span class="ev ev-o" title="Observed">O</span><a class="src" href="#hinge-health-s33">S33</a>.</li>
 </ul>
 <h2 id="hinge-health-4-work-backwards-prd">4. Work-backwards PRD</h2>
-<h3 id="hinge-health-4-1-users-amp-jobs-to-be-done">4.1 Users &amp; jobs to be done</h3>
+<h3 id="hinge-health-4-1-users-jobs-to-be-done">4.1 Users &amp; jobs to be done</h3>
 <ul>
 <li><strong>Member with chronic back, knee or neck pain:</strong> "Reduce my pain without copays, commutes or surgery, in about 15 minutes, 3 times a week, and tell me I'm doing it right" <span class="ev ev-o" title="Observed">O</span><a class="src" href="#hinge-health-s2">S2</a><span class="ev ev-i" title="Inferred">I</span>.</li>
 <li><strong>Member in a flare or facing surgery:</strong> "Get a clinician fast and avoid unnecessary imaging or surgery" <span class="ev ev-o" title="Observed">O</span><a class="src" href="#hinge-health-s3">S3</a><a class="src" href="#hinge-health-s29">S29</a>.</li>
@@ -3235,7 +3302,7 @@ footer p{margin:0 0 8px;max-width:80ch}
 </tbody>
 </table></div>
 <p><strong>Known vs inferred:</strong> Hinge publishes its inputs and outcomes, never thresholds. There is no public evidence of load progression, RPE, readiness or session-level pain gating <span class="ev ev-i" title="Inferred">I</span>.</p>
-<h3 id="hinge-health-4-6-monetization-amp-paywall">4.6 Monetization &amp; paywall</h3>
+<h3 id="hinge-health-4-6-monetization-paywall">4.6 Monetization &amp; paywall</h3>
 <ul>
 <li><strong>Member price:</strong> $0 for virtual care. In-person care can carry cost-sharing <span class="ev ev-o" title="Observed">O</span><a class="src" href="#hinge-health-s36">S36</a>.</li>
 <li><strong>Client pricing:</strong> "clients only pay for members that engage". The model was a fixed annual fee per member (billed after the first billable activity) or milestone payments per member per year <span class="ev ev-o" title="Observed">O</span><a class="src" href="#hinge-health-s33">S33</a>. By Q3-2026, "most of our clients are billed through an engagement-based pricing model based on an annual upfront platform fee per member plus a fee per each completed billable session" <span class="ev ev-o" title="Observed">O</span><a class="src" href="#hinge-health-s34">S34</a>. <em>Conflict:</em> the FY2025 10-K described engagement pricing as an alternative "in the near term" <a class="src" href="#hinge-health-s33">S33</a>. The newer 10-Q wins.</li>
@@ -3246,7 +3313,7 @@ footer p{margin:0 0 8px;max-width:80ch}
 </ul>
 <h3 id="hinge-health-4-7-integrations">4.7 Integrations</h3>
 <p>Integrations: HingeConnect (EHR data, daily and weekly claims feeds, prior authorizations, health information exchanges with member approval) <span class="ev ev-o" title="Observed">O</span><a class="src" href="#hinge-health-s33">S33</a>. Enso is controlled in the app over Bluetooth <span class="ev ev-o" title="Observed">O</span><a class="src" href="#hinge-health-s4">S4</a>; Android asks for location <span class="ev ev-r" title="Reported">R</span><a class="src" href="#hinge-health-s37">S37</a>. Login supports SMS, Google and Apple; reminders go by push, SMS and device calendar <span class="ev ev-o" title="Observed">O</span><a class="src" href="#hinge-health-s8">S8</a><a class="src" href="#hinge-health-s36">S36</a>. Partners handle billing through claims <span class="ev ev-o" title="Observed">O</span><a class="src" href="#hinge-health-s33">S33</a>. The marketing and eligibility web stack uses Mixpanel, Segment, Datadog RUM, Google Tag Manager and Iterable forms <span class="ev ev-o" title="Observed">O</span><a class="src" href="#hinge-health-s6">S6</a><a class="src" href="#hinge-health-s7">S7</a>. The app's privacy label lists Health &amp; Fitness, user content and identifiers linked to the user <span class="ev ev-o" title="Observed">O</span><a class="src" href="#hinge-health-s36">S36</a>. We found <strong>no evidence</strong> of Apple Health, Google Fit, wearable or EHR export to members <span class="ev ev-i" title="Inferred">I</span>.</p>
-<h3 id="hinge-health-4-8-safety-clinical-amp-compliance">4.8 Safety, clinical &amp; compliance</h3>
+<h3 id="hinge-health-4-8-safety-clinical-compliance">4.8 Safety, clinical &amp; compliance</h3>
 <ul>
 <li><strong>Screening and contraindications:</strong> fracture, joint instability, infection, cancer, cauda equina, surgery or trauma in the area within the last 3 months, under 18, and needing to be "cleared… by your doctor" when exercise is restricted <span class="ev ev-o" title="Observed">O</span><a class="src" href="#hinge-health-s8">S8</a><a class="src" href="#hinge-health-s37">S37</a>. The ortho intake adds ER red flags such as calf swelling and loss of bowel or bladder control <span class="ev ev-o" title="Observed">O</span><a class="src" href="#hinge-health-s18">S18</a>.</li>
 <li><strong>Disclaimers:</strong> the program "cannot diagnose… cannot safely exclude potentially dangerous causes". Motion Insights feedback is "for guidance purposes only". Known side effect: "temporary soreness" <span class="ev ev-o" title="Observed">O</span><a class="src" href="#hinge-health-s8">S8</a>.</li>
@@ -3278,7 +3345,7 @@ footer p{margin:0 0 8px;max-width:80ch}
 4. <strong>A direct consumer path</strong> for the roughly 96% of eligible lives who never enroll in Hinge <span class="ev ev-i" title="Inferred">I</span><a class="src" href="#hinge-health-s33">S33</a> and the many uncovered users. Charge for transparent value, without an employer gate.
 5. <strong>Explainable progression:</strong> show why today's session changed, which builds trust where Hinge's changes feel random.
 6. <strong>Rule-based flare protocol</strong> with clear red-flag stops, without needing a human team at launch (a self-guided version of Hinge's Robin and PT path).</p>
-<h2 id="hinge-health-6-gaps-amp-unknowns">6. Gaps &amp; unknowns</h2>
+<h2 id="hinge-health-6-gaps-unknowns">6. Gaps &amp; unknowns</h2>
 <ul>
 <li><strong>my.hingehealth.com</strong> (US enrollment questionnaire and member login) is not on the allowed host list. We did not see the exact US screens, question wording, pain scales or red-flag items. Steps 5–12 are reconstructed from the global User Manual (v1.0, March 2025) and US FAQs.</li>
 <li><strong>help.hingehealth.com</strong> (the current help center) is not on the allowed list. A few facts come only from search-result snippets <a class="src" href="#hinge-health-s42">S42</a>.</li>
@@ -3339,14 +3406,444 @@ footer p{margin:0 0 8px;max-width:80ch}
 <li id="hinge-health-s45"><b>S45</b> Aggregated App Store and Trustpilot review summaries (via WebSearch): <a rel="noopener" href="https://appshunter.io/ios/app/1429270372/reviews">https://appshunter.io/ios/app/1429270372/reviews</a> (accessed 2026-12-01; user-review)</li>
 <li id="hinge-health-s46"><b>S46</b> Get More From Hinge Health: Tips for Boosting Fitness and Pain Relief: <a rel="noopener" href="https://www.hingehealth.com/resources/articles/tips-to-get-more-from-hinge-health">https://www.hingehealth.com/resources/articles/tips-to-get-more-from-hinge-health</a> (accessed 2026-12-01; official; added during orchestrator spot-check)</li>
 </ul></details></div>
+    <div class="panel" role="tabpanel" id="swot" aria-labelledby="t-swot" hidden><p class="asof">As of 2026-12 · Built from the three competitor teardowns in [`competitors/`](competitors/), the [synthesis](competitive-synthesis.md), and four emerging apps checked on the App Store on 2026-12-01. PainLess is pre-launch, so its strengths and weaknesses describe what exists today: the concept, the PainLess design system and this research. Anything that depends on facts not in hand is marked **Assumption**. Tags: **[O]** observed, **[R]** reported, **[I]** inferred. `[Sn]` refers to the sources at the end of this file; links point to the teardown section holding the evidence.</p>
+<div class="md"><h2 id="swot-summary">Summary</h2>
+<p><strong>PainLess's strongest asset is a position none of the three major competitors holds.</strong> That position: training load that adapts set by set to both effort and pain, for people training around pain, sold directly to consumers.
+- <strong>Biggest weakness:</strong> nothing is built or proven yet. There is no engine, no outcome data, no audience, and no clinical sign-off on the rules it would run.
+- <strong>Biggest opportunity:</strong> the users the majors leave behind. Hinge members who outgrow "Level 55", the ~96% of Hinge-eligible people who never enroll, and Prehab users who want their dose to adapt, not just a program pick.
+- <strong>Biggest threat:</strong> convergence. The incumbents already hold most of the parts: JuggernautAI's rehab protocols and written 3–4/10 rule, Hinge's AI flare triage, Prehab's 2026 AI coach. Four small apps launched in 2025–26 each do a slice of the idea.</p>
+<p>The window is open but narrowing. PainLess wins on <strong>depth and trust</strong> (a graded pain scale, effort, real load, a 24 h re-check, flare mode, a safety screen and plain explanations working as one system), not on the idea alone.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Helpful</th>
+<th>Harmful</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Internal</strong></td>
+<td><strong>Strengths:</strong> unoccupied position · answers known user complaints · calm, pain-aware brand already designed · lean direct-to-consumer model · core rule backed by research</td>
+<td><strong>Weaknesses:</strong> pre-product, no data · no outcomes evidence · clinical layer not confirmed · no audience · depends on self-report · regulatory stance undecided · thin content library</td>
+</tr>
+<tr>
+<td><strong>External</strong></td>
+<td><strong>Opportunities:</strong> pain-in-the-loop gap at the majors · users between and after care · trust as a differentiator · people already pay $200–350/yr · clinicians want home-program tools · graduation path to real strength · later B2B</td>
+<td><strong>Threats:</strong> incumbents bolt on pain input · indie apps converging · $0 employer-paid alternative · safety and liability · medical-device rules · category distrust of trials · adherence decay · costly acquisition</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="swot-1-painless-swot-in-detail">1. PainLess SWOT in detail</h2>
+<h3 id="swot-strengths-internal">Strengths (internal)</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Strength</th>
+<th>Why it matters</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td><strong>A position the majors don't hold:</strong> load autoregulated per set from effort <em>and</em> pain</td>
+<td>JuggernautAI adapts load to effort only; [P]rehab routes once by pain band; Hinge adapts difficulty, never load. None feeds per-set pain into the dose</td>
+<td><span class="ev ev-o" title="Observed">O</span> synthesis §4, §1</td>
+</tr>
+<tr>
+<td>S2</td>
+<td><strong>The concept answers documented complaints</strong></td>
+<td>JuggernautAI: "need RPE skill", loads "too light". [P]rehab: no dose change, no rep counter, auto-complete with no undo. Hinge: changes feel random, the ceiling is low</td>
+<td><span class="ev ev-r" title="Reported">R</span> <a href="#juggernautai-5-strengths-weaknesses-openings-for-painless">J §5</a>, <a href="#prehab-5-strengths-weaknesses-openings-for-painless">P §5</a>, <a href="#hinge-health-5-strengths-weaknesses-openings-for-painless">H §5</a></td>
+</tr>
+<tr>
+<td>S3</td>
+<td><strong>A brand designed for people in pain already exists</strong></td>
+<td>The PainLess design system: a calm mascot, "never clinical and never loud", no red, pain written as "4/10", and a ready-made explanation caption ("Adapted from yesterday's pain score"). Competitors read as a powerlifting coach, a content library or a clinical benefit</td>
+<td><span class="ev ev-o" title="Observed">O</span> PainLess design system <a class="src" href="#swot-s1">S1</a>; <span class="ev ev-i" title="Inferred">I</span> comparison</td>
+</tr>
+<tr>
+<td>S4</td>
+<td><strong>A lean direct-to-consumer model</strong></td>
+<td>No employer gate (Hinge reaches ~3.9% of eligible lives) and no care-team payroll at launch; it can serve people with no coverage</td>
+<td><span class="ev ev-o" title="Observed">O</span> <a href="#hinge-health-4-6-monetization-paywall">H §4.6</a>; <span class="ev ev-i" title="Inferred">I</span> cost advantage. <strong>Assumption:</strong> no human care team planned at launch</td>
+</tr>
+<tr>
+<td>S5</td>
+<td><strong>The core rule has research and market acceptance</strong></td>
+<td>Pain-monitored continued loading showed no negative effects versus rest in an RCT <a class="src" href="#swot-s2">S2</a>. All three competitors already teach pain monitoring as content</td>
+<td><span class="ev ev-o" title="Observed">O</span> <a class="src" href="#swot-s2">S2</a>; <a href="#juggernautai-3-3-pain-flare-regression-handling">J §3.3</a>, <a href="#hinge-health-3-3-pain-flare-regression-handling">H §3.3</a></td>
+</tr>
+<tr>
+<td>S6</td>
+<td><strong>A documented map of competitor onboarding and logic</strong></td>
+<td>119 cited sources on what to copy and what to avoid (e.g. paywall before personalization, irreversible feedback) shortens design decisions</td>
+<td><span class="ev ev-o" title="Observed">O</span> this folder; synthesis §5</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="swot-weaknesses-internal">Weaknesses (internal)</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Weakness</th>
+<th>Why it matters</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W1</td>
+<td><strong>Pre-product.</strong> No app, users or training data; the adaptation engine is untested</td>
+<td>Every strength above is a design intent until it is built and validated</td>
+<td><span class="ev ev-o" title="Observed">O</span> the repository holds only this research (Dec 2026)</td>
+</tr>
+<tr>
+<td>W2</td>
+<td><strong>No outcomes evidence</strong></td>
+<td>Hinge cites RCTs and a 10,264-person cohort; [P]rehab cites a 506-member survey; buyers and clinicians will ask</td>
+<td><span class="ev ev-o" title="Observed">O</span> <a href="#hinge-health-4-8-safety-clinical-compliance">H §4.8</a>, <a href="#prehab-4-8-safety-clinical-compliance">P §4.8</a></td>
+</tr>
+<tr>
+<td>W3</td>
+<td><strong>Clinical layer not confirmed</strong></td>
+<td>Pain thresholds, the safety screen and content need clinical sign-off; flares cannot end with a human the way Hinge's do</td>
+<td><strong>Assumption:</strong> no clinical advisors confirmed yet; <span class="ev ev-o" title="Observed">O</span> Hinge's care team <a href="#hinge-health-3-3-pain-flare-regression-handling">H §3.3</a></td>
+</tr>
+<tr>
+<td>W4</td>
+<td><strong>No audience or distribution yet</strong></td>
+<td>[P]rehab has 3M+ social followers; JuggernautAI rides the JTS brand (since 2009); Hinge sells through 60+ partners</td>
+<td><span class="ev ev-r" title="Reported">R</span> <a href="#prehab-1-snapshot">P §1</a>; <span class="ev ev-o" title="Observed">O</span> <a href="#juggernautai-1-snapshot">J §1</a>, <a href="#hinge-health-1-snapshot">H §1</a>. <strong>Assumption:</strong> PainLess has no existing audience</td>
+</tr>
+<tr>
+<td>W5</td>
+<td><strong>Depends on self-report</strong></td>
+<td>Effort and pain ratings are subjective. JuggernautAI shows users mis-rate RPE and conservative rating makes loads feel "too light"; anxious users may over-report pain</td>
+<td><span class="ev ev-r" title="Reported">R</span> <a href="#juggernautai-3-2-autoregulation-loop">J §3.2</a>, <a href="#juggernautai-5-strengths-weaknesses-openings-for-painless">J §5</a>; <span class="ev ev-i" title="Inferred">I</span> anxiety effect</td>
+</tr>
+<tr>
+<td>W6</td>
+<td><strong>Regulatory stance undecided</strong></td>
+<td>Automated pain-based dosing could be read as treating a condition, which affects claims, store review and possibly clearance</td>
+<td><span class="ev ev-i" title="Inferred">I</span>; synthesis §8</td>
+</tr>
+<tr>
+<td>W7</td>
+<td><strong>Thin content library</strong></td>
+<td>JuggernautAI has 300+ technique videos and [P]rehab 4,000+; graded regressions for every exercise are expensive to film and review</td>
+<td><span class="ev ev-o" title="Observed">O</span> <a href="#juggernautai-4-2-feature-inventory-by-tier">J §4.2</a>, <a href="#prehab-4-2-feature-inventory-by-tier">P §4.2</a>; <strong>Assumption:</strong> no library exists yet</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="swot-opportunities-external">Opportunities (external)</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Opportunity</th>
+<th>Why it matters</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O1</td>
+<td><strong>The pain-in-the-loop gap at the majors</strong></td>
+<td>No major competitor adjusts the dose from per-set pain or runs an automatic deload</td>
+<td><span class="ev ev-o" title="Observed">O</span> synthesis §4</td>
+</tr>
+<tr>
+<td>O2</td>
+<td><strong>Users between and after care</strong></td>
+<td>About 96% of Hinge-eligible people never enroll; uncovered people can't use Hinge at all; [P]rehab reviewers use it while waiting for PT</td>
+<td><span class="ev ev-i" title="Inferred">I</span> from <a href="#hinge-health-4-6-monetization-paywall">H §4.6</a>; <span class="ev ev-r" title="Reported">R</span> <a href="#prehab-4-1-users-jobs-to-be-done">P §4.1</a></td>
+</tr>
+<tr>
+<td>O3</td>
+<td><strong>Trust as a differentiator</strong></td>
+<td>Both consumer competitors draw billing complaints ("deceptive free trial"; the web-only trial causes confusion)</td>
+<td><span class="ev ev-r" title="Reported">R</span> <a href="#prehab-5-strengths-weaknesses-openings-for-painless">P §5</a>, <a href="#juggernautai-5-strengths-weaknesses-openings-for-painless">J §5</a></td>
+</tr>
+<tr>
+<td>O4</td>
+<td><strong>People already pay</strong></td>
+<td>JuggernautAI $34.99/mo or $349.99/yr; [P]rehab $199.99/yr; [P]rehab offers HSA/FSA via a letter of medical necessity</td>
+<td><span class="ev ev-o" title="Observed">O</span> synthesis §7, <a href="#prehab-4-6-monetization-paywall">P §4.6</a></td>
+</tr>
+<tr>
+<td>O5</td>
+<td><strong>Clinicians want home-program tools</strong></td>
+<td>[P]rehab reports 6,000+ clinicians and 56,000 monthly patient-portal users; FlexPath partners with PT clinics <a class="src" href="#swot-s4">S4</a></td>
+<td><span class="ev ev-r" title="Reported">R</span> <a href="#prehab-1-snapshot">P §1</a>; <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#swot-s4">S4</a></td>
+</tr>
+<tr>
+<td>O6</td>
+<td><strong>Outcomes and research credibility</strong></td>
+<td>Hinge writes outcomes into its contracts; PainLess can measure pain and function from day one and publish</td>
+<td><span class="ev ev-o" title="Observed">O</span> <a href="#hinge-health-4-6-monetization-paywall">H §4.6</a>, <a href="#hinge-health-4-8-safety-clinical-compliance">H §4.8</a></td>
+</tr>
+<tr>
+<td>O7</td>
+<td><strong>A graduation path to real strength</strong></td>
+<td>Hinge tops out at "start over at Level 1" with more reps; [P]rehab chains to Performance content without load tracking</td>
+<td><span class="ev ev-o" title="Observed">O</span> <a href="#hinge-health-3-4-program-completion-progression">H §3.4</a>, <a href="#prehab-3-4-program-completion-progression">P §3.4</a></td>
+</tr>
+<tr>
+<td>O8</td>
+<td><strong>A later B2B path</strong></td>
+<td>[P]rehab added enterprise sales in 2026; payers pay roughly $995 per member per year for virtual MSK care</td>
+<td><span class="ev ev-o" title="Observed">O</span> <a href="#prehab-1-snapshot">P §1</a>; <span class="ev ev-i" title="Inferred">I</span> <a href="#hinge-health-4-6-monetization-paywall">H §4.6</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="swot-threats-external">Threats (external)</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Threat</th>
+<th>Likelihood</th>
+<th>Impact</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td><strong>Incumbents bolt on pain input.</strong> JuggernautAI already has rehab protocols and a written 3–4/10 rule; Hinge has the Robin flare assistant and 106M activity sessions; [P]rehab launched an AI coach in 2026</td>
+<td>Medium-High</td>
+<td>High</td>
+<td><span class="ev ev-o" title="Observed">O</span> <a href="#juggernautai-3-3-pain-flare-regression-handling">J §3.3</a>, <a href="#hinge-health-3-3-pain-flare-regression-handling">H §3.3</a>, <a href="#hinge-health-3-2-autoregulation-loop">H §3.2</a>; <span class="ev ev-r" title="Reported">R</span> <a href="#prehab-3-2-autoregulation-loop">P §3.2</a></td>
+</tr>
+<tr>
+<td>T2</td>
+<td><strong>Indie apps converging on the idea.</strong> Repsense, PRISM, FlexPath and RehabFlow each do a slice (<a href="#swot-4-emerging-entrants-watchlist">§4</a>)</td>
+<td>High (already happening)</td>
+<td>Medium (all tiny today)</td>
+<td><span class="ev ev-o" title="Observed">O</span> <a class="src" href="#swot-s3">S3</a>–<a class="src" href="#swot-s6">S6</a></td>
+</tr>
+<tr>
+<td>T3</td>
+<td><strong>A $0 alternative.</strong> Hinge is free to covered members, so covered users have little reason to pay</td>
+<td>High</td>
+<td>Medium</td>
+<td><span class="ev ev-o" title="Observed">O</span> <a href="#hinge-health-1-snapshot">H §1</a></td>
+</tr>
+<tr>
+<td>T4</td>
+<td><strong>Safety and liability.</strong> A dosing error or a missed red flag could injure someone and damage trust</td>
+<td>Low-Medium</td>
+<td>High</td>
+<td><span class="ev ev-i" title="Inferred">I</span>; contrast Hinge's screen <a href="#hinge-health-4-8-safety-clinical-compliance">H §4.8</a></td>
+</tr>
+<tr>
+<td>T5</td>
+<td><strong>Medical-device rules.</strong> Claims to treat conditions may need clearance; Hinge's global app is CE-marked and Enso is FDA-cleared</td>
+<td>Medium</td>
+<td>High</td>
+<td><span class="ev ev-o" title="Observed">O</span> <a href="#hinge-health-4-8-safety-clinical-compliance">H §4.8</a>; <span class="ev ev-i" title="Inferred">I</span> for PainLess</td>
+</tr>
+<tr>
+<td>T6</td>
+<td><strong>Category distrust of trials and subscriptions</strong> spills onto new entrants</td>
+<td>Medium</td>
+<td>Medium</td>
+<td><span class="ev ev-r" title="Reported">R</span> <a href="#prehab-5-strengths-weaknesses-openings-for-painless">P §5</a>, <a href="#juggernautai-5-strengths-weaknesses-openings-for-painless">J §5</a></td>
+</tr>
+<tr>
+<td>T7</td>
+<td><strong>Adherence decay.</strong> Home exercise is hard to sustain; Hinge spends on coaches, streaks and physical kits</td>
+<td>High</td>
+<td>Medium</td>
+<td><span class="ev ev-o" title="Observed">O</span> <a href="#hinge-health-3-5-re-engagement-retention-mechanics">H §3.5</a>; <span class="ev ev-i" title="Inferred">I</span> for PainLess</td>
+</tr>
+<tr>
+<td>T8</td>
+<td><strong>Costly acquisition.</strong> Rivals own audiences (3M+ social) or payer channels; paid acquisition for a niche therapeutic app may be expensive</td>
+<td>Medium</td>
+<td>Medium</td>
+<td><span class="ev ev-r" title="Reported">R</span> <a href="#prehab-1-snapshot">P §1</a>; <span class="ev ev-i" title="Inferred">I</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Likelihood and impact are our judgment <span class="ev ev-i" title="Inferred">I</span>, meant to set priorities, not to forecast.</p>
+<h2 id="swot-2-tows-turning-the-swot-into-moves">2. TOWS: turning the SWOT into moves</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Opportunities</th>
+<th>Threats</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Strengths</strong></td>
+<td><strong>SO: attack the gap</strong> <br>• Launch with the pain and effort loop as the headline, aimed at "after rehab" users (S1, S2 × O2, O7) <br>• One trial rule for every plan, and value before the paywall (S4 × O3, O4) <br>• Show the progression rule and its evidence in the app (S5 × O6)</td>
+<td><strong>ST: build depth that is hard to bolt on</strong> <br>• Ship pain scale, 24 h re-check, flare mode and explanations as one coherent system, not a single flag (S1, S3 × T1, T2) <br>• Safety screen, conservative defaults and clear routes out, reviewed by clinicians (S5 × T4, T5) <br>• Position for people without coverage, not against Hinge's $0 (S4 × T3)</td>
+</tr>
+<tr>
+<td><strong>Weaknesses</strong></td>
+<td><strong>WO: borrow credibility</strong> <br>• Recruit clinical advisors to set thresholds and review content (W3 × O6) <br>• Pilot with PT clinics as a home-program tool to win early users and data (W1, W4 × O5) <br>• Collect validated pain and function scores from day one (W2 × O6) <br>• Teach the effort scale over the first sessions (W5 × O1)</td>
+<td><strong>WT: limit exposure</strong> <br>• Get early regulatory advice; launch with wellness-appropriate claims (W6 × T5) <br>• Start narrow: a few body regions and lifts done deeply, not a big library (W7 × T2) <br>• Build retention that doesn't need humans: reminders after the first win, visible progress, "why it changed" lines (W4 × T7)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="swot-3-competitor-swots">3. Competitor SWOTs</h2>
+<h3 id="swot-juggernautai">JuggernautAI</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Strengths</th>
+<th>Weaknesses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deepest autoregulation in consumer strength: readiness, warm-up probe, per-set RPE, weekly, block and program check-ins <span class="ev ev-o" title="Observed">O</span> (<a href="#juggernautai-3-2-autoregulation-loop">J §3.2</a>) · Onboarding that feels like a coach consultation <span class="ev ev-r" title="Reported">R</span> (<a href="#juggernautai-2-4-onboarding-patterns-worth-noting">J §2.4</a>) · JTS brand since 2009; 4.8★ from 5.7K ratings <span class="ev ev-o" title="Observed">O</span> (<a href="#juggernautai-1-snapshot">J §1</a>) · Public help center explains its rules; rehab protocols exist <span class="ev ev-o" title="Observed">O</span> (<a href="#juggernautai-3-3-pain-flare-regression-handling">J §3.3</a>)</td>
+<td>No safety screen <span class="ev ev-o" title="Observed">O</span> · Needs RPE literacy; loads feel "too light" partly by design <span class="ev ev-r" title="Reported">R</span><span class="ev ev-o" title="Observed">O</span> · Bugs; can't rearrange days <span class="ev ev-r" title="Reported">R</span> · Trial only on the web <span class="ev ev-o" title="Observed">O</span> · Narrow audience: intermediate-to-advanced barbell lifters <span class="ev ev-o" title="Observed">O</span> (<a href="#juggernautai-5-strengths-weaknesses-openings-for-painless">J §5</a>)</td>
+</tr>
+<tr>
+<td><strong>Opportunities</strong></td>
+<td><strong>Threats</strong></td>
+</tr>
+<tr>
+<td>Turn the opt-in rehab flag and the written 3–4/10 rule into pain-aware dosing <span class="ev ev-i" title="Inferred">I</span> · Feed SmartBarbell velocity data into autoregulation <span class="ev ev-o" title="Observed">O</span><span class="ev ev-i" title="Inferred">I</span> (<a href="#juggernautai-4-7-integrations">J §4.7</a>) · Upsell human coaching (GuidedAI) <span class="ev ev-r" title="Reported">R</span> (<a href="#juggernautai-3-5-re-engagement-retention-mechanics">J §3.5</a>)</td>
+<td>Cheaper AI coaches with similar effort logic (e.g. Repsense at $5.99 one-off) <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#swot-s3">S3</a> · Trust leaks from the trial confusion <span class="ev ev-r" title="Reported">R</span> · A meet-prep niche limits growth <span class="ev ev-i" title="Inferred">I</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>For PainLess:</strong> the closest <em>engine</em>. It becomes a direct competitor if it turns its rehab flag into pain-aware dosing, so PainLess should own the therapeutic positioning first.</p>
+<h3 id="swot-p-rehab">[P]rehab</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Strengths</th>
+<th>Weaknesses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Physical-therapist credibility at scale: 56 programs, 4,000+ videos, 4.8★ <span class="ev ev-o" title="Observed">O</span> (<a href="#prehab-1-snapshot">P §1</a>) · 3M+ social audience and 12,000+ subscribers <span class="ev ev-r" title="Reported">R</span> · Clear pain-band routing and a named program path <span class="ev ev-o" title="Observed">O</span> (<a href="#prehab-3-3-pain-flare-regression-handling">P §3.3</a>) · Clinician portal, HSA/FSA, enterprise <span class="ev ev-o" title="Observed">O</span> (<a href="#prehab-4-2-feature-inventory-by-tier">P §4.2</a>)</td>
+<td>No dose adaptation <span class="ev ev-o" title="Observed">O</span> (<a href="#prehab-3-2-autoregulation-loop">P §3.2</a>) · Paywall before personalization <span class="ev ev-o" title="Observed">O</span> · Billing-trust complaints <span class="ev ev-r" title="Reported">R</span> · Logging gaps; Android reliability <span class="ev ev-r" title="Reported">R</span> · $49.99/mo versus $8.99–12.99 rivals <span class="ev ev-o" title="Observed">O</span> · Outcomes rest on one member survey <span class="ev ev-o" title="Observed">O</span> (<a href="#prehab-5-strengths-weaknesses-openings-for-painless">P §5</a>)</td>
+</tr>
+<tr>
+<td><strong>Opportunities</strong></td>
+<td><strong>Threats</strong></td>
+</tr>
+<tr>
+<td>Prehab Coach (AI, 2026) could grow into real adaptation <span class="ev ev-r" title="Reported">R</span><span class="ev ev-i" title="Inferred">I</span> · Enterprise sales and the mini-session that shows value first <span class="ev ev-o" title="Observed">O</span> (<a href="#prehab-2-2-screen-by-screen">P §2.2</a>)</td>
+<td>Cheaper and adaptive entrants (PRISM, FlexPath) <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#swot-s4">S4</a><a class="src" href="#swot-s5">S5</a> · Trust damage from trial complaints <span class="ev ev-r" title="Reported">R</span> · A content library is easy to imitate <span class="ev ev-i" title="Inferred">I</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>For PainLess:</strong> the closest <em>brand</em> for consumers in pain. Its audience and library are hard to match, so compete on adaptation, logging and trust, not library size.</p>
+<h3 id="swot-hinge-health">Hinge Health</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Strengths</th>
+<th>Weaknesses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A clinical safety net: physical therapists, the Robin AI assistant, orthopedic visits, in-person care <span class="ev ev-o" title="Observed">O</span> (<a href="#hinge-health-3-3-pain-flare-regression-handling">H §3.3</a>) · Payer distribution at $0 to members; 782,890 members; FY2025 revenue $587.9M <span class="ev ev-o" title="Observed">O</span> (<a href="#hinge-health-1-snapshot">H §1</a>) · Camera form feedback; 106M activity sessions of data <span class="ev ev-o" title="Observed">O</span> (<a href="#hinge-health-3-2-autoregulation-loop">H §3.2</a>) · Strong habit design; 4.9★ from 180K ratings <span class="ev ev-o" title="Observed">O</span></td>
+<td>No load progression; a low ceiling <span class="ev ev-o" title="Observed">O</span> (<a href="#hinge-health-3-4-program-completion-progression">H §3.4</a>) · Irreversible, binary feedback <span class="ev ev-o" title="Observed">O</span> · Reliability complaints; difficulty jumps feel random <span class="ev ev-r" title="Reported">R</span> · An employer gate with ~3.9% penetration <span class="ev ev-i" title="Inferred">I</span> · Long two-surface onboarding <span class="ev ev-o" title="Observed">O</span> (<a href="#hinge-health-5-strengths-weaknesses-openings-for-painless">H §5</a>)</td>
+</tr>
+<tr>
+<td><strong>Opportunities</strong></td>
+<td><strong>Threats</strong></td>
+</tr>
+<tr>
+<td>Expanding AI care tools; new programs (migraine in 2026, GI in 2027) <span class="ev ev-o" title="Observed">O</span> (<a href="#hinge-health-4-2-feature-inventory-by-tier">H §4.2</a>) · Per-session pricing growth; in-person HingeSelect <span class="ev ev-o" title="Observed">O</span> (<a href="#hinge-health-4-6-monetization-paywall">H §4.6</a>)</td>
+<td>Sword Health, which acquired Kaia Health in Jan 2026 <span class="ev ev-o" title="Observed">O</span> (<a href="#hinge-health-1-snapshot">H §1</a>) · Payer cost scrutiny; fees at risk under outcome guarantees <span class="ev ev-o" title="Observed">O</span> (<a href="#hinge-health-4-6-monetization-paywall">H §4.6</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>For PainLess:</strong> not a head-on rival for covered users. It is a source of "graduates" who want real strength work, and of clinical patterns worth borrowing: screening, escalation, outcome tracking.</p>
+<h2 id="swot-4-emerging-entrants-watchlist">4. Emerging entrants watchlist</h2>
+<p>Checked on the App Store on 2026-12-01. All are small, but together they show the idea is in the air.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>App</th>
+<th>Overlap with PainLess</th>
+<th>Scale</th>
+<th>Gap versus PainLess</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Repsense</strong></td>
+<td>Each set is logged Easy / Controlled / Hard / <strong>Pain</strong>; load "backs off the moment something hurts"; deloads are triggered by data; a "gentle return ramp" after a break</td>
+<td>$5.99 one-off; version 1.1.4 (Oct 2026); not enough ratings to show</td>
+<td>A binary pain flag, not a scale; no 24 h re-check or safety screen; aimed at lifters, not therapy</td>
+<td><span class="ev ev-o" title="Observed">O</span> <a class="src" href="#swot-s3">S3</a></td>
+</tr>
+<tr>
+<td><strong>PRISM: The Knee Pain App</strong></td>
+<td>"Every exercise adjusts automatically based on your pain and difficulty feedback"; created by an NBA physical therapist</td>
+<td>Free with in-app purchases; 27 ratings</td>
+<td>Knee only; no equipment, so no load progression</td>
+<td><span class="ev ev-o" title="Observed">O</span> <a class="src" href="#swot-s4">S4</a></td>
+</tr>
+<tr>
+<td><strong>FlexPath</strong></td>
+<td>Rate every exercise for effort (RPE) plus pain or discomfort notes; "your next session is generated from that feedback"; partners with PT clinics</td>
+<td>Free with in-app purchases; 5 ratings</td>
+<td>A companion to PT care; pain recorded as notes rather than a dosing scale</td>
+<td><span class="ev ev-o" title="Observed">O</span> <a class="src" href="#swot-s5">S5</a></td>
+</tr>
+<tr>
+<td><strong>RehabFlow</strong></td>
+<td>Pain rated 1–10 before and after every session, with a trend chart</td>
+<td>Free with in-app purchases and a 7-day trial</td>
+<td>Tracks pain but doesn't change the dose ("No AI coaching")</td>
+<td><span class="ev ev-o" title="Observed">O</span> <a class="src" href="#swot-s6">S6</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What it means:</strong> the core idea is easy to copy at a basic level. PainLess's defensibility has to come from depth: a graded pain scale plus effort plus load, the 24 h re-check, flare mode, the safety screen and explained changes, plus content quality, clinical credibility and trust. Being first with the idea is not enough. Worth a full teardown later: Repsense and PRISM <span class="ev ev-i" title="Inferred">I</span>.</p>
+<h2 id="swot-5-inputs-needed-from-the-painless-team">5. Inputs needed from the PainLess team</h2>
+<p>The internal half of this SWOT rests on assumptions. These answers would firm it up:
+1. Team and clinical advisors: who sets and signs off the pain thresholds and the safety screen?
+2. Stage, funding and runway: how fast can PainLess ship before T1 and T2 close the gap?
+3. Primary user and launch scope: which body regions and lifts first?
+4. Platforms at launch (iOS, Android, Apple Watch).
+5. Pricing intent and trial policy.
+6. Regulatory advice obtained so far, and the intended claims.
+7. Existing audience or channels: clinicians, communities, content.</p>
+<h2 id="swot-6-method-and-confidence">6. Method and confidence</h2>
+<ul>
+<li><strong>External factors</strong> (O, T and the competitor SWOTs) come from the three teardowns (119 cited sources, 9 claims spot-checked) and four App Store listings fetched on 2026-12-01.</li>
+<li><strong>Internal factors</strong> (S, W) come from the PainLess design system and the state of the repository; anything we could not verify is marked <strong>Assumption</strong>.</li>
+<li><strong>Threat likelihood and impact</strong> ratings are judgment.</li>
+<li><strong>Confidence: Medium</strong> for the external half and <strong>Low-Medium</strong> for the internal half until the inputs in §5 are known.</li>
+<li>This is product strategy, not clinical, legal or regulatory advice.</li>
+</ul></div>
+<details class="sources"><summary>Sources (6)</summary><ul>
+<li id="swot-s1"><b>S1</b> PainLess design system (claude.ai Design System artifact, README and tokens: brand voice, no-red rule, pain written as "4/10", caption sample "Adapted from yesterday's pain score") (accessed 2026-12-01; internal)</li>
+<li id="swot-s2"><b>S2</b> Silbernagel KG, Thomeé R, Eriksson BI, Karlsson J. Continued sports activity, using a pain-monitoring model, during rehabilitation in patients with Achilles tendinopathy: a randomized controlled study. Am J Sports Med 2007;35(6):897–906, via PubMed: <a rel="noopener" href="https://doi.org/10.1177/0363546506298279">https://doi.org/10.1177/0363546506298279</a> (accessed 2026-12-01; peer-reviewed)</li>
+<li id="swot-s3"><b>S3</b> App Store: Repsense (The IT Dept Pty Ltd): <a rel="noopener" href="https://apps.apple.com/us/app/id6771250351">https://apps.apple.com/us/app/id6771250351</a> (accessed 2026-12-01; official listing)</li>
+<li id="swot-s4"><b>S4</b> App Store: PRISM: The Knee Pain App: <a rel="noopener" href="https://apps.apple.com/us/app/id6738505282">https://apps.apple.com/us/app/id6738505282</a> (accessed 2026-12-01; official listing)</li>
+<li id="swot-s5"><b>S5</b> App Store: FlexPath: Move. Recover. Live.: <a rel="noopener" href="https://apps.apple.com/us/app/id6746816327">https://apps.apple.com/us/app/id6746816327</a> (accessed 2026-12-01; official listing)</li>
+<li id="swot-s6"><b>S6</b> App Store: Rehab Tracker: RehabFlow: <a rel="noopener" href="https://apps.apple.com/us/app/id6773461490">https://apps.apple.com/us/app/id6773461490</a> (accessed 2026-12-01; official listing)</li>
+</ul></details></div>
   </div>
 </section>
 
-<footer class="band tint">
+<footer class="band">
   <div class="wrap">
     <h2>How this was made</h2>
     <p>Sources: timed onboarding captures (ScreensDesign), App Store and Google Play listings and reviews, official sites and help centers, Hinge Health's SEC filings, and independent reviews. No accounts or trials were created and no competitor screenshots were copied.</p>
     <p>Checks: every source reference resolves, 22 of 22 diagrams render, and 9 claims were re-checked against their sources (8 confirmed, 1 citation corrected). Hinge's US enrollment screens are reconstructed from its manual because that site sits behind an employer gate.</p>
+    <p>The SWOT adds four small apps checked on the App Store on 1 Dec 2026. Its internal half rests on assumptions until the PainLess team confirms team, clinical advisors, stage and launch scope.</p>
     <p>Product research only, not clinical or legal advice. The markdown versions live in <code>docs/research/</code> of the PainLess repository.</p>
   </div>
 </footer>

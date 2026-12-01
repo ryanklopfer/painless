@@ -8,6 +8,7 @@ PainLess is an auto-regulating, therapeutic strength-training app: *therapeutic 
 | File | What it is |
 |---|---|
 | [competitive-synthesis.md](competitive-synthesis.md) | **Start here.** Cross-competitor matrix, onboarding sequences, autoregulation signals, adopt/avoid patterns, 10 openings for PainLess, open decisions |
+| [swot.md](swot.md) | SWOT for PainLess (with likelihood and impact on threats), a TOWS strategy matrix, a SWOT for each competitor, and a watchlist of four emerging apps |
 | [competitors/juggernautai.md](competitors/juggernautai.md) | JuggernautAI teardown: AI powerlifting coach with the deepest effort-based autoregulation |
 | [competitors/prehab.md](competitors/prehab.md) | [P]rehab teardown: consumer rehab app built by physical therapists; routes users by pain band into fixed programs |
 | [competitors/hinge-health.md](competitors/hinge-health.md) | Hinge Health teardown: employer-paid digital MSK leader with clinical screening and a care team |
@@ -45,6 +46,8 @@ Every teardown follows one template:
 5. Start from submaximal, symptom-anchored baselines; no max testing.
 6. Explain every change in one line ("Adapted from yesterday's pain score").
 7. Show value before the paywall, with one trial rule for every plan.
+
+**The window is narrowing.** Four small apps launched in 2025–26 each do a slice of this: Repsense, PRISM, FlexPath and RehabFlow. None combines a graded pain scale, effort, real load, a safety screen and therapeutic positioning. PainLess's edge has to be depth and trust; see the [SWOT](swot.md).
 
 **Decisions for the team** (detailed in the synthesis, §8): primary user; how involved clinicians are; wellness vs medical-device stance; consumer only or B2B later; which outcome measures to report.
 

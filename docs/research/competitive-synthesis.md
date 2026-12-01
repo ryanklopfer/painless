@@ -144,6 +144,14 @@ Sources: §3.2 and §4.5 of each teardown.
 
 **Where not to compete yet:** human care teams at scale, employer sales, and medical-device claims (Hinge's moat; see [H 4.6](competitors/hinge-health.md#46-monetization--paywall) and [H 4.8](competitors/hinge-health.md#48-safety-clinical--compliance)).
 
+**Emerging entrants (added 2026-12-01).** The finding above covers the three major competitors. Four small apps checked on the App Store each do a slice of the PainLess idea, though none combines the parts:
+- Repsense: a per-set "Pain" rating that backs off load.
+- PRISM: knee exercises that adapt to pain and difficulty feedback.
+- FlexPath: effort and pain notes that generate the next session.
+- RehabFlow: tracks pain before and after each session.
+
+The idea is easy to copy at a basic level, so depth and trust have to carry the difference. See the [SWOT watchlist](swot.md#4-emerging-entrants-watchlist).
+
 ## 7. Pricing reference
 
 | Product | Monthly | Annual | Trial | Notes |
