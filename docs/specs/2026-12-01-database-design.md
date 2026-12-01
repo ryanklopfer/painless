@@ -489,10 +489,11 @@ Not legal advice. A lawyer reviews the privacy policy and the regulatory stance 
 Numbered F1–F10 here so they aren't confused with GitHub issue numbers. Each becomes one GitHub issue, one branch and one PR. **Ask first** marks the approvals each one carries.
 - **All of them wait for PR #4,** which adds `package.json`, the CI workflow and the `.gitignore`.
 - **F1 adds a `db` commit scope** to AGENTS.md, so the later titles follow the rules.
+- **The cloud-session notes** (Supabase hosts blocked, testing SQL with the sandbox's Postgres) go in `CLAUDE.md` through their own PR, not through F1.
 
 | # | Title | What | Ask first |
 |---|---|---|---|
-| F1 | `docs(claude): add supabase/, src/data/ and the db scope to AGENTS.md` | Structure rows; commands; the cloud-session note (Supabase hosts blocked, read docs from GitHub); new boundaries: "Ask first: schema or RLS changes"; "Never: the secret key in the app or repo; never edit a merged migration" | rules |
+| F1 | `docs(claude): add supabase/, src/data/ and the db scope to AGENTS.md` | Structure rows; commands; new boundaries: "Ask first: schema or RLS changes"; "Never: the secret key in the app or repo; never edit a merged migration" | rules |
 | F2 | `chore(db): create Supabase dev and prod projects` | Founder steps (below). Turn on anonymous sign-ins and Manual Linking; configure Apple, Google and email-code providers, SMTP and both email templates; sign the DPA; spend cap and a database-size alert; `supabase init` → `supabase/` with `config.toml` and the `README.md` runbook (pinned CLI version); `.env.example` | picks the SMTP provider |
 | F3 | `feat(db): add initial schema, RLS and pgTAP tests` | First migration: the tables in §3, policies and grants in §4, the `private` helpers (`stamp_row`, soft-delete spread, `has_health_consent`), `delete_my_account()` (proved first), generated types, the §6 pgTAP list | schema |
 | F4 | `ci(db): add database job` | Pinned CLI, local Postgres, migrations, pgTAP, `db lint`, `db advisors`, types drift check | `.github/` |
