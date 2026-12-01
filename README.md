@@ -1,6 +1,6 @@
 # PainLess
 
-*Therapeutic exercise that adapts to you.*
+_Therapeutic exercise that adapts to you._
 
 PainLess is an auto-regulating therapeutic strength-training app for iOS and Android. It adjusts what you lift next from how hard the last sets felt **and** how much they hurt, using a pain-monitoring rule as the gate for progression. It's built with Expo (SDK 58) and Expo Router.
 

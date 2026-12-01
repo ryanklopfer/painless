@@ -4,7 +4,7 @@ Read this before every task. It is the contract for every agent and contributor 
 
 ## Project
 
-PainLess is an auto-regulating therapeutic strength-training app for iOS and Android: *Therapeutic exercise that adapts to you.* It changes what you lift next based on effort **and** pain.
+PainLess is an auto-regulating therapeutic strength-training app for iOS and Android: _Therapeutic exercise that adapts to you._ It changes what you lift next based on effort **and** pain.
 
 - **Brand:** always write "PainLess" (capital P and L). Font is Nunito; the palette is sage/teal from the mascot. **No red anywhere in the UI.**
 - **Design system (the Pebble theme; build all UI from it):** https://claude.ai/artifact/UfP53tWM2X9Fr2wFKrbezp
@@ -53,18 +53,18 @@ CI=1 EXPO_OFFLINE=1 npx expo start --web --port 8081   # web preview in a cloud 
 
 Single Expo app at the repo root (see [ADR 0001](docs/decisions/0001-single-app-at-root.md)).
 
-| Path | What goes there |
-|---|---|
-| `src/app/` | Expo Router routes **only**. Every file is a screen; `_layout.tsx` defines navigators |
-| `src/screens/` | Screen bodies that routes render, with their private sub-components |
-| `src/components/` | Shared UI (button, card, pain meter). Kebab-case files, one named export each |
-| `src/engine/` | Autoregulation rules (pain, effort, readiness, progression). Plain TypeScript; **no React or React Native imports** |
-| `src/hooks/`, `src/utils/` | Reusable hooks; standalone helpers |
-| `src/theme.ts`, `src/constants.ts` | Design tokens; app constants |
-| `assets/` | Icons, splash, mascot, fonts |
-| `scripts/` | Repo scripts run with `node scripts/<name>.js` (none yet) |
-| `docs/` | `research/`, `reference/`, `specs/` (PRD and designs), `decisions/` (ADRs) |
-| `.github/` | CI, PR and issue templates, Dependabot, ruleset JSON |
+| Path                               | What goes there                                                                                                     |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `src/app/`                         | Expo Router routes **only**. Every file is a screen; `_layout.tsx` defines navigators                               |
+| `src/screens/`                     | Screen bodies that routes render, with their private sub-components                                                 |
+| `src/components/`                  | Shared UI (button, card, pain meter). Kebab-case files, one named export each                                       |
+| `src/engine/`                      | Autoregulation rules (pain, effort, readiness, progression). Plain TypeScript; **no React or React Native imports** |
+| `src/hooks/`, `src/utils/`         | Reusable hooks; standalone helpers                                                                                  |
+| `src/theme.ts`, `src/constants.ts` | Design tokens; app constants                                                                                        |
+| `assets/`                          | Icons, splash, mascot, fonts                                                                                        |
+| `scripts/`                         | Repo scripts run with `node scripts/<name>.js` (none yet)                                                           |
+| `docs/`                            | `research/`, `reference/`, `specs/` (PRD and designs), `decisions/` (ADRs)                                          |
+| `.github/`                         | CI, PR and issue templates, Dependabot, ruleset JSON                                                                |
 
 ### Routing
 
@@ -97,7 +97,11 @@ export function PainChip({ score }: PainChipProps) {
 }
 
 const styles = StyleSheet.create({
-  chip: { backgroundColor: colors.surface, padding: spacing.sm, borderRadius: spacing.sm },
+  chip: {
+    backgroundColor: colors.surface,
+    padding: spacing.sm,
+    borderRadius: spacing.sm,
+  },
   label: { color: colors.text },
 });
 ```
@@ -115,6 +119,7 @@ Prettier formats everything (`npm run format`); ESLint uses `eslint-config-expo`
 ## Boundaries
 
 **Always**
+
 - Run `npm run check` before every commit.
 - Follow the layout.
 - Use Conventional Commits.
@@ -122,6 +127,7 @@ Prettier formats everything (`npm run format`); ESLint uses `eslint-config-expo`
 - Add packages with `npx expo install`.
 
 **Ask first**
+
 - Adding/removing dependencies.
 - Changing `.github/`, rulesets, `eas.json`, app identifiers.
 - Changing pain/progression thresholds in `src/engine/`.
@@ -130,6 +136,7 @@ Prettier formats everything (`npm run format`); ESLint uses `eslint-config-expo`
 - Any `eas` command.
 
 **Never**
+
 - Merge a PR, run `gh pr merge` or turn on auto-merge (only the user merges).
 - Commit secrets, `.env*`, keys or certificates.
 - Push to `main` or force-push shared branches.
