@@ -13,7 +13,7 @@
 ## Global Constraints
 
 - Versions: `expo ~58.1.0`, `react-native 0.88.1`, `react 19.3.0`, `typescript ~6.0.3`; Node `22` (`.nvmrc`), npm 10.
-- Add packages only with `npx expo install <pkg>` (`-- --save-dev` for dev). The only new dev dependencies allowed: `jest-expo`, `jest`, `@types/jest`, `@testing-library/react-native`, `eslint`, `eslint-config-expo`, `prettier`, `eslint-config-prettier`.
+- Add packages only with `npx expo install <pkg>` (`-- --save-dev` for dev). The only new dev dependencies allowed: `jest-expo`, `jest`, `@types/jest`, `@testing-library/react-native`, `eslint`, `eslint-config-expo`, `prettier`, `eslint-config-prettier`. The only new runtime dependency: `@expo-google-fonts/nunito` (Amendment 1).
 - Expo CLI here runs with `EXPO_OFFLINE=1` (and `CI=1` for non-interactive). Never run `eas`.
 - The brand is written "PainLess". Never use red in the UI.
 - Commits follow Conventional Commits, `type(scope): summary` (types `feat fix docs chore test refactor ci`; scopes `app engine ui docs research claude ci deps`), and end with the session's attribution lines.
@@ -138,12 +138,12 @@ Before Task 5: confirm PR 1 is merged (`gh api repos/ryanklopfer/painless/pulls/
 ### Task 5: Scaffold the SDK 58 app at the root
 
 **Files:**
-- Create: `package.json`, `package-lock.json`, `app.json`, `tsconfig.json`, `.gitignore`, `assets/**`, `src/app/_layout.tsx`, `src/app/index.tsx`, `src/screens/home.tsx`, `src/theme.ts`, `src/constants.ts`, and `.gitkeep` in `src/components/`, `src/engine/`, `src/hooks/`
+- Create: `package.json`, `package-lock.json`, `app.json`, `tsconfig.json`, `.gitignore`, `assets/**`, `src/app/_layout.tsx`, `src/app/index.tsx`, `src/screens/home.tsx`, `src/constants.ts`, and `.gitkeep` in `src/components/`, `src/engine/`, `src/hooks/`
 - Modify: `AGENTS.md` (merge in the template sections)
 - Delete (from the template copy): `LICENSE`, `.claude/settings.json`, `scripts/reset-project.js` and its `reset-project` script, `.vscode/` (keep it only if it holds nothing personal)
 
 **Interfaces:**
-- Produces: `src/screens/home.tsx` exporting `Home(): JSX.Element`, rendered by `src/app/index.tsx`; `src/theme.ts` exporting `colors` (keys `background, surface, text, primary`) and `spacing` (keys `xs, sm, md, lg`), as used by the AGENTS.md code-style example (placeholder sage/teal values, no red); the `@/*` → `./src/*` path alias.
+- Produces: `src/screens/home.tsx` exporting `Home(): JSX.Element` (a plain-text placeholder that Task 6b styles), rendered by `src/app/index.tsx`; the `@/*` → `./src/*` path alias. There's no theme file here; Task 6b creates `src/theme/` (Amendment 1).
 
 - [ ] **Step 1: Generate the template outside the repo.**
   Run: `cd <scratchpad> && CI=1 npx create-expo-app@latest painless --template default --no-install`
@@ -205,6 +205,59 @@ Before Task 5: confirm PR 1 is merged (`gh api repos/ryanklopfer/painless/pulls/
   Expected: exit 0, with nothing reported from `dist/` or `docs/`.
 - [ ] **Step 9: Commit** after the verify skill. Message: `chore(app): add Jest, ESLint, Prettier and check script`
 
+### Task 6b: Pebble design layer (Amendment 1)
+
+**Files:**
+- Create: `design/tokens.json`, `design/README.md`, `scripts/sync-tokens.js`, `scripts/sync-tokens.test.js`, `src/theme/tokens.ts` (generated), `src/theme/index.ts`, `src/theme/index.test.ts`, `src/screens/home.test.tsx`, `assets/images/mascot.png`, `docs/decisions/0004-pebble-design-system.md`
+- Modify: `package.json` (scripts `tokens:sync`, `tokens:check`; `check` gains `tokens:check`), `app.json` (icon, splash, favicon), `src/app/_layout.tsx` (fonts), `src/screens/home.tsx`, `AGENTS.md`, `docs/decisions/README.md`, `docs/reference/walkthrough/README.md`
+- Replace: `assets/images/icon.png` and `favicon.png` with the mascot original
+
+**Interfaces:**
+- Consumes: Jest from Task 6; `Home()` from Task 5.
+- Produces:
+  - `scripts/sync-tokens.js`, CommonJS: `buildThemeSource(tokens: object): string` (pure and deterministic) and `toCamel(name: string): string`. CLI: no flag writes `src/theme/tokens.ts`; `--check` exits 1 and prints "src/theme/tokens.ts is out of date: run npm run tokens:sync" on any difference.
+  - `src/theme/tokens.ts`, every export `as const`:
+    - `colors` (Pebble's colour names in camelCase, aliases resolved)
+    - `space` (keys 1, 2, 3, 4, 5, 6, 8, 10 → numbers)
+    - `radius` (sm, md, lg, xl, pill)
+    - `shadow` (card, button, sheet → CSS strings)
+    - `size` (target, control, controlLg, chip, tabbar)
+    - `type` (each style is `{ fontFamily, fontSize, lineHeight, letterSpacing? }`)
+    - `fontFaces` (weight → face name: 500 `Nunito_500Medium`, 600 `Nunito_600SemiBold`, 700 `Nunito_700Bold`, 800 `Nunito_800ExtraBold`, 900 `Nunito_900Black`)
+  - `src/theme/index.ts`: `export * from './tokens'` and `painRamp: readonly string[]`, which is `[mint50, mint100, mint200, sage250, sage300, sage350, sage400, sage450, teal500, teal600, teal700]` from `colors`.
+
+- [ ] **Step 1: Copy the tokens.** Read `project/tokens.json` from https://claude.ai/artifact/UfP53tWM2X9Fr2wFKrbezp and save it unchanged as `design/tokens.json`.
+  Run: `sha256sum design/tokens.json`. Expected: `1fb6b0407bd3f66eda4a51261086ac4ea890375e267780309fa783cbb02f3ba9` (artifact version 1796104482-cb47).
+- [ ] **Step 2: Write the failing generator tests** in `scripts/sync-tokens.test.js`:
+  - `toCamel('ink-muted') === 'inkMuted'` and `toCamel('size-control-lg') === 'sizeControlLg'`.
+  - The output contains `line: '#C5E4C6'`, because the `{mint-200}` alias is resolved.
+  - It contains `5: 20` under `space` (from `'20px'`).
+  - The `display` style has `letterSpacing: -1.12` (−0.02em × 56) and `fontFamily: 'Nunito_900Black'`.
+  - It contains `card: '0 10px 28px -18px rgba(42, 101, 112, 0.45)'`.
+  - It throws `/unknown alias \{nope\}/` for a colour value of `{nope}`, and `/no Nunito face for weight 300/` for `fontWeight: 300`.
+  - Two calls on the same input return identical strings.
+- [ ] **Step 3: Run `npx jest scripts/sync-tokens.test.js`.** Expected: FAIL (cannot find module).
+- [ ] **Step 4: Implement `scripts/sync-tokens.js`** to the interface above. The generated file starts with `// Generated by scripts/sync-tokens.js from design/tokens.json. Do not edit.`
+- [ ] **Step 5: Run the test again.** Expected: PASS. Then run `npm run tokens:sync && npm run tokens:check`. Expected: exit 0.
+- [ ] **Step 6: Write the failing theme and screen tests:**
+  - `src/theme/index.test.ts`: `painRamp` has length 11, `painRamp[0] === colors.mint50` and `painRamp[10] === colors.teal700`. The **no-red guard**: for every colour, the HSL hue is not in [350°, 360°] ∪ [0°, 10°] when saturation > 0.35 (coral-400 at about 14° passes).
+  - `src/screens/home.test.tsx`: renders `Home`, finds the text "PainLess" and the text "Therapeutic exercise that adapts to you.", and finds an image with the accessibility label "PainLess mascot".
+- [ ] **Step 7: Run both tests.** Expected: FAIL. `painRamp` isn't exported yet, and Home has no mascot.
+- [ ] **Step 8: Implement.**
+  - Write `src/theme/index.ts`.
+  - Run `npx expo install @expo-google-fonts/nunito`.
+  - In `_layout.tsx`, load the five faces with `useFonts`, hold the splash (`SplashScreen.preventAutoHideAsync`) until they load, and render a header-less `Stack`.
+  - Restyle `Home`: `colors.ground` background, the mascot (`expo-image`, 120px tall, `accessibilityLabel="PainLess mascot"`), the wordmark in `type.display` with `colors.ink`, and the tagline in `type.body` with `colors.inkMuted`.
+  - Download both mascot images from the design system's asset store (asset ids `a1ab8d98958feaa9cc2217e21a192f84` cutout → `assets/images/mascot.png`; `fe57400aabe0d6ec1c4b50c64d090f2b` original → `icon.png` and `favicon.png`).
+  - In `app.json`: set `icon` to `./assets/images/icon.png`; remove `ios.icon` (`expo.icon`) and the Android adaptive-icon images, keeping `adaptiveIcon.backgroundColor` `#F3F6F1` with the foreground set to `./assets/images/mascot.png`; give the splash plugin `image` `./assets/images/mascot.png`, `backgroundColor` `#F3F6F1` and `imageWidth` 120. Delete the template's unused images.
+- [ ] **Step 9: Run `npm run check`.** Expected: exit 0. Then the verify skill's web screenshot: the mascot, wordmark and tagline on a pale-green ground, with no page errors.
+- [ ] **Step 10: Write the docs.**
+  - `design/README.md`: source URL, synced version, sha256, and how to resync (read `project/tokens.json`, save it unchanged, `npm run tokens:sync`, PR).
+  - ADR 0004, plus its row in the decisions README index.
+  - AGENTS.md changes from Amendment 1. The style example becomes `import { colors, radius, space } from '@/theme'` with `colors.surface`, `colors.ink`, `space[3]` and `radius.md`.
+  - Walkthrough question 1 marked answered.
+- [ ] **Step 11: Commit** after the verify skill. Message: `feat(ui): add Pebble design tokens, Nunito and mascot`
+
 ### Task 7: CI workflow, PR 2, and making `checks` required
 
 **Files:**
@@ -219,7 +272,7 @@ Before Task 5: confirm PR 1 is merged (`gh api repos/ryanklopfer/painless/pulls/
   - `on.pull_request.branches: [main]` and `on.push.branches: [main]`.
   - `concurrency: { group: ci-${{ github.ref }}, cancel-in-progress: true }` and `permissions: { contents: read }`.
   - `actions/checkout@v4`, then `actions/setup-node@v4` with `node-version-file: .nvmrc` and `cache: npm`.
-  - Steps: `npm ci`, `npm run typecheck`, `npm run lint`, `npm run format:check`, `npm run test:coverage`, `npx expo-doctor`, `npx expo export --platform web --output-dir /tmp/web`.
+  - Steps: `npm ci`, `npm run typecheck`, `npm run lint`, `npm run format:check`, `npm run tokens:check`, `npm run test:coverage`, `npx expo-doctor`, `npx expo export --platform web --output-dir /tmp/web`.
   - Job-level `env: { CI: 1 }`.
 - [ ] **Step 2: Check the YAML parses.** Run `python3 -c 'import yaml; yaml.safe_load(open(".github/workflows/ci.yml"))'`. Expected: no output.
 - [ ] **Step 3: Commit** (`ci(ci): add checks workflow on pull requests and main`). Push, then open PR 2 against `main`, titled `chore(app): scaffold Expo SDK 58 app with CI`, with a body that follows the template.
@@ -240,3 +293,4 @@ Recorded during execution, 2026-12-01. They follow spec §8 ("if GitHub refuses 
 - **Ruleset:** instead of creating it over the API and adding `checks` later (Task 1 Step 5, Task 7 Step 5), the final ruleset, including the required `checks`, is committed as `.github/rulesets/protect-main.json`. The founder imports it **right after PR 1 merges, before PR 2 merges**; `.github/rulesets/README.md` has the steps. Task 7 Step 5 becomes "confirm the founder's import with the rules API", and Task 1 Step 6 moves to Task 7 Step 8.
 - **Task 3, Step 3:** Dependabot alerts and security updates can't be turned on over the API (403). The founder enables them in Settings → Advanced Security.
 - **PR titles** use the allowed scopes. PR 1 is `chore(claude): add agent rules, GitHub templates and decision records`, because `repo` isn't an allowed scope.
+- **Amendment 1 (Pebble):** Task 6b was added between Tasks 6 and 7. Task 5 no longer creates a placeholder `src/theme.ts`. Task 7's CI runs `npm run tokens:check`. `@expo-google-fonts/nunito` is the one new runtime dependency.

@@ -77,7 +77,7 @@ These are the things to fix, not copy.
 
 ## Open questions for the spec
 
-1. Which theme: Pebble, Instrument, Lamplight, or a mix?
+1. ~~Which theme: Pebble, Instrument, Lamplight, or a mix?~~ **Answered 2026-12-01:** Pebble, which is now the PainLess design system. Its tab bar is Today, Plan, Progress and You, replacing the walkthrough's five tabs. See [ADR 0004](../../decisions/0004-pebble-design-system.md).
 2. What's in v1? The six screens above, plus Profile, the check-in flow and workout logging?
 3. Where does data live: only on the phone, or a backend with accounts?
 4. Should autoregulation follow real rules (which ones?) or run on demo data?
