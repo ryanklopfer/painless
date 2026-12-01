@@ -17,7 +17,7 @@ claude -p "Reply with the single word OK." --output-format stream-json --verbose
 
 - In the init event, check `plugins[].source`, `skills`, and `mcp_servers[].status`.
 - Put the prompt **before** `--allowedTools` (e.g. `--allowedTools Skill`), or the flag swallows the prompt.
-- **Gotcha:** the Expo plugin is also synced from the user's claude.ai account (`source: expo@synced`), so it loads in every session. Only `source: expo@anthropic-plugin-directory` comes from this repo's setting. For a clean state, set `CLAUDE_CONFIG_DIR=$(mktemp -d)`. Seen on 2026-12-01: with a fresh config, the repo setting did not install the directory plugin; the synced copy loaded instead.
+- **Gotcha:** the Expo plugin is also synced from the user's claude.ai account (`source: expo@synced`, an older version), so it loads in every session. The repo's setting asks for `expo@expo-plugins`, from the GitHub marketplace `expo/skills`. For a clean state, set `CLAUDE_CONFIG_DIR=$(mktemp -d)`. Seen on 2026-12-01: with a fresh config, the repo setting did not install the plugin and the synced copy loaded instead. Once `claude plugin marketplace add expo/skills && claude plugin install expo@expo-plugins --scope user` has run, only the GitHub copy loads.
 - Expo's server (`plugin:expo:expo`) reports `needs-auth` in headless agents. That means `mcp.expo.dev` is reachable (it's allowed in the "painless" cloud environment) but needs an Expo sign-in.
 - To prove a skill works, invoke it: `claude -p "Invoke the expo:expo-router skill, then ..." --allowedTools Skill`, and look for a `Skill` tool_use plus an answer drawn from it.
 
