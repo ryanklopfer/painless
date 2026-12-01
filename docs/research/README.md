@@ -11,7 +11,7 @@ PainLess is an auto-regulating, therapeutic strength-training app: *therapeutic 
 | [competitors/juggernautai.md](competitors/juggernautai.md) | JuggernautAI teardown: AI powerlifting coach with the deepest effort-based autoregulation |
 | [competitors/prehab.md](competitors/prehab.md) | [P]rehab teardown: consumer rehab app built by physical therapists; routes users by pain band into fixed programs |
 | [competitors/hinge-health.md](competitors/hinge-health.md) | Hinge Health teardown: employer-paid digital MSK leader with clinical screening and a care team |
-| [report.html](report.html) | The same research as one designed web page (synthesis first, full teardowns in tabs) |
+| [report.html](report.html) | The same research as one designed web page (synthesis first, full teardowns in tabs). Published privately at https://claude.ai/artifact/FKxxJy8r8PXM3GFDdsZiEP (the owner shares it from the page's Share menu) |
 
 Every teardown follows one template:
 1. Snapshot
