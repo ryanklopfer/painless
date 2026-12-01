@@ -1,6 +1,6 @@
 # PainLess: agent rules
 
-Read this before every task. It is the contract for anyone, human or agent, working in this repo.
+Read this before every task. It is the contract for every agent and contributor working in this repo. "The user" means the founder: the repo owner, and the only person who merges.
 
 ## Project
 
@@ -25,6 +25,10 @@ npx expo install <pkg>     # the ONLY way to add a package (-- --save-dev for de
 CI=1 EXPO_OFFLINE=1 npx expo start --web --port 8081   # web preview in a cloud session
 ```
 
+- **`EXPO_OFFLINE=1`:** Claude cloud sessions can't reach `api.expo.dev`, so the Expo CLI must run offline there. Never run `eas` from a cloud session.
+- **Seeing a change work:** follow [.claude/skills/verify/SKILL.md](.claude/skills/verify/SKILL.md) (web build + Playwright screenshot).
+- CI also runs `npx expo-doctor` and a web export. If you touched `src/engine/`, run `npm run test:coverage` before opening the PR.
+
 ## Testing
 
 - **Framework:** Jest with the `jest-expo` preset; React Native Testing Library for components.
@@ -46,6 +50,7 @@ Single Expo app at the repo root (see [ADR 0001](docs/decisions/0001-single-app-
 | `src/hooks/`, `src/utils/` | Reusable hooks; standalone helpers |
 | `src/theme.ts`, `src/constants.ts` | Design tokens; app constants |
 | `assets/` | Icons, splash, mascot, fonts |
+| `scripts/` | Repo scripts run with `node scripts/<name>.js` (none yet) |
 | `docs/` | `research/`, `reference/`, `specs/` (PRD and designs), `decisions/` (ADRs) |
 | `.github/` | CI, PR and issue templates, Dependabot, ruleset JSON |
 

@@ -7,3 +7,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # PR titles become squash commits on main, so keep them Conventional:
+    # "ci(deps): bump actions/checkout from 4 to 5".
+    commit-message:
+      prefix: ci
+      include: scope
+    labels: ['type:chore', 'area:infra']

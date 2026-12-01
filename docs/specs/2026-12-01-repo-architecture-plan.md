@@ -143,12 +143,12 @@ Before Task 5: confirm PR 1 is merged (`gh api repos/ryanklopfer/painless/pulls/
 - Delete (from the template copy): `LICENSE`, `.claude/settings.json`, `scripts/reset-project.js` and its `reset-project` script, `.vscode/` (keep it only if it holds nothing personal)
 
 **Interfaces:**
-- Produces: `src/screens/home.tsx` exporting `Home(): JSX.Element`, rendered by `src/app/index.tsx`; `src/theme.ts` exporting `colors` and `spacing` (placeholder sage/teal values, no red); the `@/*` → `./src/*` path alias.
+- Produces: `src/screens/home.tsx` exporting `Home(): JSX.Element`, rendered by `src/app/index.tsx`; `src/theme.ts` exporting `colors` (keys `background, surface, text, primary`) and `spacing` (keys `xs, sm, md, lg`), as used by the AGENTS.md code-style example (placeholder sage/teal values, no red); the `@/*` → `./src/*` path alias.
 
 - [ ] **Step 1: Generate the template outside the repo.**
   Run: `cd <scratchpad> && CI=1 npx create-expo-app@latest painless --template default --no-install`
   Expected: `<scratchpad>/painless/package.json` has `"expo": "~58.1.0"`. If the minor version differs, stop and report.
-- [ ] **Step 2: Copy it into the repo root.** Copy everything except `.git/`, `node_modules/` and the items under "Delete". Merge `.gitignore` (keep all template lines, and add `coverage/`).
+- [ ] **Step 2: Copy it into the repo root.** Copy everything except `.git/`, `node_modules/`, `README.md`, `AGENTS.md`, `CLAUDE.md` (if present) and the items under "Delete". PR 1's README and AGENTS.md must not be overwritten; read the template's AGENTS.md from the scratchpad copy in Step 4. Merge `.gitignore` (keep all template lines, and add `coverage/`).
 - [ ] **Step 3: Rename and trim.**
   - In `app.json`: `name: "PainLess"`, `slug: "painless"`, `scheme: "painless"`, `web.output: "single"`. Add no `ios.bundleIdentifier` and no `android.package`.
   - In `package.json`: `"name": "painless"`.
@@ -231,3 +231,12 @@ Before Task 5: confirm PR 1 is merged (`gh api repos/ryanklopfer/painless/pulls/
   Run: `gh api repos/ryanklopfer/painless/rules/branches/main --jq '.[] | select(.type=="required_status_checks") | .parameters.strict_required_status_checks_policy'` and the spec's settings query.
   Expected: `true`; default branch `main`; squash only; delete-on-merge `true`. Report `private` as is (it's the user's step).
 - [ ] **Step 9: Stop.** Report the PR 2 link, what passed, and what's pending for the user (merge, Pro, private). **Wait for the user to merge.** Ask before deleting `claude/awesome-mccarthy-sm9tgh`.
+
+## Deviations
+
+Recorded during execution, 2026-12-01. They follow spec §8 ("if GitHub refuses any admin call from the session, that step becomes click-by-click instructions for the user").
+
+- **Task 1, Steps 2, 3, 5 and 6:** the GitHub proxy refuses default-branch rename, repo settings and ruleset writes (HTTP 403). The founder renames the branch and sets the merge settings in Settings. Labels worked through the API; the existing non-default `accessibility` label is kept.
+- **Ruleset:** instead of creating it over the API and adding `checks` later (Task 1 Step 5, Task 7 Step 5), the final ruleset, including the required `checks`, is committed as `.github/rulesets/protect-main.json`. The founder imports it **right after PR 1 merges, before PR 2 merges**; `.github/rulesets/README.md` has the steps. Task 7 Step 5 becomes "confirm the founder's import with the rules API", and Task 1 Step 6 moves to Task 7 Step 8.
+- **Task 3, Step 3:** Dependabot alerts and security updates can't be turned on over the API (403). The founder enables them in Settings → Advanced Security.
+- **PR titles** use the allowed scopes. PR 1 is `chore(claude): add agent rules, GitHub templates and decision records`, because `repo` isn't an allowed scope.
