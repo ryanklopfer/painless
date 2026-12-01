@@ -7,8 +7,8 @@ Read this before every task. It is the contract for every agent and contributor 
 PainLess is an auto-regulating therapeutic strength-training app for iOS and Android: *Therapeutic exercise that adapts to you.* It changes what you lift next based on effort **and** pain.
 
 - **Brand:** always write "PainLess" (capital P and L). Font is Nunito; the palette is sage/teal from the mascot. **No red anywhere in the UI.**
-- **Design system:** https://claude.ai/artifact/UfP53tWM2X9Fr2wFKrbezp
-- **Theme directions (Pebble, Instrument, Lamplight; not yet picked):** https://claude.ai/artifact/5i62a5wfq1xsw5HkiXzuUd
+- **Design system (the Pebble theme; build all UI from it):** https://claude.ai/artifact/UfP53tWM2X9Fr2wFKrbezp
+- **Theme directions canvas (Pebble picked 2026-12-01; Instrument and Lamplight are unused alternatives):** https://claude.ai/artifact/5i62a5wfq1xsw5HkiXzuUd
 - **Research:** [docs/research/](docs/research/README.md). **Feature reference:** [docs/reference/walkthrough/](docs/reference/walkthrough/README.md).
 - **Decisions and specs:** [docs/decisions/](docs/decisions/README.md), [docs/specs/](docs/specs/).
 
