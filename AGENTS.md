@@ -87,7 +87,8 @@ Prettier formats everything (`npm run format`); ESLint uses `eslint-config-expo`
 - **One job = one issue = one branch = one PR = one conversation.** The founder opens each session with an issue link. If there is no issue, work from the founder's message and offer to open one.
 - **Branches:** `claude/*` (assigned to Claude sessions) or `<type>/<short-desc>` for humans, e.g. `feat/check-in-flow`. Never commit to `main`.
 - **Commits and PR titles:** Conventional Commits, `type(scope): summary`. Types: `feat fix docs chore test refactor ci`. Scopes: `app engine ui docs research claude ci deps`. PRs are squash-merged, so the PR title becomes the commit on `main`.
-- **PRs:** fill in the template, put `Closes #N` in the body, and add the `clinical-review` label if you touched `src/engine/` or Learn content. Open a ready (not draft) PR once `npm run check` passes, then **stop and report**. Only the founder merges.
+- **PRs:** fill in the template and put `Closes #N` in the body. Open a ready (not draft) PR once `npm run check` passes, then **stop and report**. Only the founder merges.
+- **Labels:** every issue and PR gets one `type:*` (`feature`, `bug`, `chore`) and each `area:*` it touches (`engine`, `ui`, `docs`, `infra`). Add `clinical-review` if you touched `src/engine/` or Learn content.
 - `main` is protected: PR required, the `checks` CI job must pass on an up-to-date branch, linear history, no force pushes.
 
 ## Boundaries
