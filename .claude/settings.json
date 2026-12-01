@@ -1,5 +1,13 @@
 {
+  "extraKnownMarketplaces": {
+    "expo-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "expo/skills"
+      }
+    }
+  },
   "enabledPlugins": {
-    "expo@anthropic-plugin-directory": true
+    "expo@expo-plugins": true
   }
 }
