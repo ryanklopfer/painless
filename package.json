@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {
+    "@expo-google-fonts/nunito": "^0.4.2",
     "@expo/ui": "~58.0.30",
     "expo": "~58.1.0",
     "expo-constants": "~58.0.16",
@@ -50,7 +51,9 @@
     "format:check": "prettier --check .",
     "test": "jest",
     "test:coverage": "jest --ci --coverage",
-    "check": "npm run typecheck && npm run lint && npm run format:check && npm test"
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run tokens:check && npm test",
+    "tokens:sync": "node scripts/sync-tokens.js",
+    "tokens:check": "node scripts/sync-tokens.js --check"
   },
   "private": true,
   "jest": {
@@ -62,6 +65,9 @@
     ],
     "modulePathIgnorePatterns": [
       "<rootDir>/.claude/worktrees/"
-    ]
+    ],
+    "moduleNameMapper": {
+      "^@/assets/(.*)$": "<rootDir>/assets/$1"
+    }
   }
 }
