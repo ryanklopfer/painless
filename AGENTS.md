@@ -1,0 +1,113 @@
+# PainLess: agent rules
+
+Read this before every task. It is the contract for anyone, human or agent, working in this repo.
+
+## Project
+
+PainLess is an auto-regulating therapeutic strength-training app for iOS and Android: *Therapeutic exercise that adapts to you.* It changes what you lift next based on effort **and** pain.
+
+- **Brand:** always write "PainLess" (capital P and L). Font is Nunito; the palette is sage/teal from the mascot. **No red anywhere in the UI.**
+- **Design system:** https://claude.ai/artifact/UfP53tWM2X9Fr2wFKrbezp
+- **Theme directions (Pebble, Instrument, Lamplight; not yet picked):** https://claude.ai/artifact/5i62a5wfq1xsw5HkiXzuUd
+- **Research:** [docs/research/](docs/research/README.md). **Feature reference:** [docs/reference/walkthrough/](docs/reference/walkthrough/README.md).
+- **Decisions and specs:** [docs/decisions/](docs/decisions/README.md), [docs/specs/](docs/specs/).
+
+## Commands
+
+```bash
+npm ci                     # install exactly what package-lock.json says
+npm start                  # Expo dev server
+npm run check              # typecheck + lint + format check + tests — run before every commit
+npm test -- <path>         # one test file
+npm run test:coverage      # tests with coverage (what CI runs)
+npm run format             # fix formatting
+npx expo install <pkg>     # the ONLY way to add a package (-- --save-dev for dev tools)
+CI=1 EXPO_OFFLINE=1 npx expo start --web --port 8081   # web preview in a cloud session
+```
+
+## Testing
+
+- **Framework:** Jest with the `jest-expo` preset; React Native Testing Library for components.
+- **Where:** next to the file under test, as `name.test.ts` or `name.test.tsx`. No `__tests__/` folders.
+- **Engine:** every rule in `src/engine/` has tests, including edge cases (pain exactly at a threshold, missing check-ins, first session). Coverage on `src/engine/**` must stay at or above 90% lines and branches. The threshold is switched on in `package.json` by the PR that adds the first engine file.
+- **What to test:** behavior a user would notice, not layout or styling.
+- Write the failing test first, watch it fail, then make it pass.
+
+## Structure
+
+Single Expo app at the repo root (see [ADR 0001](docs/decisions/0001-single-app-at-root.md)).
+
+| Path | What goes there |
+|---|---|
+| `src/app/` | Expo Router routes **only**. Every file is a screen; `_layout.tsx` defines navigators |
+| `src/screens/` | Screen bodies that routes render, with their private sub-components |
+| `src/components/` | Shared UI (button, card, pain meter). Kebab-case files, one named export each |
+| `src/engine/` | Autoregulation rules (pain, effort, readiness, progression). Plain TypeScript; **no React or React Native imports** |
+| `src/hooks/`, `src/utils/` | Reusable hooks; standalone helpers |
+| `src/theme.ts`, `src/constants.ts` | Design tokens; app constants |
+| `assets/` | Icons, splash, mascot, fonts |
+| `docs/` | `research/`, `reference/`, `specs/` (PRD and designs), `decisions/` (ADRs) |
+| `.github/` | CI, PR and issue templates, Dependabot, ruleset JSON |
+
+## Code style
+
+TypeScript, strict. Kebab-case file names, named exports, `@/` imports, colors and spacing from `@/theme` (never hex literals in components), and `StyleSheet.create` at the bottom of the file:
+
+```tsx
+// src/components/pain-chip.tsx
+import { StyleSheet, Text, View } from 'react-native';
+
+import { colors, spacing } from '@/theme';
+
+type PainChipProps = { score: number };
+
+export function PainChip({ score }: PainChipProps) {
+  return (
+    <View style={styles.chip}>
+      <Text style={styles.label}>Pain {score}/10</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  chip: { backgroundColor: colors.surface, padding: spacing.sm, borderRadius: spacing.sm },
+  label: { color: colors.text },
+});
+```
+
+Prettier formats everything (`npm run format`); ESLint uses `eslint-config-expo`.
+
+## Git workflow
+
+- **One job = one issue = one branch = one PR = one conversation.** The founder opens each session with an issue link. If there is no issue, work from the founder's message and offer to open one.
+- **Branches:** `claude/*` (assigned to Claude sessions) or `<type>/<short-desc>` for humans, e.g. `feat/check-in-flow`. Never commit to `main`.
+- **Commits and PR titles:** Conventional Commits, `type(scope): summary`. Types: `feat fix docs chore test refactor ci`. Scopes: `app engine ui docs research claude ci deps`. PRs are squash-merged, so the PR title becomes the commit on `main`.
+- **PRs:** fill in the template, put `Closes #N` in the body, and add the `clinical-review` label if you touched `src/engine/` or Learn content. Open a ready (not draft) PR once `npm run check` passes, then **stop and report**. Only the founder merges.
+- `main` is protected: PR required, the `checks` CI job must pass on an up-to-date branch, linear history, no force pushes.
+
+## Boundaries
+
+**Always**
+- Run `npm run check` before every commit.
+- Follow the layout.
+- Use Conventional Commits.
+- Keep one job per branch/PR.
+- Add packages with `npx expo install`.
+
+**Ask first**
+- Adding/removing dependencies.
+- Changing `.github/`, rulesets, `eas.json`, app identifiers.
+- Changing pain/progression thresholds in `src/engine/`.
+- Learn content (clinical).
+- Deleting branches.
+- Any `eas` command.
+
+**Never**
+- Merge a PR, run `gh pr merge` or turn on auto-merge (only the user merges).
+- Commit secrets, `.env*`, keys or certificates.
+- Push to `main` or force-push shared branches.
+- Create or edit `ios/` or `android/` by hand.
+- Skip, disable or delete a failing test.
+- Edit `node_modules/`.
+- Use red in UI.
+- Put non-route files in `src/app/`.
