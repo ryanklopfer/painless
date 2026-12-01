@@ -1,5 +1,5 @@
 # Hinge Health: competitor teardown
-> As of 2026-12 · Researched by Claude for Painless · Overall confidence: Medium (business model, safety and app mechanics come from filings, Hinge's own user manual and support pages. The US enrollment questionnaire sits behind the employer gate on my.hingehealth.com, which we could not reach, so its screen order is reconstructed)
+> As of 2026-12 · Researched by Claude for PainLess · Overall confidence: Medium (business model, safety and app mechanics come from filings, Hinge's own user manual and support pages. The US enrollment questionnaire sits behind the employer gate on my.hingehealth.com, which we could not reach, so its screen order is reconstructed)
 
 ## 1. Snapshot
 
@@ -88,12 +88,12 @@ flowchart TD
 ```
 
 ### 2.4 Onboarding patterns worth noting
-- **The payer pays, so the gate is coverage, not price.** Hinge spends 4 screens proving eligibility before showing any product, then rewards the user with "Thanks to {clientName}… completely covered" [O][S6]. Painless sells direct to consumers and cannot copy this. A free first session would play the same "no-risk" role.
+- **The payer pays, so the gate is coverage, not price.** Hinge spends 4 screens proving eligibility before showing any product, then rewards the user with "Thanks to {clientName}… completely covered" [O][S6]. PainLess sells direct to consumers and cannot copy this. A free first session would play the same "no-risk" role.
 - **Movement-based calibration.** Three stretches rated Easy/Moderate/Hard seed the program before session 1 [O][S8]. This is close to an autoregulation baseline, but coarse: three buttons with no load and no pain rating per movement.
 - **Clinical gate up front.** Exclusion criteria (red flags, recent surgery, "need physical support to exercise") are applied before the app is installed [O][S7][S8]. For a therapeutic app this lowers legal and clinical risk, but it also turns away some users [I].
 - **Two surfaces add friction.** Web questionnaire, then install, then SMS login, then about 10 more minutes in the app. Hinge reduces the drop-off with auto-save, a 2-week expiry and same-day completion (64%) [O][S8][S35].
 - **Habit scaffolding comes after the first win.** The weekly goal is set right after calibration, and the Action Plan with reminders appears only after session 2 [O][S8][S15]. They ask for commitment once the user has had a first success.
-- **Weak point: feedback that "cannot be taken back"** and thin per-exercise pain capture during onboarding [O][S8]. Painless can do better with undoable, pain-anchored ratings.
+- **Weak point: feedback that "cannot be taken back"** and thin per-exercise pain capture during onboarding [O][S8]. PainLess can do better with undoable, pain-anchored ratings.
 
 ## 3. Core workflows
 
@@ -365,7 +365,7 @@ erDiagram
 - **CLIENT / ELIGIBLE_LIFE / MEMBER** are three separate entities because the eligibility file (legal name, DOB, ZIP) is matched before an account exists, and a "member" is defined as an eligible life with billable engagement [I, based on S6 and S33].
 - **PROGRAM_ENROLLMENT** holds the program type, pathway and level, because members can switch pathways, restart levels or move from acute to chronic [I, based on S16 and S33].
 - **EXERCISE_RESULT** stores reps and ROM from TrueMotion, and EXERCISE_FEEDBACK holds the irreversible Too easy/Too hard rating [I, based on S8].
-- **PAIN_LOG** is periodic, per body area and covers the last 24 hours. It is not tied to each session, which is a key difference from Painless [I, based on S8].
+- **PAIN_LOG** is periodic, per body area and covers the last 24 hours. It is not tied to each session, which is a key difference from PainLess [I, based on S8].
 - **ESCALATION** stands for flare cases summarized by Robin and routed to a PT [I, based on S25].
 - **BILLABLE_EVENT** exists because engagement pricing bills each "completed billable session" [I, based on S34].
 
@@ -408,7 +408,7 @@ Integrations: HingeConnect (EHR data, daily and weekly claims feeds, prior autho
 - **North star:** billable engaged members, or completed billable sessions, because revenue now accrues per session [I, based on S34].
 - **Inputs:** conversion of eligible lives (about 3.9%) [I][S33]; same-day onboarding (64%) [O][S35]; sessions per member per week against a target of 3 [O][S2]; weekly-goal streaks; 12-week pain change and other outcome measures that feed guarantees [O][S33]; care-team hours per member (~97% fewer than traditional PT) [O][S33]; client retention (97%) and billings growth (LTM $960M, +54%) [O][S34].
 
-## 5. Strengths, weaknesses, openings for Painless
+## 5. Strengths, weaknesses, openings for PainLess
 
 **Strengths**
 - A clinical safety net: a dedicated PT, coaches, Robin flare triage, ortho visits and in-person care [O][S3][S25].
@@ -422,10 +422,10 @@ Integrations: HingeConnect (EHR data, daily and weekly claims feeds, prior autho
 - A low strength ceiling: after the final level, the advice is to restart at Level 1 with more reps [O][S16], and Hinge's tips for added resistance name "cans of soup" [O][S46].
 - Access gated by employer; device floor of iOS 16.4 / Android 10; billing surprises; and Enso's location prompt reads as "spyware" to some users [O][S10][R][S41][S37]. Hinge's own support FAQ admits that members "disconnected from WiFi and signed out will have lost their progress", including streaks [O][S21].
 
-**Openings for Painless**
+**Openings for PainLess**
 1. **Session-level pain gating:** pain before, during and after each set, with automatic deload rules, instead of Hinge's occasional 24-hour pain log.
 2. **True load autoregulation:** prescribe weight, RIR or RPE and progress past bodyweight, aimed at members who have outgrown Hinge's "level 55".
-3. **Undoable, granular feedback:** Hinge's is irreversible and binary. Painless can offer a scale per exercise with "why" chips (pain, too heavy, form).
+3. **Undoable, granular feedback:** Hinge's is irreversible and binary. PainLess can offer a scale per exercise with "why" chips (pain, too heavy, form).
 4. **A direct consumer path** for the roughly 96% of eligible lives who never enroll in Hinge [I][S33] and the many uncovered users. Charge for transparent value, without an employer gate.
 5. **Explainable progression:** show why today's session changed, which builds trust where Hinge's changes feel random.
 6. **Rule-based flare protocol** with clear red-flag stops, without needing a human team at launch (a self-guided version of Hinge's Robin and PT path).

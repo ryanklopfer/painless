@@ -1,5 +1,5 @@
 # JuggernautAI: competitor teardown
-> As of 2026-12 · Researched by Claude for Painless · Overall confidence: Medium-High (the onboarding is observed screen by screen in a timed capture, the pricing comes from official code, and the autoregulation rules come from the official help center read in full; the remaining gaps are the screens after the paywall, exact numeric adjustment rules, and missed-session handling; no hands-on use)
+> As of 2026-12 · Researched by Claude for PainLess · Overall confidence: Medium-High (the onboarding is observed screen by screen in a timed capture, the pricing comes from official code, and the autoregulation rules come from the official help center read in full; the remaining gaps are the screens after the paywall, exact numeric adjustment rules, and missed-session handling; no hands-on use)
 
 ## 1. Snapshot
 
@@ -94,8 +94,8 @@ flowchart TD
 - **Intake depth is the credibility engine.** Coach videos and icons make a 16-step quiz feel like a consultation ([R] [S2]); recovery, stress and sticking-point questions make the plan feel bespoke before payment ([O] [S1]).
 - **The drop-off risk is only partly mitigated.** The account wall (00:06) and Health ask (00:41) both come before any value, and there is no save-and-resume or "lite" path ([R] [S2]). Mitigations: progress bar, smart defaults ("AI select accessories: recommended"), the rep-max calculator, a testimonial after the hardest step, and a staged loader ([O] [S1]).
 - **Hard paywall after full sunk cost, with the trial off-app.** The FAQ says trials exist "only when you sign up... through juggernautai.app" ([O] [S8]). One user paid $35 after learning the trial wasn't possible via the App Store ([R] [S27]), a likely trust leak ([I]).
-- **No safety gate.** No PAR-Q, injury history, pain question or disclaimer screen ([O] absence [S1]). Defensible for performance; a line Painless must not copy.
-- **Max-strength inputs exclude Painless's users.** 1RMs and test dates assume people who can and should max ([O] [S1]); therapeutic intake needs submaximal, symptom-anchored baselines ([I]).
+- **No safety gate.** No PAR-Q, injury history, pain question or disclaimer screen ([O] absence [S1]). Defensible for performance; a line PainLess must not copy.
+- **Max-strength inputs exclude PainLess's users.** 1RMs and test dates assume people who can and should max ([O] [S1]); therapeutic intake needs submaximal, symptom-anchored baselines ([I]).
 
 ## 3. Core workflows
 ### 3.1 Daily session loop
@@ -158,7 +158,7 @@ JuggernautAI is not therapeutic, but it has a narrow injury path. **Built-in reh
 
 The protocol runs up to six weeks: "stop when you feel ready... You control the progression" ([O] [S17]). The "Rehab & Injury Workarounds" collection has 11 static articles (shoulder, glute, hip, knee, elbow, back, sciatica, adductor and more) ([O] [S18]). The knee article even states a pain-monitoring rule: "3–4/10 pain during exercises is acceptable if it doesn't worsen or persist beyond 24 hours" ([O] [S36]). Swaps should come from the provided list and last the whole block ([O] [S34]). Users also lean on per-muscle soreness ratings ([R] [S20] [S22]).
 
-**Gaps (findings for Painless):**
+**Gaps (findings for PainLess):**
 - The app has no pain scale or pain-location capture beyond soreness, even though the help content itself uses a 0–10 pain-plus-24-hour rule ([O] [S36]; [I] the rule is advice, not app logic). Rehab is self-declared and limited to the three competition lifts.
 - There is no automatic flare detection and no symptom tracking during or after a session ([I] absence in the help center and reviews). Clinician referral exists only as article text. Even the sciatica article lists no red-flag symptoms, only "if pain persists, worsens, or extends beyond typical soreness, consult" ([O] [S37]).
 - Exit criteria are subjective ("stop when you feel ready") ([O] [S17]).
@@ -420,7 +420,7 @@ Quote to note: "We use every set you log to fine-tune your training, from your n
   - block and program completion and renewal
   - win-back and referral rates ([O] [S7])
 
-## 5. Strengths, weaknesses, openings for Painless
+## 5. Strengths, weaknesses, openings for PainLess
 
 **Strengths**
 - The deepest multi-level autoregulation in consumer strength: check-in, set, session, week, block, program ([O] [S3] [S14]).
@@ -437,9 +437,9 @@ Quote to note: "We use every set you log to fine-tune your training, from your n
 - The trial confusion breeds distrust: the web has a trial, the app doesn't ([R] [S27]; [O] [S8]).
 - Deloads feel excessive: "on deload 25% of the time" ([R] [S23]).
 
-**Openings for Painless**
+**Openings for PainLess**
 1. **Make pain a first-class signal.** Capture 0–10 pain plus location before, during (per set), after and 24 h later, and auto-trigger regressions instead of a user-opted, lift-limited rehab flag.
-2. **Use symptom-based exit criteria in the logic itself.** JuggernautAI publishes a "3–4/10 and settled within 24 hours" rule in an article but never applies it in the app. Painless should make that rule the progression gate instead of "stop when you feel ready".
+2. **Use symptom-based exit criteria in the logic itself.** JuggernautAI publishes a "3–4/10 and settled within 24 hours" rule in an article but never applies it in the app. PainLess should make that rule the progression gate instead of "stop when you feel ready".
 3. **Run a short safety screen up front** (red flags, contraindications, clearance); JuggernautAI has none.
 4. **Start without max testing.** Seed loads from submaximal sets and a simple effort scale, then calibrate RPE over sessions.
 5. **Explain every adjustment.** Show why a set changed, and let a one-tap "too easy / too hard" update the estimate instead of a "re-enter your max" loop.
@@ -447,7 +447,7 @@ Quote to note: "We use every set you log to fine-tune your training, from your n
 7. **Show value before the paywall.** Offer a free guided session or an in-app trial; avoid web-only trial confusion.
 8. **Make scheduling flexible.** Let users move or skip days and handle missed sessions explicitly with a re-entry dose.
 9. **Use one source of truth for caps.** Readiness and pain caps must bind warm-ups and every set (JuggernautAI's documented bug).
-10. **Turn low-readiness advice into action.** JuggernautAI only advises a user below 10/30 to switch to a bridge block; Painless can offer a one-tap deload or flare week.
+10. **Turn low-readiness advice into action.** JuggernautAI only advises a user below 10/30 to switch to a bridge block; PainLess can offer a one-tap deload or flare week.
 
 ## 6. Gaps & unknowns
 - **Help center read in full** (help.jtsstrength.com, now allowed). The readiness article still describes the pre-v3 0–30 scale; how its bands map onto the v3 0–100 zones is unknown.

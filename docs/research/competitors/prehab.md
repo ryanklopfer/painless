@@ -1,5 +1,5 @@
 # [P]rehab: Physical Therapy, Pain: competitor teardown
-> As of 2026-12 · Researched by Claude for Painless · Overall confidence: Medium (onboarding is verified screen by screen from a timestamped Nov-2024 recording and current official pages, but the 2026 BodyScan wording and how Prehab Coach works could not be observed directly)
+> As of 2026-12 · Researched by Claude for PainLess · Overall confidence: Medium (onboarding is verified screen by screen from a timestamped Nov-2024 recording and current official pages, but the 2026 BodyScan wording and how Prehab Coach works could not be observed directly)
 
 ## 1. Snapshot
 
@@ -381,7 +381,7 @@ Prehab's own claims:
 | "Feels easy" / "gentler start" | User moves along the path | New program | Known | [O] | [S11] [S14] |
 | Pain, effort, readiness during sessions | No rule found | No change | Not seen in 74 screens | [O] | [S1] |
 
-**Assessment:** Prehab is a well-organized content library with an intake router and, since 2026, a recommender. Its adaptivity works at the level of choosing a program. Session-level dose changes from effort or pain feedback, which is Painless's core, are not shown or specifically claimed [I].
+**Assessment:** Prehab is a well-organized content library with an intake router and, since 2026, a recommender. Its adaptivity works at the level of choosing a program. Session-level dose changes from effort or pain feedback, which is PainLess's core, are not shown or specifically claimed [I].
 
 ### 4.6 Monetization & paywall
 
@@ -418,7 +418,7 @@ Prehab's own claims:
 - **Reputation:** rating prompts after sessions feed the 4.8★ average [I] [S1].
 - **Channel and B2B:** web-checkout share and referrals [I] [S7] [S19]; clinicians and patient-portal monthly users [R] [S25].
 
-## 5. Strengths, weaknesses, openings for Painless
+## 5. Strengths, weaknesses, openings for PainLess
 **Strengths**
 - DPT credibility at scale: 4,000+ videos, 56 programs, 4.8★ from 1,715 ratings, and a 3M+ social audience as a low-cost acquisition channel [O] [S3] [S10] [R] [S25].
 - Public pain-band routing and a named Rehab → Prehab → Performance path with weekly goals [O] [S11] [S14].
@@ -433,7 +433,7 @@ Prehab's own claims:
 - A paywall before personalization, and celebration screens that take several taps to get past (03:23–03:35) [O] [S1] [R] [S2].
 - $49.99/mo is far above $8.99–12.99/mo rivals [O] [S32] [S29].
 
-**Openings for Painless**
+**Openings for PainLess**
 1. **Close the loop inside a session.** Ask about pain and effort/RIR (reps in reserve) after sets, and adjust the next dose (sets, load, range, tempo) within the same program, showing why it changed [I] [S1].
 2. **Replace a one-time pain band with ongoing pain monitoring.** For example: progress when session pain stays at or below the user's acceptable level and settles within 24 h; otherwise hold or deload [I] [S11].
 3. **Add a one-tap "flare" mode** that deloads and re-checks in 24–48 h without restarting at Week 1 [I].
