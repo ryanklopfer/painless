@@ -5,3 +5,6 @@ export function clamp(value: number, min: number, max: number): number {
   }
   return Math.min(Math.max(value, min), max);
 }
+
+// TEMPORARY gate test: proves a failing check blocks merging. Reverted in the next commit.
+export const gateTest: number = 'gate test';
