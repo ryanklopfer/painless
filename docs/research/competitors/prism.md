@@ -80,7 +80,7 @@ flowchart TD
 
 ### 2.4 Onboarding patterns worth noting
 - **The sample is the mechanic.** Four exercises, with the rate-and-adapt loop, come before any account or payment [O] [S2]. That is the opposite of [P]rehab's pay-first flow, and it demos exactly what PainLess sells [I].
-- **Onboarding is still being reworked.** Five onboarding or setup changes in four months suggest sign-up or conversion trouble [O] [S2] [I].
+- **Onboarding is still being reworked.** Five onboarding or setup changes between May 7 and Aug 13 suggest sign-up or conversion trouble [O] [S2] [I].
 - **The intake is thin:** no evidence of a baseline function measure, goals, a schedule or contraindication questions. The weekly pain line is the only outcome view [O] [S11] [S3] [I].
 - **Eligibility lives in legal text.** The Terms say the app is "not designed for post-operative patients", while the FAQ asks "Can I use PRISM after knee surgery or a knee replacement??" (answer unreadable). Unless onboarding asks, users self-screen [O] [S10] [S8] [I].
 - **Older users need large type.** A 1★ Play review (Apr 2026): "Font too faint for me to read. they should know people with knee trouble likely also have vision trouble." The developer replied that it "increased the font size", and 1.0.10 added "Larger text for readability" [R] [S19] [O] [S2].
@@ -136,10 +136,10 @@ flowchart LR
 
 ### 3.3 Pain flare / regression handling
 **Verdict: automatic regression on in-session pain is a stated rule; flare handling between sessions is unknown.**
-- **In session:** "too difficult or uncomfortable" leads to an automatic adjustment and a "gentler option" [O] [S1]. Earlier store copy, seen only through a search index, said PRISM "gives you a safer, easier option" when an exercise "feels too painful or too difficult" [R] [S20]. A reviewer in their 70s: "I like that the exercises adjust based on my pain level" [R] [S4].
-- **Escalation:** "automated red flag symptom prompts that notify users when to seek in-person care" [O] [S9] and "non-urgent automated alerts based on user responses" [O] [S11]. A Yelp "provider directory integration" is listed among processors, which suggests a find-a-clinician step after an alert [O] [S11] [I]. Emergency copy: "If you experience symptoms such as chest pain… stop immediately and seek emergency medical care" [O] [S9].
-- **Unknown:** what pain level triggers a red flag versus a gentler option; whether a flare resets the phase or holds it; any next-day soreness check, rest-day rule or deload week. The FAQ question "What happens if my knee pain gets worse during an exercise?" exists, but its answer loads from a blocked host [O] [S8] [I].
-- **Within-program regression only.** All evidence points to swapping variants inside "PRISM Knee"; there is no evidence of switching to a different, gentler program [I] [S3] [S7].
+- **In session:** "too difficult or uncomfortable" triggers an automatic adjustment and a "gentler option" [O] [S1]. Earlier store copy promised "a safer, easier option" when an exercise "feels too painful" [R] [S20]. A reviewer in their 70s: "I like that the exercises adjust based on my pain level" [R] [S4].
+- **Escalation:** "automated red flag symptom prompts that notify users when to seek in-person care" [O] [S9] and "non-urgent automated alerts based on user responses" [O] [S11]. A Yelp "provider directory integration" suggests a find-a-clinician step [O] [S11] [I].
+- **Unknown:** which pain level triggers a red flag versus a gentler option; whether a flare holds or resets the phase; any next-day check, rest-day rule or deload. The FAQ asks "What happens if my knee pain gets worse during an exercise?", but the answer is on a blocked host [O] [S8] [I].
+- **Regression stays inside the program:** variants swap within "PRISM Knee"; there is no evidence of a gentler program to drop to [I] [S3] [S7].
 
 ```mermaid
 flowchart TD
@@ -154,7 +154,7 @@ flowchart TD
 ```
 
 ### 3.4 Program completion & progression
-The core program is **"PRISM Knee": 3 phases at 2 sessions a week** [O] [S3]. The site calls it the "PRISM 3-Phase Path", followed by "Functional Programs", and the pricing page lists "3-Phase PRISM Program" and "Functional Programs" as separate features [O] [S5] [S7]. Since 2.0 there are "New progress visuals for every Functional Program" [O] [S2]. Each exercise screen shows "Phase Progress" as a percentage (21%, 33%, 47%, 77% across screenshots) [O] [S3]. Completion counts toward progression ("what you complete") [O] [S6]. Phase names and lengths, the rule for advancing a phase, and what the Functional Programs are all remain unknown. Site image layers named "Lunge" and "Triangle squat" and a testimonial about getting "back to doing" squats and lunges hint at task-based programs [O] [S5] [S12] [I]. Nothing suggests programs beyond the knee or any load-bearing progression [I].
+The core program is **"PRISM Knee": 3 phases at 2 sessions a week** [O] [S3]. The site calls it the "PRISM 3-Phase Path", followed by "Functional Programs", which the pricing page lists separately [O] [S5] [S7]. Since 2.0 there are "New progress visuals for every Functional Program" [O] [S2]. Exercise screens show "Phase Progress" percentages (21% to 77%) [O] [S3], and completion counts toward progression ("what you complete") [O] [S6]. Phase names, lengths, the advance rule and the content of the Functional Programs are unknown. Site image layers named "Lunge" and "Triangle squat", and a testimonial about squats and lunges, hint at task-based programs [O] [S5] [S12] [I]. There is no sign of non-knee programs or loaded progressions [I].
 
 ```mermaid
 flowchart LR
@@ -173,7 +173,7 @@ Mechanics found:
 - The Progress Tracker with a share button [O] [S3].
 - Favorites [O] [S3].
 - A newsletter sign-up page ("Join our group for updates!") [O] [S14].
-- Developer replies to every Play review [O] [S19].
+- Developer replies to all four visible Play reviews [O] [S19].
 
 The weekly streak counts weeks, not days, which suits a 2x/week therapeutic plan [I]. Neither store copy shows community features, badges or referrals [I] [S1] [S17]. There has been no release since Oct 11 after 24 iOS releases in seven months, which could mean slower development [O] [S2] [I].
 
@@ -391,9 +391,9 @@ PRISM's own claims:
 | Website | $11.99/mo; $99/yr; "Save over 30%" | "Start Your Free Trial Today" | [O] | [S7] [S5] |
 | Free | Four exercises, no account | — | [O] | [S2] |
 
-- **Conflict:** the site is about $2/mo and $19/yr higher than the stores. The store figures are what users pay in-app, so I trust them. The site may be stale or describe web checkout through Stripe [O] [S7] [S1] [S11] [I].
-- **Paywall:** a sample-then-gate model. Value comes first (four adaptive exercises), then account, subscription and trial [O] [S2] [I]. All features sit in one paid tier; nothing suggests a freemium tier after the sample [O] [S7] [I].
-- **Revenue:** unknown. At 500+ Play installs and 27 iOS ratings, it is likely small [O] [S17] [S1] [I].
+- **Conflict:** the site charges $2/mo and $19/yr more than the stores. I trust the store prices; the site may be stale or reflect Stripe web checkout [O] [S7] [S1] [S11] [I].
+- **Paywall:** sample first, then account, subscription and trial. All features sit in one paid tier [O] [S2] [S7] [I].
+- **Revenue:** unknown, and likely small at 500+ Play installs and 27 iOS ratings [O] [S17] [S1] [I].
 
 ### 4.7 Integrations
 - **Processors:** Firebase ("authentication and analytics"), Stripe ("payment processing"), Yelp ("provider directory integration") and OpenAI ("AI response generation"; "Only the text you enter in the chat interface is transmitted") [O] [S11].
@@ -443,11 +443,10 @@ PRISM's own claims:
 6. **Copy the sample-first funnel**, adding a baseline function test so the free exercises also produce a measurable before/after [O] [S2] [I].
 
 ## 6. Gaps & unknowns
-- **No onboarding screens exist** in any reachable source. All onboarding order and content is inferred from release notes and policies [O] [S3] [S2].
-- **The rating UI is unseen:** whether pain and difficulty use sliders, buttons or emoji, the scale labels and the exact question wording. The 0–10 scale is inferred from the chart axis [I] [S3].
-- **Thresholds and dose rules are unknown:** what pain or difficulty triggers a gentler option versus progression versus a red flag; whether sets/reps are changed by the engine or only by the user [I].
-- **Functional Programs:** names, number, structure and unlock rules are unknown [O] [S7].
-- **Trial length, the paywall screen and whether PRISM AI is free** are unknown [I].
+- **No onboarding screens** in any reachable source; order and content are inferred from release notes and policies [O] [S3] [S2].
+- **The rating UI is unseen:** sliders, buttons or emoji, scale labels and wording. The 0–10 scale is inferred from the chart axis [I] [S3].
+- **Thresholds and dose rules are unknown:** what triggers a gentler option, progression or a red flag, and whether the engine or the user changes sets/reps [I].
+- **Also unknown:** the Functional Programs' content and unlock rules [O] [S7]; trial length, the paywall screen and whether PRISM AI is free [I].
 - **Blocked or unreadable sources (not worked around):**
   - FAQ answers: the questions are in the HTML [S8], but the answers load from `framerusercontent.com`, which the proxy refused (403). WebFetch could not resolve `prismwellness.app`.
   - The Employers page renders entirely client-side, with no readable text [S16].
