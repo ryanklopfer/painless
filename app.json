@@ -23,7 +23,8 @@
           "image": "./assets/images/mascot.png",
           "imageWidth": 120
         }
-      ]
+      ],
+      "expo-status-bar"
     ],
     "experiments": {
       "typedRoutes": true,
