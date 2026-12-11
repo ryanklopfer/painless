@@ -6,15 +6,15 @@
 /* VOICE work: a research report colleagues read and come back to
    IDEA the pain loop: signal -> rule -> dose change, and who closes it
    PICTURE positioning map: dose adaptivity x clinical depth, open quadrant marked
-   COLOUR PainLess design system: surface, ink, sage ramp, teal marks, peach for the point that matters; no red
+   COLOUR Pebble (PainLess design system, design/tokens.json): ground, white surfaces, ink, sage ramp, teal-700 accents, peach/coral for the point that matters; no red. Dark values are derived (Pebble is light-only)
    TYPE Nunito 800 display + Nunito text
    LAYOUT laptop: title band, then map 7fr beside three verdicts 5fr; phone: title, map, verdicts */
 :root{color-scheme:light dark;
---bg:light-dark(#fefefe,#0c1d26);--band:light-dark(#eef7ee,#10283a);--card:light-dark(#fefefe,#132f3c);
---ink:light-dark(#0a1f2e,#eaf4ee);--muted:light-dark(#3c7b87,#9ccfc4);--line:light-dark(#cfe3da,#24485a);
+--bg:light-dark(#f3f6f1,#0c1d26);--band:light-dark(#eaf4ea,#10283a);--card:light-dark(#ffffff,#132f3c);
+--ink:light-dark(#0a1f2e,#eaf4ee);--muted:light-dark(#466a71,#9ccfc4);--line:light-dark(#c5e4c6,#24485a);
 --mint:light-dark(#def1cf,#1d4a45);--sage:#9dccb5;--sage4:light-dark(#6fa89e,#7fbfae);--teal:light-dark(#4c8b8c,#7cc0b6);
---teal6:light-dark(#3c7b87,#5fb0a9);--onteal:light-dark(#fefefe,#0c1d26);--peach:#fac19c;--coral:#fda185;
---shadow:0 8px 24px rgba(60,123,135,.14)}
+--teal6:light-dark(#2a6570,#5fb0a9);--onteal:light-dark(#ffffff,#0c1d26);--peach:#fac19c;--coral:#fda185;
+--shadow:0 10px 28px -18px rgba(42,101,112,.45)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,"Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip}
@@ -30,11 +30,11 @@ h3{font-size:20px;line-height:1.3;margin:0 0 6px}
 .meta{color:var(--muted);font-size:14px;font-weight:600;margin:14px 0 0}
 .sub{color:var(--muted);margin:0 0 20px;max-width:70ch}
 .hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;margin-top:28px;align-items:stretch}
-.fig{position:relative;min-height:440px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.fig{position:relative;min-height:440px;background:var(--card);border:1px solid var(--line);border-radius:24px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px;font-family:inherit}
 .verdicts{display:grid;gap:12px;align-content:start}
-.v{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.v{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px 18px}
 .v .k{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px}
 .v .d{width:12px;height:12px;border-radius:50%;flex:none}
 .v p{margin:6px 0 0}
@@ -49,7 +49,7 @@ th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px soli
 thead th{font-weight:800;border-bottom:2px solid var(--sage4)}
 tbody th{font-weight:700;width:18%}
 .lanes{display:grid;gap:14px}
-.lane{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.lane{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:14px 16px}
 .lane h3{font-size:17px;margin-bottom:10px}
 .stops{display:flex;flex-wrap:wrap;gap:8px 0;align-items:flex-start}
 .stop{display:flex;align-items:center}
@@ -75,9 +75,9 @@ tbody th{font-weight:700;width:18%}
 .list{margin:0;padding-left:22px}
 .list li{margin:0 0 10px}
 .list li b{display:block}
-.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 20px}
 .swot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.q{border-radius:16px;padding:18px 20px;border:1px solid var(--line);background:var(--card)}
+.q{border-radius:24px;padding:18px 20px;border:1px solid var(--line);background:var(--card)}
 .q h3{display:flex;align-items:center;gap:8px;font-size:19px;margin-bottom:10px}
 .q .d{width:12px;height:12px;border-radius:50%;flex:none}
 .q-s{background:var(--mint);border-color:transparent}
@@ -99,13 +99,13 @@ tbody th{font-weight:700;width:18%}
 .md p,.md li{max-width:78ch}
 .md table{font-size:14px;min-width:720px}
 .md td,.md th{padding:7px 8px}
-.diagram{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:14px 0}
+.diagram{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:12px;margin:14px 0}
 pre.mermaid{margin:0;background:transparent;font-size:13px}
 .ev{display:inline-block;min-width:18px;text-align:center;border-radius:999px;padding:0 5px;font-size:12px;font-weight:800;line-height:18px;vertical-align:1px}
 .ev-o{background:var(--teal6);color:var(--onteal)}.ev-r{background:var(--sage);color:#0a1f2e}.ev-i{background:var(--peach);color:#0a1f2e}
 a.src{font-size:12px;font-weight:700;text-decoration:none;color:var(--muted);margin-left:2px}
 a.src:hover{text-decoration:underline}
-details.sources{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 18px}
+details.sources{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:12px 18px}
 details.sources summary{cursor:pointer;font-weight:800;min-height:32px}
 details.sources li{margin:6px 0;overflow-wrap:anywhere;font-size:14px}
 :target{scroll-margin-top:16px}
@@ -120,8 +120,8 @@ footer p{margin:0 0 8px;max-width:80ch}
 <header class="band tint">
   <div class="wrap">
     <h1>None of them adapts the next set to pain</h1>
-    <p class="lede">JuggernautAI adapts load to effort. [P]rehab routes you once by pain band. Hinge Health adapts difficulty and sends flares to humans. All three publish pain-monitoring advice as content, and none runs it as logic.</p>
-    <p class="meta">PainLess competitor research · as of 1 Dec 2026 · 119 cited sources · every claim tagged Observed, Reported or Inferred</p>
+    <p class="lede">JuggernautAI adapts load to effort. [P]rehab routes you once by pain band. Hinge Health adapts difficulty and sends flares to humans. All three publish pain-monitoring advice as content, and none runs it as logic. Two small 2026 apps, Repsense and PRISM, already run crude versions of it.</p>
+    <p class="meta">PainLess competitor research · updated 11 Dec 2026 · 5 competitors · 157 cited sources · every claim tagged Observed, Reported or Inferred</p>
     <div class="hero">
       <div class="fig" id="map" role="img" aria-label="Positioning map. Horizontal axis: how much the dose adapts, from fixed to load autoregulated per set. Vertical axis: clinical support, from none to screening plus care team. JuggernautAI sits far right and low. Prehab sits left and middle. Hinge Health sits centre and high. The top-right quadrant is open; the PainLess target sits there."></div>
       <div class="verdicts">
@@ -299,12 +299,12 @@ footer p{margin:0 0 8px;max-width:80ch}
       <div class="box"><b>Limit weaknesses facing threats</b><p>Early regulatory advice and wellness-appropriate claims. Start narrow: a few body regions done deeply. Retention that doesn't need humans.</p></div>
     </div>
     <h3 class="mt">Small apps already doing a slice</h3>
-    <p class="sub">Checked on the App Store on 1 Dec 2026. All are tiny, but they show the basic idea is easy to copy, so PainLess's edge has to be depth and trust.</p>
+    <p class="sub">Checked on the App Store on 1 Dec 2026; Repsense and PRISM torn down in full on 11 Dec (open their tabs below). All are tiny, but they show the basic idea is easy to copy, so PainLess's edge has to be depth and trust.</p>
     <div class="scroll"><table class="stack">
       <thead><tr><th>App</th><th>What overlaps</th><th>Scale</th><th>What it lacks</th></tr></thead>
       <tbody>
-        <tr><th>Repsense</th><td data-l="What overlaps">Each set logged Easy, Controlled, Hard or Pain; load backs off on pain; deloads from data</td><td data-l="Scale">$5.99 one-off; too few ratings to show</td><td data-l="What it lacks">Binary pain flag; no 24 h check or safety screen; lifters only</td></tr>
-        <tr><th>PRISM</th><td data-l="What overlaps">Knee exercises adjust to pain and difficulty feedback</td><td data-l="Scale">27 ratings</td><td data-l="What it lacks">Knee only; no equipment, so no load</td></tr>
+        <tr><th><a href="#repsense">Repsense</a></th><td data-l="What overlaps">Each set logged Easy, Controlled, Hard or Pain (RPE 6, 7, 8 or stop); load backs off on pain; deloads from data and every 5-week block</td><td data-l="Scale">$5.99 once; no account; zero ratings</td><td data-l="What it lacks">Binary pain that replaces the effort rating and stays local to one lift; no 24 h check or safety screen; lifters only</td></tr>
+        <tr><th><a href="#prism">PRISM</a></th><td data-l="What overlaps">Pain and difficulty rated after every exercise; a gentler variant when it's too hard or uncomfortable; weekly pain and effort chart</td><td data-l="Scale">4 free exercises, then $9.99/mo; 5.0★ from 27 ratings; 500+ Play installs</td><td data-l="What it lacks">Knee and bodyweight only, so no load; doesn't say what changed; no flare logic between sessions</td></tr>
         <tr><th>FlexPath</th><td data-l="What overlaps">Effort (RPE) and pain notes generate the next session; PT clinic partners</td><td data-l="Scale">5 ratings</td><td data-l="What it lacks">Pain as notes, not a dosing scale</td></tr>
         <tr><th>RehabFlow</th><td data-l="What overlaps">Pain 1–10 before and after each session, with a trend</td><td data-l="Scale">Free with a 7-day trial</td><td data-l="What it lacks">Doesn't change the dose</td></tr>
       </tbody></table></div>
@@ -319,6 +319,8 @@ footer p{margin:0 0 8px;max-width:80ch}
       <button class="tab" role="tab" id="t-juggernautai" aria-controls="juggernautai" aria-selected="true">JuggernautAI</button>
       <button class="tab" role="tab" id="t-prehab" aria-controls="prehab" aria-selected="false">[P]rehab</button>
       <button class="tab" role="tab" id="t-hinge-health" aria-controls="hinge-health" aria-selected="false">Hinge Health</button>
+      <button class="tab" role="tab" id="t-repsense" aria-controls="repsense" aria-selected="false">Repsense</button>
+      <button class="tab" role="tab" id="t-prism" aria-controls="prism" aria-selected="false">PRISM</button>
       <button class="tab" role="tab" id="t-swot" aria-controls="swot" aria-selected="false">Full SWOT</button>
     </div>
     <div class="panel" role="tabpanel" id="juggernautai" aria-labelledby="t-juggernautai"><p class="asof">As of 2026-12 · Researched by Claude for PainLess · Overall confidence: Medium-High (the onboarding is observed screen by screen in a timed capture, the pricing comes from official code, and the autoregulation rules come from the official help center read in full; the remaining gaps are the screens after the paywall, exact numeric adjustment rules, and missed-session handling; no hands-on use)</p>
@@ -3406,7 +3408,1874 @@ footer p{margin:0 0 8px;max-width:80ch}
 <li id="hinge-health-s45"><b>S45</b> Aggregated App Store and Trustpilot review summaries (via WebSearch): <a rel="noopener" href="https://appshunter.io/ios/app/1429270372/reviews">https://appshunter.io/ios/app/1429270372/reviews</a> (accessed 2026-12-01; user-review)</li>
 <li id="hinge-health-s46"><b>S46</b> Get More From Hinge Health: Tips for Boosting Fitness and Pain Relief: <a rel="noopener" href="https://www.hingehealth.com/resources/articles/tips-to-get-more-from-hinge-health">https://www.hingehealth.com/resources/articles/tips-to-get-more-from-hinge-health</a> (accessed 2026-12-01; official; added during orchestrator spot-check)</li>
 </ul></details></div>
-    <div class="panel" role="tabpanel" id="swot" aria-labelledby="t-swot" hidden><p class="asof">As of 2026-12 · Built from the three competitor teardowns in [`competitors/`](competitors/), the [synthesis](competitive-synthesis.md), and four emerging apps checked on the App Store on 2026-12-01. PainLess is pre-launch, so its strengths and weaknesses describe what exists today: the concept, the PainLess design system and this research. Anything that depends on facts not in hand is marked **Assumption**. Tags: **[O]** observed, **[R]** reported, **[I]** inferred. `[Sn]` refers to the sources at the end of this file; links point to the teardown section holding the evidence.</p>
+    <div class="panel" role="tabpanel" id="repsense" aria-labelledby="t-repsense" hidden><p class="asof">As of 2026-12 · Researched by Claude for PainLess · Overall confidence: Low-Medium (the effort-to-RPE mapping, the &quot;Pain = stop&quot; rule, the deload inputs and the calibration rule are stated in the developer&#x27;s own copy and visible in screenshots; but there are no onboarding screenshots, no numeric thresholds, no user reviews, no third-party coverage, and no hands-on use)</p>
+<div class="md"><h2 id="repsense-1-snapshot">1. Snapshot</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Detail</th>
+<th>Evidence</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Company / HQ / Founded</td>
+<td>Seller: The IT Dept Pty Ltd (Sydney, NSW, Australia). App Store copyright line: "© 2026 CURIOLA PTY LTD" (Melbourne). Both companies publish under the <strong>BoringApps.net</strong> label, "a small label run by two Australian developers... Nothing here is venture-backed". Repsense 1.0.0 shipped 2026-05-27. The label's other apps are puzzles and utilities (Huedoku, CueUp, Sextant, ScreenHole and more). The seller's App Store page also lists Dosey, a GLP-1 tracker that isn't on the label site, so Repsense is the seller's only training app but not its only health app.</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s3">S3</a> <a class="src" href="#repsense-s9">S9</a> <a class="src" href="#repsense-s10">S10</a> <a class="src" href="#repsense-s12">S12</a></td>
+</tr>
+<tr>
+<td>Platforms</td>
+<td>iPhone, iPad, iPod touch; Mac (Apple silicon, "Designed for iPad. Not verified for macOS") and Apple Vision via compatibility. No Apple Watch app. English only. 23.4 MB. <strong>Minimum OS conflict:</strong> App Store "Requires iOS 13.0 or later"; developer site "iOS 16+, Android 12+". <strong>Android:</strong> the site tags Repsense "ios / android", but its app data has no Play link for Repsense (three sister apps have one) and Play search finds no listing. I trust the App Store for the iOS minimum, and treat Android as not live.</td>
+<td><span class="ev ev-o" title="Observed">O</span> listings, site data; <span class="ev ev-i" title="Inferred">I</span> Android not live</td>
+<td><a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s6">S6</a> <a class="src" href="#repsense-s16">S16</a> <a class="src" href="#repsense-s14">S14</a></td>
+</tr>
+<tr>
+<td>Sales channel</td>
+<td>Direct to consumer through the App Store only. No employer, health-plan or clinic channel. Support invites "licensing questions, bulk-licence enquiries" by email.</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s8">S8</a></td>
+</tr>
+<tr>
+<td>Target user</td>
+<td>Listing "FOR WHO": "Lifters running StrongLifts / 5/3/1 / Starting Strength who've outgrown linear progression"; "Coaches who want a clean digital backup of what they're already doing in their head"; "Returning lifters who want to ramp back up without re-injuring themselves". "NOT FOR": "bodybuilding hypertrophy splits, machine-heavy circuits, or social leaderboards". Privacy page: "adult and adolescent lifters".</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s7">S7</a></td>
+</tr>
+<tr>
+<td>Pricing &amp; trial</td>
+<td><strong>Paid up front, once:</strong> US $5.99; AU $9.99 (site: "AU$9.99 once-off"); France €6.99. No in-app purchases (<code>hasInAppPurchases: false</code>), no subscription, no trial, no free tier. Family Sharing for up to six people. These are regional price points, not a conflict.</td>
+<td><span class="ev ev-o" title="Observed">O</span> stores, site; <span class="ev ev-r" title="Reported">R</span> French price via a mirror</td>
+<td><a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s5">S5</a> <a class="src" href="#repsense-s6">S6</a> <a class="src" href="#repsense-s13">S13</a></td>
+</tr>
+<tr>
+<td>Ratings &amp; review count</td>
+<td><strong>None displayed.</strong> "This app hasn't received enough ratings or reviews to display an overview" on the US, AU and UK storefronts; page data shows <code>totalNumberOfRatings: 0</code>. No written reviews, press, Reddit threads or blog coverage found.</td>
+<td><span class="ev ev-o" title="Observed">O</span> stores; <span class="ev ev-o" title="Observed">O</span> absence in search</td>
+<td><a class="src" href="#repsense-s4">S4</a> <a class="src" href="#repsense-s15">S15</a></td>
+</tr>
+<tr>
+<td>Scale signals</td>
+<td>Unknown. Zero displayed ratings about six months after launch, and no coverage, point to a very small install base. The app sends no telemetry, so even the developer sees only store-level sales data.</td>
+<td><span class="ev ev-i" title="Inferred">I</span> from ratings and no coverage; <span class="ev ev-o" title="Observed">O</span> telemetry stance</td>
+<td><a class="src" href="#repsense-s4">S4</a> <a class="src" href="#repsense-s12">S12</a></td>
+</tr>
+<tr>
+<td>Regulatory status</td>
+<td>Not a medical device; it makes no medical claims and shows no medical disclaimer on the listing, support, privacy or terms pages. Age rating 4+. Terms are governed by NSW law and cap liability "at what you paid for it".</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s8">S8</a> <a class="src" href="#repsense-s7">S7</a> <a class="src" href="#repsense-s11">S11</a></td>
+</tr>
+<tr>
+<td>Positioning one-liner</td>
+<td>"Smart strength, less guessing": "a strength training app that thinks like a good coach: it watches how hard each set felt, tracks fatigue across the week, and prescribes the next workout for you." The site calls it "a constraint-based strength training app".</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s9">S9</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="repsense-2-onboarding-teardown">2. Onboarding teardown</h2>
+<h3 id="repsense-2-1-summary-metrics">2.1 Summary metrics</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+<th>Evidence</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total steps and how counted</td>
+<td><strong>Unknown.</strong> None of the 12 listing screenshots (7 iPhone, 5 iPad) shows onboarding. Support names three inputs: "Onboarding asks for your available equipment, units, and any injuries." Settings also hold body metrics and plate configuration, which may or may not be asked up front. So the floor is about 3 input steps.</td>
+<td><span class="ev ev-o" title="Observed">O</span> support text, screenshots; <span class="ev ev-i" title="Inferred">I</span> floor count</td>
+<td><a class="src" href="#repsense-s8">S8</a> <a class="src" href="#repsense-s2">S2</a></td>
+</tr>
+<tr>
+<td>Time to complete</td>
+<td>Unknown. Probably short, since there is no account, no paywall, no max test and no Health sheet.</td>
+<td><span class="ev ev-i" title="Inferred">I</span> from what is absent</td>
+<td><a class="src" href="#repsense-s7">S7</a> <a class="src" href="#repsense-s8">S8</a></td>
+</tr>
+<tr>
+<td>Account creation position</td>
+<td><strong>None.</strong> "No accounts, no cloud sync"; "there is no account to recover and no server to be down."</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s8">S8</a></td>
+</tr>
+<tr>
+<td>Paywall position + type</td>
+<td><strong>None in the app.</strong> The $5.99 is paid in the App Store before install; no IAP, so no in-app paywall, trial or upsell.</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#repsense-s1">S1</a></td>
+</tr>
+<tr>
+<td>Permission prompts</td>
+<td>None documented. No Apple Health ("no fitness-platform integrations"); no camera. The 1.1.3 rest timer "alerts reliably" with the phone locked, which suggests a notification permission is asked somewhere (where is unknown).</td>
+<td><span class="ev ev-o" title="Observed">O</span> no Health; <span class="ev ev-i" title="Inferred">I</span> notifications</td>
+<td><a class="src" href="#repsense-s7">S7</a> <a class="src" href="#repsense-s3">S3</a></td>
+</tr>
+<tr>
+<td>Safety / medical screening</td>
+<td>Only an <strong>injuries</strong> question ("any injuries"), which drives exercise filtering. No red-flag questions, contraindication screen, clearance prompt or disclaimer found.</td>
+<td><span class="ev ev-o" title="Observed">O</span> injuries; <span class="ev ev-o" title="Observed">O</span> disclaimer absence across all pages</td>
+<td><a class="src" href="#repsense-s8">S8</a> <a class="src" href="#repsense-s6">S6</a> <a class="src" href="#repsense-s11">S11</a></td>
+</tr>
+<tr>
+<td>Time to first workout / value</td>
+<td>Probably the same session: the engine "picks exercises that fit your kit, suggests starting weights", and new lifts start light (calibration), so no max testing is needed before the first workout.</td>
+<td><span class="ev ev-o" title="Observed">O</span> rules; <span class="ev ev-i" title="Inferred">I</span> same session</td>
+<td><a class="src" href="#repsense-s8">S8</a> <a class="src" href="#repsense-s1">S1</a></td>
+</tr>
+<tr>
+<td>Personalization inputs</td>
+<td>Stated: equipment, units (kg/lb), injuries. Seen in Settings: bodyweight, height, birth sex (BMI is computed), bar weight, barbell increment, dumbbell increment, plus a machine/cable increment. Program shape: 2-, 3- or 4-day A/B/C rotation. Where days per week is set is unknown.</td>
+<td><span class="ev ev-o" title="Observed">O</span> text, Settings screenshot; <span class="ev ev-i" title="Inferred">I</span> where days are set</td>
+<td><a class="src" href="#repsense-s8">S8</a> <a class="src" href="#repsense-s2">S2</a> <a class="src" href="#repsense-s6">S6</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="repsense-2-2-screen-by-screen">2.2 Screen-by-screen</h3>
+<p>Rows T1–T3 come from support text only (no screenshot exists), and their order is inferred <span class="ev ev-i" title="Inferred">I</span>. Rows 1–7 are the iPhone screenshots in listing order, all of them post-onboarding. The screenshots show "Mon, May 25", two days before 1.0.0 shipped, so they show <strong>v1.0 behaviour</strong>, from before the 1.1.3 block programme (<span class="ev ev-o" title="Observed">O</span> date <a class="src" href="#repsense-s2">S2</a> <a class="src" href="#repsense-s3">S3</a>; <span class="ev ev-i" title="Inferred">I</span> version).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Screen</th>
+<th>Asks / shows</th>
+<th>Input type</th>
+<th>Data captured → what it drives</th>
+<th>Friction / UX note</th>
+<th>Evidence</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>Equipment (not in screenshots)</td>
+<td>"available equipment"</td>
+<td>Unknown</td>
+<td>Equipment list → exercise selection ("picks exercises that fit your kit")</td>
+<td>Order inferred; wording unknown</td>
+<td><span class="ev ev-o" title="Observed">O</span> existence; <span class="ev ev-i" title="Inferred">I</span> order</td>
+<td><a class="src" href="#repsense-s8">S8</a> <a class="src" href="#repsense-s7">S7</a></td>
+</tr>
+<tr>
+<td>T2</td>
+<td>Units (not in screenshots)</td>
+<td>kg or lb</td>
+<td>Unknown</td>
+<td>Units → display and plate maths</td>
+<td>Order inferred</td>
+<td><span class="ev ev-o" title="Observed">O</span> existence; <span class="ev ev-i" title="Inferred">I</span> order</td>
+<td><a class="src" href="#repsense-s8">S8</a> <a class="src" href="#repsense-s7">S7</a></td>
+</tr>
+<tr>
+<td>T3</td>
+<td>Injuries (not in screenshots)</td>
+<td>"any injuries"</td>
+<td>Unknown (scale, body map or list not seen)</td>
+<td>Stored as "injuries" in the profile → "equipment / injury filtering" of exercises</td>
+<td>The only health question; its granularity is unknown</td>
+<td><span class="ev ev-o" title="Observed">O</span> existence; <span class="ev ev-i" title="Inferred">I</span> order, input type</td>
+<td><a class="src" href="#repsense-s8">S8</a> <a class="src" href="#repsense-s7">S7</a> <a class="src" href="#repsense-s6">S6</a></td>
+</tr>
+<tr>
+<td>1</td>
+<td>Today ("Today's workout, ready to go.")</td>
+<td>"Day B - Hinge Primary", "4 exercises", Mon May 25. Rows: <strong>Primary</strong> Conventional Deadlift 4×5 "Hard (RPE 8)" Target 20 kg; <strong>Secondary</strong> Goblet Squat 3×6 "Easy (RPE 6)" Target 10 kg; <strong>Accessory</strong> Dips 3×8 "Controlled (RPE 7)" (no target, bodyweight). The iPad version adds an <strong>Accessory · Optional</strong> Lat Pulldown 3×8 Controlled (RPE 7) Target 15 kg, and a "Start Workout" button. Header: history and settings icons.</td>
+<td>Tap</td>
+<td>Session template and role → prescription (sets × reps, target effort word plus RPE, target load)</td>
+<td>Effort targets use the same words as the logging buttons, so the user learns one vocabulary</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#repsense-s2">S2</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Set logging ("Easy. Controlled. Hard. Pain.")</td>
+<td>"Set 1 of 4", progress bar, Primary "1 of 4", Conventional Deadlift "Primary · Hinge", "5 reps", weight stepper at 30 kg, "20kg bar + 5 per side", "+/- 2.5kg (1.25kg plates)", "Suggested: 20.0kg / Starting weight (adjust as needed)". <strong>"How did that feel? Rate how many reps you had left in the tank"</strong>: <strong>Easy "4+ reps left"</strong> (green), <strong>Controlled "3 reps left"</strong> (blue), <strong>Hard "2 reps left"</strong> (amber), <strong>Pain</strong> (red, warning triangle, no reps caption). Top bar: pause, swap (⇄), Skip.</td>
+<td>4 tap buttons; stepper</td>
+<td>Per-set effort rating (or Pain), load → next prescription (§3.2)</td>
+<td>Pain sits <strong>in place of</strong> an effort rating, so a set can't be both "Controlled" and painful. The scale stops at 2 reps left (RPE 8). The stepper reads 30 kg against a 20 kg suggestion, so the user apparently adjusted it.</td>
+<td><span class="ev ev-o" title="Observed">O</span> screen; <span class="ev ev-i" title="Inferred">I</span> adjusted</td>
+<td><a class="src" href="#repsense-s2">S2</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Deload banner ("Knows when to back off.")</td>
+<td>Card: "Deload Recommended. It's been 5 weeks since your last deload. A recovery week with lighter loads can help you continue progressing." Buttons "Start Deload Week" and "Not Now", plus a close (×). Below: "Day C - Press Primary", Barbell Bench Press 4×5 Hard (RPE 8) Target 20 kg.</td>
+<td>2 buttons</td>
+<td>Accept or decline → deload week</td>
+<td>Opt-in; the copy cites <strong>time since the last deload</strong>, not the data triggers the listing claims (see §3.2 conflict)</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#repsense-s2">S2</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Weight suggestion ("It tells you what to lift next.")</td>
+<td>The same set screen in an edit state: active −/+ buttons, "tap to edit", plate breakdown, "Suggested: 20.0kg Starting weight (adjust as needed)", then <strong>"Reps completed" − 5 +</strong></td>
+<td>Stepper, numeric</td>
+<td>Reps done and load → missed-rep detection (1.1.3 rule)</td>
+<td>Logging order seems to be weight, then reps, then feel (<span class="ev ev-i" title="Inferred">I</span> from the two states)</td>
+<td><span class="ev ev-o" title="Observed">O</span> screen; <span class="ev ev-i" title="Inferred">I</span> order</td>
+<td><a class="src" href="#repsense-s2">S2</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Progress ("Every rep, tracked.")</td>
+<td>Bodyweight 158.0 kg; "Lift Progress" list: Front Squat 95 kg; Leg Extension 118 kg +30.0 kg with sparkline; Hack Squat 105 kg +6.0 kg; Bulgarian Split Squat 107 kg; Deadlift 30 kg. The iPad version shows red <strong>negative</strong> deltas (Leg Extension −11.0 kg, Leg Press −14.0 kg)</td>
+<td>Scroll</td>
+<td>Read-only per-exercise load history</td>
+<td>Loads visibly go down as well as up; no pain or effort history is shown</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#repsense-s2">S2</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Workout Complete ("Recap your session in seconds.")</td>
+<td>"Great Session!" <strong>"Good volume - stayed within limits"</strong>; 4 exercises, 5863 kg volume, 64 m. Per exercise: Leg Extension 4 sets 2335 kg "+30kg vs last session" (Primary); Chest Press Machine 3 sets 1564 kg "−1kg vs last session" (Secondary); Weighted Pull-up 3 sets 1408 kg +12 kg (Accessory). Each row has a green or orange dot. The iPad version says "Session complete" instead of the volume line.</td>
+<td>Read-only</td>
+<td>Volume against ceilings → the deload engine</td>
+<td>The dot colours aren't explained (perhaps on or over target)</td>
+<td><span class="ev ev-o" title="Observed">O</span> screen; <span class="ev ev-i" title="Inferred">I</span> dots</td>
+<td><a class="src" href="#repsense-s2">S2</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Settings ("Built around your kit.")</td>
+<td><strong>Body Metrics:</strong> Bodyweight 158.0 kg, Height 196 cm, Birth Sex Male, BMI 41.1. <strong>Weight Configuration:</strong> Bar Weight 20 kg, Barbell Increment 2.5 kg, Dumbbell Increment 2.5 kg (more rows cut off). The site's alt text: "equipment, increments, constraints".</td>
+<td>Rows to edit</td>
+<td>Plate maths, load snapping</td>
+<td>BMI shown without context; the injuries and equipment rows are not visible</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#repsense-s2">S2</a> <a class="src" href="#repsense-s6">S6</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Missing from the screenshots:</strong> welcome screens, the equipment, units and injuries inputs, choosing days per week, any notification prompt, the rest timer, the swap flow, what happens after tapping <strong>Pain</strong>, the 1.1.3 block and re-test screens, the return-ramp UI, and Settings → About.</p>
+<h3 id="repsense-2-3-onboarding-flow-diagram">2.3 Onboarding flow diagram</h3>
+<div class="scroll diagram"><pre class="mermaid">flowchart TD
+  P0[&quot;App Store: pay 5.99 USD once, no trial&quot;] --&gt; I1[&quot;Install and first launch&quot;]
+  I1 --&gt; N1[&quot;No account, no sign-up, no paywall&quot;]
+  N1 --&gt; O1[&quot;Equipment available&quot;]
+  O1 --&gt; O2[&quot;Units: kg or lb&quot;]
+  O2 --&gt; O3[&quot;Any injuries&quot;]
+  O3 --&gt; U1[&quot;Unknown: body metrics, days per week, plate setup&quot;]
+  U1 --&gt; E1[&quot;Engine filters exercises by kit and injuries&quot;]
+  E1 --&gt; E2[&quot;Builds A/B/C rotation: 2, 3 or 4 days&quot;]
+  E2 --&gt; T1[&quot;Today: Day card, Primary, Secondary, Accessories&quot;]
+  T1 --&gt; W1[&quot;Start Workout&quot;]
+  W1 --&gt; C1[&quot;New lifts in calibration: start light&quot;]
+  C1 --&gt; S1[&quot;Log first set: Easy, Controlled, Hard or Pain&quot;]
+</pre></div>
+<p>The order of O1 to O3 and the U1 step are inferred <span class="ev ev-i" title="Inferred">I</span>; the inputs themselves are stated <span class="ev ev-o" title="Observed">O</span> (<a class="src" href="#repsense-s8">S8</a> <a class="src" href="#repsense-s7">S7</a>).</p>
+<h3 id="repsense-2-4-onboarding-patterns-worth-noting">2.4 Onboarding patterns worth noting</h3>
+<ul>
+<li><strong>Zero-account, zero-paywall start.</strong> Paying before install removes both walls; the first in-app moment can be the workout itself (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s8">S8</a>). For PainLess, this sets the bar for how little must come before the first session.</li>
+<li><strong>Calibration replaces max testing.</strong> New lifts start at a light suggested weight (the deadlift suggests the empty 20 kg bar) and earn their way up (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s2">S2</a> <a class="src" href="#repsense-s1">S1</a>). This is the right instinct for returning or injured lifters, and it keeps 1RM questions out of onboarding (<span class="ev ev-i" title="Inferred">I</span>).</li>
+<li><strong>Injury intake is thin and opaque.</strong> One "any injuries" question filters exercises, but there's no severity, irritability, pain-scale or red-flag screen, and no disclaimer anywhere (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s8">S8</a>; <span class="ev ev-o" title="Observed">O</span> absence <a class="src" href="#repsense-s11">S11</a>). A therapeutic app can't stop there (<span class="ev ev-i" title="Inferred">I</span>).</li>
+<li><strong>Effort language is taught by the UI, not by a tutorial.</strong> Prescriptions read "Hard (RPE 8)" and the buttons read "2 reps left", so the user learns RIR anchors from use (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s2">S2</a>). Whether any RPE tutorial exists is unknown.</li>
+<li><strong>No safety net if the phone is lost.</strong> With no account or export, onboarding can't restore history except through an OS device backup (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s8">S8</a>).</li>
+</ul>
+<h2 id="repsense-3-core-workflows">3. Core workflows</h2>
+<h3 id="repsense-3-1-daily-session-loop">3.1 Daily session loop</h3>
+<p>The app opens on <strong>Today</strong>: an optional deload banner, the day card (e.g. "Day B - Hinge Primary") and an ordered list of 3–4 exercises, each tagged Primary, Secondary or Accessory (some Optional), with sets × reps, a target effort ("Hard (RPE 8)") and a target load (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s2">S2</a>). Days rotate A/B/C across 2-, 3- or 4-day splits, and each day is named after its primary movement pattern ("Hinge Primary", "Press Primary") (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s6">S6</a> <a class="src" href="#repsense-s2">S2</a>). In a set, the user sees the suggested load with the plate breakdown, can edit the weight, enters reps completed, and rates "How did that feel?" with one of four buttons; they can also pause, swap or skip (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s2">S2</a>). A rest timer runs between sets, keeps counting when the phone is locked, and "rest follows the block" (1.1.3) (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s3">S3</a>). The session ends on a recap of exercises, total volume, duration and per-exercise change "vs last session", with a volume verdict ("Good volume - stayed within limits") (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s2">S2</a>). Workouts can be resumed; 1.1.3 fixed "resuming workouts and lost sessions" (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s3">S3</a>).</p>
+<div class="scroll diagram"><pre class="mermaid">flowchart TD
+  A1[&quot;Open Today&quot;] --&gt; D1{&quot;Deload banner shown?&quot;}
+  D1 --&gt;|&quot;Start Deload Week&quot;| A2[&quot;Deload week, lighter loads&quot;]
+  D1 --&gt;|&quot;Not Now or none&quot;| A3[&quot;Day card: Primary, Secondary, Accessories&quot;]
+  A2 --&gt; A3
+  A3 --&gt; A4[&quot;Start Workout&quot;]
+  A4 --&gt; A5[&quot;Set screen: suggested load, plate breakdown&quot;]
+  A5 --&gt; A6[&quot;Edit weight, enter reps completed&quot;]
+  A6 --&gt; A7{&quot;How did that feel?&quot;}
+  A7 --&gt;|&quot;Easy, Controlled, Hard&quot;| A8[&quot;Rest timer, next set&quot;]
+  A7 --&gt;|&quot;Pain&quot;| A9[&quot;Stop: scope unknown&quot;]
+  A8 --&gt; A5
+  A9 --&gt; A10[&quot;Next exercise or swap&quot;]
+  A8 --&gt; A11[&quot;Workout Complete: volume vs limits&quot;]
+  A10 --&gt; A11
+  A11 --&gt; A12[&quot;Next session prescription updated&quot;]
+</pre></div>
+<h3 id="repsense-3-2-autoregulation-loop">3.2 Autoregulation loop</h3>
+<p>This is the closest thing to PainLess's core loop found in this research: <strong>every set</strong> is rated, and the rating changes the next load.</p>
+<p><strong>The rating map (stated, not inferred).</strong> The site says "Easy / Controlled / Hard / Pain maps to RPE 6 / 7 / 8 / stop" (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s6">S6</a>), and the set screen labels the buttons by reps in reserve (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s2">S2</a>):</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>On-screen caption</th>
+<th>RPE</th>
+<th>Reps in reserve</th>
+<th>Stated effect on next load</th>
+<th>Evidence</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Easy</td>
+<td>"4+ reps left"</td>
+<td>6</td>
+<td>4 or more</td>
+<td>"load goes up when the bar moves well"</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#repsense-s2">S2</a> <a class="src" href="#repsense-s6">S6</a> <a class="src" href="#repsense-s1">S1</a></td>
+</tr>
+<tr>
+<td>Controlled</td>
+<td>"3 reps left"</td>
+<td>7</td>
+<td>3</td>
+<td>as above; which ratings count as "moves well" is not stated</td>
+<td><span class="ev ev-o" title="Observed">O</span> map; <span class="ev ev-i" title="Inferred">I</span> threshold</td>
+<td><a class="src" href="#repsense-s2">S2</a> <a class="src" href="#repsense-s6">S6</a> <a class="src" href="#repsense-s1">S1</a></td>
+</tr>
+<tr>
+<td>Hard</td>
+<td>"2 reps left"</td>
+<td>8</td>
+<td>2</td>
+<td>"holds when it doesn't" (move well); whether Hard at a Hard target holds or progresses is not stated</td>
+<td><span class="ev ev-o" title="Observed">O</span> map; <span class="ev ev-i" title="Inferred">I</span> threshold</td>
+<td><a class="src" href="#repsense-s2">S2</a> <a class="src" href="#repsense-s6">S6</a> <a class="src" href="#repsense-s1">S1</a></td>
+</tr>
+<tr>
+<td>Pain</td>
+<td>warning icon, no caption</td>
+<td>none: "stop"</td>
+<td>—</td>
+<td>"backs off the moment something hurts"</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#repsense-s2">S2</a> <a class="src" href="#repsense-s6">S6</a> <a class="src" href="#repsense-s1">S1</a></td>
+</tr>
+<tr>
+<td>Missed reps (reps completed below target)</td>
+<td>"Reps completed" stepper</td>
+<td>—</td>
+<td>—</td>
+<td>1.1.3: "steps the load back down instead of stalling"</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#repsense-s3">S3</a> <a class="src" href="#repsense-s2">S2</a></td>
+</tr>
+<tr>
+<td>User takes "a plate off"</td>
+<td>weight stepper</td>
+<td>—</td>
+<td>—</td>
+<td>1.1.3: same step-down</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#repsense-s3">S3</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How the next load is set (mostly inferred).</strong>
+- <strong>Target-relative logic</strong> (<span class="ev ev-i" title="Inferred">I</span>). Prescriptions carry a target effort per role (Primary "Hard (RPE 8)", Secondary "Easy (RPE 6)", Accessory "Controlled (RPE 7)") (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s2">S2</a>). The most likely rule is: rating at or under the target → up one increment; over the target → hold; Pain, missed reps or a removed plate → down. This rests on the listing's up/hold/back-off wording plus the 1.1.3 note; the developer doesn't publish the rule.
+- <strong>The scale has no RPE 9–10.</strong> The top non-pain rating is RPE 8 (2 reps left) (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s2">S2</a>). For a primary already targeted at RPE 8, the only ways to signal "too heavy" are missed reps, removing a plate, or Pain (<span class="ev ev-i" title="Inferred">I</span>). This makes the system conservative by design. That suits rehab, but it may also lead people to use "Pain" as "too hard".
+- <strong>Increment size.</strong> Loads "snap to whatever you actually have on the rack", using the configured barbell, dumbbell and machine/cable increments (default 2.5 kg; the set screen shows "+/- 2.5kg (1.25kg plates)") (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s8">S8</a> <a class="src" href="#repsense-s2">S2</a>). That one increment is the smallest possible step is observed; that each up or down step is exactly one increment is <span class="ev ev-i" title="Inferred">I</span>.
+- <strong>Estimation.</strong> The engine keeps "e1RM rolling averages" and "per-role guide weights" (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s6">S6</a> <a class="src" href="#repsense-s7">S7</a>). The 1.1.4 fix brought accessory loads that "had crept too high" back "in line with what your recent sets show you can lift" (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s3">S3</a>). So loads are recomputed from recent set history, not only nudged step by step (<span class="ev ev-i" title="Inferred">I</span>).
+- <strong>Per-role tracks.</strong> "Bench as a primary lift progresses on its own track. Bench as a secondary follows another" (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s1">S1</a>). Each exercise × role has its own guide weight (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s7">S7</a>).</p>
+<p><strong>Systemic layer: deloads and blocks.</strong>
+- <strong>Data-triggered deload.</strong> Listing: "triggers a deload only when your data says you need one: accumulated fatigue, RPE drift, and weekly volume against per-pattern ceilings" (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s1">S1</a>). Support: it triggers "when accumulated fatigue, RPE drift, and weekly volume against per-pattern ceilings <strong>all line up</strong>" (a combined condition) (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s8">S8</a>). Site: "weekly hard-rep ceilings and RPE drift" (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s6">S6</a>). It's the user's choice: "tap 'Not Now' if you want to push through" (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s8">S8</a>). The ceilings, the drift threshold and the deload's size are unpublished.
+- <strong>Conflict: timer versus data.</strong> The listing says "Most apps deload on a fixed timer"; yet the v1.0 banner reads "It's been 5 weeks since your last deload", and 1.1.3 added "5-week blocks cycling 8/10/12 reps, with a planned deload" (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s2">S2</a> <a class="src" href="#repsense-s3">S3</a>). I read the current app (1.1.4) as having a <strong>planned deload every 5-week block, plus</strong> data-triggered recommendations. The listing's "only when your data says" line predates 1.1.3 (<span class="ev ev-i" title="Inferred">I</span> from the version dates).
+- <strong>Blocks (1.1.3).</strong> "5-week blocks cycling 8/10/12 reps"; "Deload week opens with an optional max re-test so loads track your real strength"; "rest follows the block" (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s3">S3</a>). It's unclear whether 8/10/12 changes block by block or week by week, and whether it applies to primaries or only accessories (<span class="ev ev-i" title="Inferred">I</span> ambiguity).</p>
+<div class="scroll diagram"><pre class="mermaid">flowchart LR
+  R1[&quot;Set rating: Easy 6, Controlled 7, Hard 8, Pain stop&quot;] --&gt; T1{&quot;Compare to role target&quot;}
+  M1[&quot;Reps completed below target&quot;] --&gt; DN[&quot;Step load down&quot;]
+  P1[&quot;User removed a plate&quot;] --&gt; DN
+  T1 --&gt;|&quot;at or under target&quot;| UP[&quot;Load up one increment&quot;]
+  T1 --&gt;|&quot;over target&quot;| HD[&quot;Hold load&quot;]
+  R1 --&gt;|&quot;Pain&quot;| DN
+  UP --&gt; G1[&quot;Per-role guide weight and e1RM rolling average&quot;]
+  HD --&gt; G1
+  DN --&gt; G1
+  G1 --&gt; N1[&quot;Next session prescription&quot;]
+  R1 --&gt; F1[&quot;Weekly hard reps vs per-pattern ceiling, RPE drift&quot;]
+  F1 --&gt; DL{&quot;Deload signals line up, or block week 5?&quot;}
+  DL --&gt;|&quot;yes&quot;| B1[&quot;Banner: Start Deload Week or Not Now&quot;]
+  B1 --&gt; RT[&quot;Deload week opens with optional max re-test&quot;]
+  RT --&gt; N1
+</pre></div>
+<p>The decision rules (T1, UP/HD/DN as single increments) are <span class="ev ev-i" title="Inferred">I</span>; the inputs, the rating map, the step-down triggers and the deload inputs are <span class="ev ev-o" title="Observed">O</span> (<a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s3">S3</a> <a class="src" href="#repsense-s6">S6</a> <a class="src" href="#repsense-s8">S8</a>).</p>
+<h3 id="repsense-3-3-pain-flare-regression-handling">3.3 Pain flare / regression handling</h3>
+<p><strong>What is stated.</strong> Pain is a per-set rating ("Log each set as Easy, Controlled, Hard or Pain") (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s1">S1</a>). It maps to "stop", not to an RPE (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s6">S6</a>), and the listing promises load "backs off the moment something hurts" (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s1">S1</a>). Injuries entered at onboarding are stored in the profile and filter which exercises are picked ("equipment / injury filtering") (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s7">S7</a> <a class="src" href="#repsense-s6">S6</a> <a class="src" href="#repsense-s8">S8</a>). Users can make a "pattern-preserving substitution" ("Bar in use? Pulled a hamstring? Swap an exercise without breaking the week's volume balance"), and the set screen has a swap control (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s2">S2</a>). New <strong>or reintroduced</strong> lifts re-enter calibration and start light (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s8">S8</a>).</p>
+<p><strong>What "backs off" means, piece by piece:</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+<th>Evidence</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How much?</td>
+<td>Unknown. The smallest step is one configured increment (2.5 kg by default). The 1.1.3 step-down for missed reps suggests a one-step reduction. A larger cut, or a re-calibration back to a light start, is also possible.</td>
+<td><span class="ev ev-o" title="Observed">O</span> increment; <span class="ev ev-i" title="Inferred">I</span> size</td>
+<td><a class="src" href="#repsense-s8">S8</a> <a class="src" href="#repsense-s3">S3</a></td>
+</tr>
+<tr>
+<td>For which lift?</td>
+<td>Probably only the exercise × role track that was rated Pain, because guide weights are stored per role. Nothing says pain on "Bench (primary)" carries over to "Bench (secondary)", other bench variants, or the whole horizontal-press pattern.</td>
+<td><span class="ev ev-o" title="Observed">O</span> per-role storage; <span class="ev ev-i" title="Inferred">I</span> scope</td>
+<td><a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s7">S7</a></td>
+</tr>
+<tr>
+<td>For how long?</td>
+<td>Unknown. There is no stated hold period, symptom check-in or pain-free count before load climbs again.</td>
+<td><span class="ev ev-o" title="Observed">O</span> absence</td>
+<td><a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s6">S6</a> <a class="src" href="#repsense-s8">S8</a></td>
+</tr>
+<tr>
+<td>Does "stop" end the set, the exercise or the session?</td>
+<td>Unknown. The screenshots stop before any Pain tap.</td>
+<td><span class="ev ev-o" title="Observed">O</span> absence</td>
+<td><a class="src" href="#repsense-s2">S2</a></td>
+</tr>
+<tr>
+<td>Does Pain change exercise selection?</td>
+<td>Not automatically, as far as the sources say. Selection changes through (a) declared injuries filtering the pool and (b) a user-started swap. There's no evidence that a Pain tap prompts a swap or writes an injury entry.</td>
+<td><span class="ev ev-o" title="Observed">O</span> mechanisms; <span class="ev ev-i" title="Inferred">I</span> no auto-link</td>
+<td><a class="src" href="#repsense-s8">S8</a> <a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s2">S2</a></td>
+</tr>
+<tr>
+<td>Does Pain change range of motion, tempo or variant?</td>
+<td>No ROM or tempo regressions are mentioned anywhere. Swaps keep the same pattern.</td>
+<td><span class="ev ev-o" title="Observed">O</span> absence</td>
+<td><a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s6">S6</a></td>
+</tr>
+<tr>
+<td>Does Pain feed the deload?</td>
+<td>Pain isn't among the stated inputs (fatigue, RPE drift, hard-rep or volume ceilings). Because Pain maps to "stop" rather than an RPE, it probably doesn't add to RPE drift either. Pain handling looks <strong>local to the lift</strong>, not systemic.</td>
+<td><span class="ev ev-o" title="Observed">O</span> inputs; <span class="ev ev-i" title="Inferred">I</span> interaction</td>
+<td><a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s6">S6</a> <a class="src" href="#repsense-s8">S8</a></td>
+</tr>
+<tr>
+<td>Return after a break?</td>
+<td>1.1.3: "Gentle return ramp after a break". The break length that triggers it, the size of the reduction and the slope are all unpublished.</td>
+<td><span class="ev ev-o" title="Observed">O</span> existence; unknown parameters</td>
+<td><a class="src" href="#repsense-s3">S3</a></td>
+</tr>
+<tr>
+<td>Reintroducing a lift dropped for pain?</td>
+<td>"New or reintroduced lifts start light, hold for two clean exposures, then promote into the main programme"; support adds "two clean exposures at moderate effort". Read together, a lift swapped out and later brought back restarts light (<span class="ev ev-i" title="Inferred">I</span>). "Clean" is undefined; most likely all reps done, rated Easy or Controlled, and no Pain (<span class="ev ev-i" title="Inferred">I</span>).</td>
+<td><span class="ev ev-o" title="Observed">O</span> rule; <span class="ev ev-i" title="Inferred">I</span> definition</td>
+<td><a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s8">S8</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Findings for PainLess.</strong> Repsense treats pain as <strong>binary, per set, and local to the lift</strong>. There's no intensity (0–10), location, character, during-versus-after timing, or 24-hour response. There's no clinician escalation or "see someone if" copy. The rating is also exclusive: a set can't be both "Controlled" and "a bit painful" (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s2">S2</a>; <span class="ev ev-i" title="Inferred">I</span>). Its pain response acts on load (and on the user's choice to swap), never on range, tempo or variant (<span class="ev ev-o" title="Observed">O</span> absence <a class="src" href="#repsense-s1">S1</a>).</p>
+<div class="scroll diagram"><pre class="mermaid">flowchart TD
+  S1[&quot;Set logged&quot;] --&gt; D1{&quot;Rating&quot;}
+  D1 --&gt;|&quot;Easy, Controlled, Hard&quot;| N1[&quot;Normal progression rules&quot;]
+  D1 --&gt;|&quot;Pain&quot;| P1[&quot;Stop, per site: set, exercise or session unknown&quot;]
+  P1 --&gt; P2[&quot;Next load for this exercise and role backs off: size unknown&quot;]
+  P2 --&gt; D2{&quot;User swaps exercise?&quot;}
+  D2 --&gt;|&quot;yes&quot;| W1[&quot;Same-pattern substitute, weekly volume kept&quot;]
+  D2 --&gt;|&quot;no&quot;| P3[&quot;Same lift next time at lower load&quot;]
+  W1 --&gt; D3{&quot;Original lift reintroduced later?&quot;}
+  D3 --&gt;|&quot;yes&quot;| C1[&quot;Calibration: start light, hold two clean exposures&quot;]
+  C1 --&gt; C2[&quot;Promote to main programme&quot;]
+  P3 --&gt; X1[&quot;Unknown: hold period, re-progression gate&quot;]
+  Q1[&quot;Declared injuries in profile&quot;] --&gt; F1[&quot;Exercise pool filtered&quot;]
+  F1 --&gt; W1
+</pre></div>
+<p>Edges from P1 onward combine stated rules <span class="ev ev-o" title="Observed">O</span> with inferred sequencing <span class="ev ev-i" title="Inferred">I</span> (<a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s6">S6</a> <a class="src" href="#repsense-s7">S7</a> <a class="src" href="#repsense-s8">S8</a>).</p>
+<h3 id="repsense-3-4-program-completion-progression">3.4 Program completion &amp; progression</h3>
+<p>There's no finish line. The programme is a continuous A/B/C rotation organised by movement pattern (squat, hinge, horizontal press, vertical press, pull), and "Volume is balanced across patterns automatically" (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s6">S6</a>). Since 1.1.3 it runs in <strong>5-week blocks</strong> with a planned deload; the deload week "opens with an optional max re-test so loads track your real strength" (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s3">S3</a>). Lifts move through a <strong>calibration state machine</strong>: lifts "start light, hold for two clean exposures, then promote into the main programme" (listing); support adds that the app "promotes them into the main programme with realistic loads" (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s6">S6</a> <a class="src" href="#repsense-s8">S8</a>). After that they progress through the effort loop in §3.2. Progress is shown as current load, delta and sparkline per exercise (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s2">S2</a>). No programme catalogue, goals, test dates or completion screens were found (<span class="ev ev-o" title="Observed">O</span> absence <a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s6">S6</a>).</p>
+<div class="scroll diagram"><pre class="mermaid">flowchart LR
+  N1[&quot;New or reintroduced lift&quot;] --&gt; C1[&quot;Calibrating: light start load&quot;]
+  C1 --&gt; D1{&quot;Clean exposure at moderate effort?&quot;}
+  D1 --&gt;|&quot;no&quot;| C1
+  D1 --&gt;|&quot;yes, count 1&quot;| C2[&quot;Hold load&quot;]
+  C2 --&gt; D2{&quot;Second clean exposure?&quot;}
+  D2 --&gt;|&quot;no&quot;| C2
+  D2 --&gt;|&quot;yes&quot;| PR[&quot;Promoted: realistic working load&quot;]
+  PR --&gt; B1[&quot;Block weeks: 8, 10, 12 rep cycling&quot;]
+  B1 --&gt; DL[&quot;Planned deload week&quot;]
+  DL --&gt; MT{&quot;Optional max re-test?&quot;}
+  MT --&gt;|&quot;yes&quot;| E1[&quot;e1RM updated&quot;]
+  MT --&gt;|&quot;no&quot;| B2[&quot;Next block&quot;]
+  E1 --&gt; B2
+  B2 --&gt; B1
+</pre></div>
+<p>What resets a "clean exposure" count, and the step from "light" to "realistic", are <span class="ev ev-i" title="Inferred">I</span> (<a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s8">S8</a>).</p>
+<h3 id="repsense-3-5-re-engagement-retention-mechanics">3.5 Re-engagement &amp; retention mechanics</h3>
+<p>These are nearly absent, and that's a finding in itself. With no account, email or server, Repsense can't send reminders, win-back emails or remote notifications (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s7">S7</a>). No streaks, badges, social features or leaderboards (if you want "social leaderboards, Repsense isn't built for you") (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s7">S7</a>). The only in-product answer to lapsing is the <strong>"Gentle return ramp after a break"</strong> (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s3">S3</a>). The other pulls are the session recap and the progress sparklines (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s2">S2</a>). Local reminders aren't mentioned (<span class="ev ev-o" title="Observed">O</span> absence <a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s3">S3</a>).</p>
+<h2 id="repsense-4-work-backwards-prd">4. Work-backwards PRD</h2>
+<h3 id="repsense-4-1-users-jobs-to-be-done">4.1 Users &amp; jobs to be done</h3>
+<ul>
+<li><strong>Intermediate barbell lifter past linear progression:</strong> "Tell me what to lift next without a spreadsheet, and adjust when the bar moves badly" (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s1">S1</a>).</li>
+<li><strong>Coach:</strong> "Give me a digital backup of the decisions I already make in my head" (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s1">S1</a>); possibly bulk licences (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s8">S8</a>).</li>
+<li><strong>Returning lifter:</strong> "Ramp me back up without re-injuring myself" (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s1">S1</a>). This is the overlap with PainLess.</li>
+<li><strong>Privacy-first lifter:</strong> "Keep my training history on my device; no account" (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s7">S7</a>).</li>
+<li><strong>Explicitly not served:</strong> bodybuilders, machine circuit users, people looking for a social or competitive app (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s1">S1</a>). Despite this, the screenshots are full of machine lifts (Leg Extension as a Primary, Chest Press Machine, Shoulder Press Machine, Leg Press, Hack Squat) and Settings has a machine/cable increment (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s2">S2</a> <a class="src" href="#repsense-s8">S8</a>).</li>
+</ul>
+<h3 id="repsense-4-2-feature-inventory-by-tier">4.2 Feature inventory (by tier)</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Feature</th>
+<th>Free / Paid / Clinical tier</th>
+<th>Evidence</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Access</td>
+<td>Whole app, one-off purchase ($5.99 US, AU$9.99, €6.99); Family Sharing</td>
+<td>Paid (one-time)</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s5">S5</a> <a class="src" href="#repsense-s13">S13</a></td>
+</tr>
+<tr>
+<td>Programming</td>
+<td>A/B/C session rotation across 2-, 3-, 4-day splits; days named by primary pattern</td>
+<td>Paid (one-time)</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#repsense-s6">S6</a> <a class="src" href="#repsense-s2">S2</a></td>
+</tr>
+<tr>
+<td>Programming</td>
+<td>Movement-pattern model (squat, hinge, horizontal press, vertical press, pull) with automatic volume balancing</td>
+<td>Paid (one-time)</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#repsense-s1">S1</a></td>
+</tr>
+<tr>
+<td>Programming</td>
+<td>Roles per slot: Primary, Secondary, Accessory, Optional</td>
+<td>Paid (one-time)</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#repsense-s2">S2</a></td>
+</tr>
+<tr>
+<td>Programming</td>
+<td>5-week blocks cycling 8/10/12 reps; planned deload; optional max re-test (1.1.3)</td>
+<td>Paid (one-time)</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#repsense-s3">S3</a></td>
+</tr>
+<tr>
+<td>Autoregulation</td>
+<td>Per-set Easy/Controlled/Hard/Pain → RPE 6/7/8/stop; up, hold or back-off load; step-down on missed reps or a removed plate (1.1.3)</td>
+<td>Paid (one-time)</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s6">S6</a> <a class="src" href="#repsense-s2">S2</a> <a class="src" href="#repsense-s3">S3</a></td>
+</tr>
+<tr>
+<td>Autoregulation</td>
+<td>Per-role weight tracks; e1RM rolling averages; calibration of new or reintroduced lifts (two clean exposures)</td>
+<td>Paid (one-time)</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s6">S6</a> <a class="src" href="#repsense-s8">S8</a></td>
+</tr>
+<tr>
+<td>Autoregulation</td>
+<td>Deload detection (fatigue, RPE drift, per-pattern volume or hard-rep ceilings) with an opt-in banner; gentle return ramp after a break (1.1.3)</td>
+<td>Paid (one-time)</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s6">S6</a> <a class="src" href="#repsense-s8">S8</a> <a class="src" href="#repsense-s2">S2</a> <a class="src" href="#repsense-s3">S3</a></td>
+</tr>
+<tr>
+<td>Safety-adjacent</td>
+<td>Injury profile filtering exercise selection; pattern-preserving substitution ("Pulled a hamstring?")</td>
+<td>Paid (one-time)</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#repsense-s6">S6</a> <a class="src" href="#repsense-s7">S7</a> <a class="src" href="#repsense-s8">S8</a> <a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s2">S2</a></td>
+</tr>
+<tr>
+<td>Logging</td>
+<td>Weight stepper, "tap to edit", reps-completed stepper, skip, pause, resume; rest timer that keeps counting when locked, with block-dependent rest (1.1.3)</td>
+<td>Paid (one-time)</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#repsense-s2">S2</a> <a class="src" href="#repsense-s3">S3</a></td>
+</tr>
+<tr>
+<td>Equipment</td>
+<td>Plate maths: bar weight, per-equipment increments, kg/lb, micro-plates</td>
+<td>Paid (one-time)</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s2">S2</a> <a class="src" href="#repsense-s8">S8</a></td>
+</tr>
+<tr>
+<td>Insight</td>
+<td>Session recap (volume, duration, per-exercise delta, volume verdict); Progress (bodyweight, per-lift load, delta, sparkline)</td>
+<td>Paid (one-time)</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#repsense-s2">S2</a></td>
+</tr>
+<tr>
+<td>Profile</td>
+<td>Bodyweight, height, birth sex, computed BMI</td>
+<td>Paid (one-time)</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#repsense-s2">S2</a> <a class="src" href="#repsense-s7">S7</a></td>
+</tr>
+<tr>
+<td>Data</td>
+<td>On-device SQLite only; no export; OS device backup</td>
+<td>Paid (one-time)</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#repsense-s7">S7</a> <a class="src" href="#repsense-s8">S8</a></td>
+</tr>
+<tr>
+<td>Clinical</td>
+<td>None: no clinician, no PT content, no outcome measures</td>
+<td>—</td>
+<td><span class="ev ev-o" title="Observed">O</span> absence</td>
+<td><a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s6">S6</a> <a class="src" href="#repsense-s10">S10</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="repsense-4-3-information-architecture">4.3 Information architecture</h3>
+<div class="scroll diagram"><pre class="mermaid">flowchart LR
+  H1[&quot;Today: home&quot;] --&gt; H2[&quot;Deload banner: Start Deload Week, Not Now&quot;]
+  H1 --&gt; H3[&quot;Day card and exercise list&quot;]
+  H3 --&gt; W1[&quot;Start Workout&quot;]
+  W1 --&gt; W2[&quot;Set screen: pause, swap, skip&quot;]
+  W2 --&gt; W3[&quot;Weight stepper, plate breakdown, suggested load&quot;]
+  W2 --&gt; W4[&quot;Reps completed, How did that feel&quot;]
+  W4 --&gt; W5[&quot;Rest timer&quot;]
+  W5 --&gt; W2
+  W4 --&gt; W6[&quot;Workout Complete recap&quot;]
+  H1 --&gt; P1[&quot;History icon: Progress&quot;]
+  P1 --&gt; P2[&quot;Bodyweight&quot;]
+  P1 --&gt; P3[&quot;Lift Progress list with sparklines&quot;]
+  H1 --&gt; S1[&quot;Gear icon: Settings&quot;]
+  S1 --&gt; S2[&quot;Body Metrics: bodyweight, height, birth sex, BMI&quot;]
+  S1 --&gt; S3[&quot;Weight Configuration: bar, barbell, dumbbell, machine or cable&quot;]
+  S1 --&gt; S4[&quot;Equipment and injuries: location inferred&quot;]
+  S1 --&gt; S5[&quot;About: app version&quot;]
+</pre></div>
+<p>There's no tab bar: Today is the root, with two header icons (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s2">S2</a>). "Settings → About" and "Settings → Weight Configuration" are named in support (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s8">S8</a>). Where equipment and injuries are edited is <span class="ev ev-i" title="Inferred">I</span>.</p>
+<h3 id="repsense-4-4-inferred-data-model">4.4 Inferred data model</h3>
+<div class="scroll diagram"><pre class="mermaid">erDiagram
+  DEVICE_PROFILE ||--o{ EQUIPMENT_ITEM : &quot;owns&quot;
+  DEVICE_PROFILE ||--o{ INJURY : &quot;declares&quot;
+  DEVICE_PROFILE ||--o{ BODYWEIGHT_ENTRY : &quot;records&quot;
+  INJURY }o--o{ EXERCISE : &quot;filters&quot;
+  SESSION_TEMPLATE ||--o{ TEMPLATE_SLOT : &quot;lists&quot;
+  EXERCISE ||--o{ TEMPLATE_SLOT : &quot;fills&quot;
+  BLOCK ||--o{ WORKOUT_SESSION : &quot;contains&quot;
+  SESSION_TEMPLATE ||--o{ WORKOUT_SESSION : &quot;instantiates&quot;
+  WORKOUT_SESSION ||--o{ SET_LOG : &quot;records&quot;
+  EXERCISE ||--o{ ROLE_TRACK : &quot;tracked as&quot;
+  ROLE_TRACK ||--o{ SET_LOG : &quot;updated by&quot;
+  BLOCK ||--o| DELOAD_EVENT : &quot;may trigger&quot;
+  DEVICE_PROFILE {
+    string profile_id PK
+    string units
+    float bar_weight
+    float barbell_increment
+    float dumbbell_increment
+    float machine_increment
+    int days_per_week
+    float height_cm
+    string birth_sex
+  }
+  EQUIPMENT_ITEM {
+    string equipment_id PK
+    string profile_id FK
+    string equipment_type
+    bool available
+  }
+  INJURY {
+    string injury_id PK
+    string profile_id FK
+    string body_area
+    string status
+  }
+  BODYWEIGHT_ENTRY {
+    string entry_id PK
+    string profile_id FK
+    date logged_on
+    float weight_kg
+  }
+  EXERCISE {
+    string exercise_id PK
+    string name
+    string pattern
+    string equipment_type
+  }
+  SESSION_TEMPLATE {
+    string template_id PK
+    string day_label
+    string primary_pattern
+  }
+  TEMPLATE_SLOT {
+    string slot_id PK
+    string template_id FK
+    string exercise_id FK
+    string role
+    int sets
+    int reps
+    string target_effort
+    bool optional
+  }
+  BLOCK {
+    string block_id PK
+    int rep_target
+    int week_index
+    bool is_deload
+  }
+  WORKOUT_SESSION {
+    string session_id PK
+    string template_id FK
+    string block_id FK
+    datetime started_at
+    int duration_min
+    float volume_kg
+    string status
+  }
+  SET_LOG {
+    string set_id PK
+    string session_id FK
+    string exercise_id FK
+    string role
+    float load_kg
+    int reps_target
+    int reps_done
+    string effort_rating
+    float rpe
+    bool skipped
+  }
+  ROLE_TRACK {
+    string track_id PK
+    string exercise_id FK
+    string role
+    float guide_weight
+    float e1rm_avg
+    string calibration_state
+    int clean_exposures
+  }
+  DELOAD_EVENT {
+    string deload_id PK
+    string block_id FK
+    date recommended_on
+    string trigger
+    string user_choice
+  }
+</pre></div>
+<ul>
+<li><strong>One local profile, no user table.</strong> Everything sits in "a single SQLite file (<code>repsense.db</code>)" holding "Workout sessions, set logs, effort ratings, and progression history", "Bodyweight entries", "Profile settings: available equipment, plate increments, units (kg / lb), injuries", and "Exercise calibration state and per-role guide weights" (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s7">S7</a>). There is no user or account entity, because there are no accounts (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s7">S7</a>).</li>
+<li><strong>ROLE_TRACK is the heart of it.</strong> The policy names "per-role guide weights" and "calibration state" (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s7">S7</a>); e1RM rolling averages are on the feature list (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s6">S6</a>). Putting them on one exercise × role entity is <span class="ev ev-i" title="Inferred">I</span>.</li>
+<li><strong>SET_LOG.effort_rating holds Pain as a value, not a separate field</strong> (<span class="ev ev-i" title="Inferred">I</span>): the UI offers four exclusive buttons (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s2">S2</a>), and Pain maps to "stop" with no RPE (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s6">S6</a>). So no pain intensity or location is stored.</li>
+<li><strong>INJURY is a profile list, not an episode.</strong> It's stored under profile settings (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s7">S7</a>) and used for filtering (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s6">S6</a>). Fields such as body area or status are <span class="ev ev-i" title="Inferred">I</span>; nothing suggests dates, severity or links to Pain sets.</li>
+<li><strong>BLOCK and DELOAD_EVENT</strong> follow from 1.1.3's blocks and the opt-in deload banner (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s3">S3</a> <a class="src" href="#repsense-s2">S2</a>). Their fields are <span class="ev ev-i" title="Inferred">I</span>.</li>
+<li><strong>No server, so no subscription.</strong> With "no licence checks" a one-off price is the natural model; the same design rules out cross-device sync, clinician sharing and product analytics (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s7">S7</a>; <span class="ev ev-i" title="Inferred">I</span>).</li>
+</ul>
+<h3 id="repsense-4-5-autoregulation-personalization-logic">4.5 Autoregulation / personalization logic</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Inputs</th>
+<th>Rule (known vs inferred)</th>
+<th>Output</th>
+<th>Evidence</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Programme build</td>
+<td>Equipment, units, injuries; days (2/3/4)</td>
+<td>Known: engine "picks exercises that fit your kit"; "equipment / injury filtering"; A/B/C rotation; "Volume is balanced across patterns automatically". Inferred: injuries remove or deprioritise exercises loading the affected area.</td>
+<td>Exercise per pattern slot, role, sets × reps, target effort</td>
+<td><span class="ev ev-o" title="Observed">O</span> rules; <span class="ev ev-i" title="Inferred">I</span> injury logic</td>
+<td><a class="src" href="#repsense-s8">S8</a> <a class="src" href="#repsense-s6">S6</a> <a class="src" href="#repsense-s1">S1</a></td>
+</tr>
+<tr>
+<td>New or reintroduced lift</td>
+<td>First exposures</td>
+<td>Known: "start light, hold for two clean exposures, then promote"; "two clean exposures at moderate effort"; start = "Suggested: 20.0kg Starting weight (adjust as needed)" for a primary deadlift. Inferred: "clean" = all reps done and rated Easy or Controlled with no Pain; a non-clean exposure resets or extends calibration.</td>
+<td>Light, held load, then a realistic working load</td>
+<td><span class="ev ev-o" title="Observed">O</span> rule, screen; <span class="ev ev-i" title="Inferred">I</span> definition</td>
+<td><a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s8">S8</a> <a class="src" href="#repsense-s2">S2</a></td>
+</tr>
+<tr>
+<td>Per set</td>
+<td>Rating: Easy (4+ RIR), Controlled (3), Hard (2), Pain</td>
+<td>Known: "maps to RPE 6 / 7 / 8 / stop". Known: load "goes up when the bar moves well, holds when it doesn't, and backs off the moment something hurts". Inferred: compared against the role's target effort.</td>
+<td>Next-session load per exercise × role</td>
+<td><span class="ev ev-o" title="Observed">O</span> map, claim; <span class="ev ev-i" title="Inferred">I</span> comparison</td>
+<td><a class="src" href="#repsense-s6">S6</a> <a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s2">S2</a></td>
+</tr>
+<tr>
+<td>Per set</td>
+<td>Reps completed vs prescribed; user lowering the weight</td>
+<td>Known (1.1.3): "Missed reps or taking a plate off now steps the load back down instead of stalling". Inferred: one increment.</td>
+<td>Lower next load</td>
+<td><span class="ev ev-o" title="Observed">O</span>; <span class="ev ev-i" title="Inferred">I</span> size</td>
+<td><a class="src" href="#repsense-s3">S3</a></td>
+</tr>
+<tr>
+<td>Load sizing</td>
+<td>Configured increments, bar weight, plates</td>
+<td>Known: increments "snap to whatever you actually have on the rack"; per-equipment increments; e1RM rolling averages; 1.1.4 realigned crept-up accessory loads to "what your recent sets show you can lift".</td>
+<td>Plate-valid load, recomputed from recent sets</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s8">S8</a> <a class="src" href="#repsense-s6">S6</a> <a class="src" href="#repsense-s3">S3</a></td>
+</tr>
+<tr>
+<td>Role separation</td>
+<td>Exercise × role</td>
+<td>Known: primary and secondary uses of one lift "progress independently".</td>
+<td>Separate guide weights</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s6">S6</a></td>
+</tr>
+<tr>
+<td>Weekly / systemic</td>
+<td>Accumulated fatigue, RPE drift, weekly hard reps or volume vs per-pattern ceilings</td>
+<td>Known: deload recommended when these "all line up"; the user may decline. Unknown: ceilings, drift threshold, deload size. Not stated as an input: Pain.</td>
+<td>Deload banner, deload week</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s6">S6</a> <a class="src" href="#repsense-s8">S8</a> <a class="src" href="#repsense-s2">S2</a></td>
+</tr>
+<tr>
+<td>Block</td>
+<td>Block position (5-week blocks, 8/10/12 reps)</td>
+<td>Known (1.1.3): planned deload; deload opens with an optional max re-test; rest follows the block. The v1.0 banner copy cites "5 weeks since your last deload".</td>
+<td>Planned deload; re-anchored loads</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#repsense-s3">S3</a> <a class="src" href="#repsense-s2">S2</a></td>
+</tr>
+<tr>
+<td>After a break</td>
+<td>Time since the last session</td>
+<td>Known (1.1.3): "Gentle return ramp after a break". Unknown: break threshold, ramp size, duration.</td>
+<td>Reduced loads ramping back</td>
+<td><span class="ev ev-o" title="Observed">O</span> existence</td>
+<td><a class="src" href="#repsense-s3">S3</a></td>
+</tr>
+<tr>
+<td>Substitution</td>
+<td>User swap; reason (e.g. "Pulled a hamstring")</td>
+<td>Known: swap keeps "the week's volume balance" within the pattern. Inferred: user-initiated only.</td>
+<td>Same-pattern exercise</td>
+<td><span class="ev ev-o" title="Observed">O</span>; <span class="ev ev-i" title="Inferred">I</span> trigger</td>
+<td><a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s2">S2</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Quote to note: "it watches how hard each set felt, tracks fatigue across the week, and prescribes the next workout for you" (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s1">S1</a>).</p>
+<h3 id="repsense-4-6-monetization-paywall">4.6 Monetization &amp; paywall</h3>
+<ul>
+<li><strong>Model:</strong> one-off paid app. US $5.99 (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s1">S1</a>), AU $9.99 (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s5">S5</a> <a class="src" href="#repsense-s6">S6</a>), France €6.99 (<span class="ev ev-r" title="Reported">R</span> <a class="src" href="#repsense-s13">S13</a>). No IAP, subscription or trial (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s1">S1</a>). Family Sharing covers up to six people (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s1">S1</a>).</li>
+<li><strong>Label philosophy:</strong> "One-off, not monthly. We'd rather charge once than send you a renewal email every year" (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s10">S10</a>); "No subscriptions, no dashboards, no nags" (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s9">S9</a>).</li>
+<li><strong>Other channels:</strong> the label's privacy page describes direct licence sales for some apps ("email address, license key, timestamp") (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s12">S12</a>); Repsense support mentions "bulk-licence enquiries" (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s8">S8</a>). No Repsense direct-sale price was found.</li>
+<li><strong>Refunds:</strong> through the store; Australian Consumer Law guarantees apply (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s11">S11</a>).</li>
+<li><strong>Implication:</strong> revenue is tiny per user and not recurring, so there's no budget for clinicians, content or marketing. Expect a slow, utility-style product cadence (three public versions in about six months) (<span class="ev ev-i" title="Inferred">I</span> from <a class="src" href="#repsense-s3">S3</a> <a class="src" href="#repsense-s10">S10</a>).</li>
+</ul>
+<h3 id="repsense-4-7-integrations">4.7 Integrations</h3>
+<p>None. "Repsense does not integrate with any third-party services. There are no fitness-platform integrations, no social sharing, no leaderboards, no remote sync" (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s7">S7</a>). So there's no Apple Health read or write, no Watch app (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s1">S1</a>), no export ("There is no in-app export today") (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s8">S8</a>), and no network requests at runtime (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s7">S7</a>). The only path off the device is the OS's iCloud or Google device backup (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s7">S7</a> <a class="src" href="#repsense-s8">S8</a>).</p>
+<h3 id="repsense-4-8-safety-clinical-compliance">4.8 Safety, clinical &amp; compliance</h3>
+<ul>
+<li><strong>Disclaimers:</strong> none found on the listing, support, app privacy, site privacy or terms pages. The terms cap liability at the price paid and exclude consequential loss (<span class="ev ev-o" title="Observed">O</span> absence; <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s8">S8</a> <a class="src" href="#repsense-s7">S7</a> <a class="src" href="#repsense-s12">S12</a> <a class="src" href="#repsense-s11">S11</a>).</li>
+<li><strong>Red-flag screening:</strong> none documented; onboarding asks only for "any injuries" (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s8">S8</a>).</li>
+<li><strong>Clinician involvement:</strong> none. The publisher is "two Australian developers" with no clinical adviser named (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s10">S10</a>).</li>
+<li><strong>Safety-relevant rules that exist:</strong> Pain → "stop" and back-off (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s6">S6</a> <a class="src" href="#repsense-s1">S1</a>); conservative effort ceiling (no rating above RPE 8) (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s2">S2</a>); calibration for new or reintroduced lifts (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s1">S1</a>); return ramp (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s3">S3</a>); injury filtering (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s6">S6</a>).</li>
+<li><strong>Injury-adjacent marketing without medical framing:</strong> "ramp back up without re-injuring themselves", "Pulled a hamstring? Swap an exercise" (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s1">S1</a>). These claims sit close to rehab with no outcome evidence and no caveat (<span class="ev ev-i" title="Inferred">I</span>).</li>
+<li><strong>Privacy and compliance:</strong> App Store label "Data Not Collected" (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s1">S1</a>); no PII, analytics or crash SDKs (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s7">S7</a>); the label's Privacy Act 1988 and GDPR rights statement covers only what it holds: emails and direct-licence records (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s12">S12</a>). HIPAA and FDA don't apply (<span class="ev ev-i" title="Inferred">I</span>: no data collected, no medical claims). Age 4+ on the store vs "adult and adolescent lifters" in the policy (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s7">S7</a>).</li>
+<li><strong>Outcomes evidence:</strong> none published (<span class="ev ev-o" title="Observed">O</span> absence <a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s6">S6</a>).</li>
+</ul>
+<h3 id="repsense-4-9-metrics-they-likely-optimize">4.9 Metrics they likely optimize</h3>
+<p>All <span class="ev ev-i" title="Inferred">I</span>: they have no in-app analytics, so they can see only store-level data ("aggregate sales data and anonymous crash records") (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s12">S12</a>).
+- <strong>North star:</strong> paid downloads (units × price), because one-off revenue is the only revenue.
+- <strong>Inputs:</strong> App Store product page conversion (screenshots and copy carry the whole pitch); ratings count (currently zero, which suppresses conversion); refund rate; crash rate from platform reports; support email volume ("We read every message") (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s8">S8</a>).
+- <strong>Quality proxy they act on:</strong> whether suggested loads "feel right". The 1.1.4 fix for creeping accessory loads suggests feedback arrived by email (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s3">S3</a>; <span class="ev ev-i" title="Inferred">I</span>).</p>
+<h2 id="repsense-5-strengths-weaknesses-openings-for-painless">5. Strengths, weaknesses, openings for PainLess</h2>
+<p><strong>Strengths</strong>
+- <strong>Pain is in the core logging UI</strong>, on every set, with a clear rule ("stop") and a promised load back-off. No other app found in this research does this (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s2">S2</a> <a class="src" href="#repsense-s6">S6</a> <a class="src" href="#repsense-s1">S1</a>).
+- <strong>RIR-anchored buttons</strong> ("4+ / 3 / 2 reps left") make RPE usable for non-experts, and the scale tops out at RPE 8, which is conservative by design (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s2">S2</a>).
+- <strong>Calibration for new or reintroduced lifts</strong> (start light, two clean exposures, then promote) avoids max testing (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s8">S8</a>).
+- <strong>Systemic fatigue management</strong> by movement pattern (volume and hard-rep ceilings, RPE drift), plus a planned deload per block and a return ramp after breaks (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s6">S6</a> <a class="src" href="#repsense-s3">S3</a>).
+- <strong>Practical kit handling:</strong> plate maths, per-equipment increments, micro-plates (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s8">S8</a>).
+- <strong>Trust story:</strong> no account, no data collected, one-off $5.99 price (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s7">S7</a>).</p>
+<p><strong>Weaknesses</strong> (no user reviews exist, so these rest on observed limits and the developer's own release notes)
+- <strong>Pain is binary and exclusive:</strong> no intensity, location, timing or 24-hour response; it replaces the effort rating (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s2">S2</a>; <span class="ev ev-i" title="Inferred">I</span>).
+- <strong>Pain response is load-only and local:</strong> no automatic regression of range, tempo or variant, no automatic swap, and no link to deloads (<span class="ev ev-o" title="Observed">O</span> absence <a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s6">S6</a> <a class="src" href="#repsense-s8">S8</a>).
+- <strong>The rules are opaque:</strong> no published step sizes, ceilings, hold periods or ramp parameters, and the deload copy contradicts itself (data-only claim vs "5 weeks since your last deload" vs a planned block deload) (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s1">S1</a> <a class="src" href="#repsense-s2">S2</a> <a class="src" href="#repsense-s3">S3</a>).
+- <strong>Progression bugs:</strong> loads "crept too high" on accessories until 1.1.4; missed reps "stalled" instead of stepping down until 1.1.3; "lost sessions" were fixed in 1.1.3 (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s3">S3</a>).
+- <strong>No export, sync or sharing:</strong> a clinician or coach can't see the data, and a lost phone without a backup loses the history (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s8">S8</a> <a class="src" href="#repsense-s7">S7</a>).
+- <strong>No safety layer:</strong> no screening, disclaimers or escalation, despite marketing to people returning from injury (<span class="ev ev-o" title="Observed">O</span> absence <a class="src" href="#repsense-s11">S11</a> <a class="src" href="#repsense-s1">S1</a>).
+- <strong>Tiny footprint:</strong> zero displayed ratings, no press, iOS only (Android advertised but not found), English only (<span class="ev ev-o" title="Observed">O</span> <a class="src" href="#repsense-s4">S4</a> <a class="src" href="#repsense-s14">S14</a> <a class="src" href="#repsense-s1">S1</a>).</p>
+<p><strong>Openings for PainLess</strong>
+1. <strong>Separate pain from effort.</strong> Log effort (RIR buttons, copying Repsense's captions) <strong>and</strong> pain (0–10 plus location) on the same set, so "Controlled, 3/10 knee" means something different from "stop".
+2. <strong>Grade the response to pain instead of "stop".</strong> Use explicit thresholds (e.g. acceptable, caution, stop) with a 24-hour follow-up, and show the user the rule that fired and the next dose.
+3. <strong>Regress more than load.</strong> On pain, offer or apply ROM, tempo, isometric or variant regressions before cutting load, and keep the pattern (Repsense's swap is the right base, but it is manual).
+4. <strong>Make pain cross-cutting.</strong> Carry pain signals across roles and variants of the same pattern, and let repeated pain open a flare or deload week; Repsense keeps pain local to one exercise × role track.
+5. <strong>Reuse calibration as a reintroduction protocol.</strong> "Start light, hold for two clean exposures, promote" is a ready-made graded-exposure gate. Define "clean" by pain response (e.g. no rise at 24 h), not only by effort.
+6. <strong>Publish the ramps.</strong> Make the return-after-break and post-flare ramps visible (how much lighter, for how many sessions), where Repsense says only "gentle".
+7. <strong>Add the safety layer Repsense lacks:</strong> red-flag screening, clear non-medical framing, and "see a clinician if" prompts after repeated Pain ratings.
+8. <strong>Earn trust for health data.</strong> Repsense sells "no account, data stays on device". PainLess stores pain data, so it should let people start before creating an account where possible, state its data use plainly, and offer the export Repsense lacks (e.g. a clinician-ready pain-and-load report).
+9. <strong>Avoid self-contradiction in rule copy.</strong> Keep listing, help and in-app explanations consistent and versioned. Repsense's deload claim drifted after 1.1.3.</p>
+<h2 id="repsense-6-gaps-unknowns">6. Gaps &amp; unknowns</h2>
+<ul>
+<li><strong>No onboarding screenshots.</strong> All 12 listing images (7 iPhone, 5 iPad) show post-onboarding screens, dated "Mon, May 25" (v1.0). Onboarding order, wording, input types, step count, time to complete, notification-prompt placement and where days per week is set are all <strong>Unknown</strong>.</li>
+<li><strong>Unknown rule parameters:</strong> every "Unknown" in the §3.3 table (Pain step size, scope of "stop", hold period, cross-role carry-over, links to swaps and deloads), plus the up/hold thresholds against the target effort, the deload ceilings, drift threshold and size, the definition of a "clean exposure" and the jump from "light" to "realistic", and whether 8/10/12 cycles by block or by week (and whether it applies to primaries).</li>
+<li><strong>No screenshots after 1.1.3.</strong> The listing images predate the block programme, max re-test and return ramp, so none of those UIs is seen.</li>
+<li><strong>Reviews:</strong> zero ratings on the US, AU and UK storefronts; no written reviews, Reddit threads, press or blog posts found by WebSearch. Section 5's weaknesses therefore rest on observation and release notes, not <span class="ev ev-r" title="Reported">R</span> user voice.</li>
+<li><strong>Version history gap:</strong> only 1.0.0 (2026-05-27), 1.1.3 (2026-10-14) and 1.1.4 (2026-10-22) are listed, and 1.0.0 has no notes. Whatever changed between 1.0.0 and 1.1.3 is undocumented.</li>
+<li><strong>Android:</strong> the developer site advertises Android 12+, but no Google Play listing was found (Play search and three package-ID guesses returned nothing). Treated as not live.</li>
+<li><strong>Hosts:</strong> none were blocked. <code>iphoneaddict.fr</code> (KultureGeek) is not on the allowed list, so it was read only through WebSearch summaries (price €6.99); its version and date fields weren't verified.</li>
+<li><strong>Name collision:</strong> "Repsense" is also a Vilnius-based sales and influencer-analytics vendor (repsense.io on G2, Capterra and GetApp). This clutters search results and may explain why no coverage was found.</li>
+<li><strong>Scale:</strong> no install or revenue data exists; the developer itself has only store aggregates.</li>
+<li><strong>No hands-on use:</strong> per the brief, nothing was bought or installed.</li>
+</ul></div>
+<details class="sources"><summary>Sources (16)</summary><ul>
+<li id="repsense-s1"><b>S1</b> App Store (US): Repsense, listing description, price, compatibility, privacy label, seller, copyright, Family Sharing: <a rel="noopener" href="https://apps.apple.com/us/app/id6771250351">https://apps.apple.com/us/app/id6771250351</a> (accessed 2026-12-11; official)</li>
+<li id="repsense-s2"><b>S2</b> App Store (US): Repsense screenshots, 7 iPhone (01-today, 02-set-logging, 03-deload, 04-suggestion, 05-history, 06-summary, 07-settings) and 5 iPad (01-today, 02-set-logging, 03-deload, 04-history, 05-summary), served from is1-ssl.mzstatic.com and linked from the listing; also mirrored as alt-texted images on the developer page: <a rel="noopener" href="https://apps.apple.com/us/app/id6771250351">https://apps.apple.com/us/app/id6771250351</a> (accessed 2026-12-11; official)</li>
+<li id="repsense-s3"><b>S3</b> App Store (US): Repsense Version History (1.0.0 2026-05-27; 1.1.3 2026-10-14; 1.1.4 2026-10-22): <a rel="noopener" href="https://apps.apple.com/us/app/id6771250351">https://apps.apple.com/us/app/id6771250351</a> (accessed 2026-12-11; official)</li>
+<li id="repsense-s4"><b>S4</b> App Store: Repsense Ratings &amp; Reviews pages (US, AU, UK), all "hasn't received enough ratings or reviews": <a rel="noopener" href="https://apps.apple.com/us/app/id6771250351?see-all=reviews">https://apps.apple.com/us/app/id6771250351?see-all=reviews</a> , <a rel="noopener" href="https://apps.apple.com/au/app/id6771250351?see-all=reviews">https://apps.apple.com/au/app/id6771250351?see-all=reviews</a> , <a rel="noopener" href="https://apps.apple.com/gb/app/id6771250351?see-all=reviews">https://apps.apple.com/gb/app/id6771250351?see-all=reviews</a> (accessed 2026-12-11; official)</li>
+<li id="repsense-s5"><b>S5</b> App Store (Australia): Repsense listing, $9.99: <a rel="noopener" href="https://apps.apple.com/au/app/id6771250351">https://apps.apple.com/au/app/id6771250351</a> (accessed 2026-12-11; official)</li>
+<li id="repsense-s6"><b>S6</b> BoringApps.net: Repsense product page (features, RPE map, pricing, system requirements, release date): <a rel="noopener" href="https://boringapps.net/apps/repsense">https://boringapps.net/apps/repsense</a> (accessed 2026-12-11; official)</li>
+<li id="repsense-s7"><b>S7</b> BoringApps.net: Repsense Privacy Policy (last updated 2026-05-25): <a rel="noopener" href="https://boringapps.net/apps/repsense/privacy">https://boringapps.net/apps/repsense/privacy</a> (accessed 2026-12-11; official)</li>
+<li id="repsense-s8"><b>S8</b> BoringApps.net: Repsense Support (common questions on onboarding, deloads, calibration, backups, increments): <a rel="noopener" href="https://boringapps.net/apps/repsense/support">https://boringapps.net/apps/repsense/support</a> (accessed 2026-12-11; official)</li>
+<li id="repsense-s9"><b>S9</b> BoringApps.net: home and app portfolio: <a rel="noopener" href="https://boringapps.net/">https://boringapps.net/</a> (accessed 2026-12-11; official)</li>
+<li id="repsense-s10"><b>S10</b> BoringApps.net: About (two Australian developers, companies, "One-off, not monthly"): <a rel="noopener" href="https://boringapps.net/about">https://boringapps.net/about</a> (accessed 2026-12-11; official)</li>
+<li id="repsense-s11"><b>S11</b> BoringApps.net: Terms of Service (last updated 2026-05-24): <a rel="noopener" href="https://boringapps.net/terms">https://boringapps.net/terms</a> (accessed 2026-12-11; official)</li>
+<li id="repsense-s12"><b>S12</b> BoringApps.net: site Privacy Policy (last updated 2026-05-24): <a rel="noopener" href="https://boringapps.net/privacy">https://boringapps.net/privacy</a> (accessed 2026-12-11; official)</li>
+<li id="repsense-s13"><b>S13</b> KultureGeek / iPhoneAddict French App Store mirror: Repsense (€6.99), read via WebSearch: <a rel="noopener" href="https://iphoneaddict.fr/apps/forme-sante/repsense-550.html">https://iphoneaddict.fr/apps/forme-sante/repsense-550.html</a> (accessed 2026-12-11; third-party, via WebSearch)</li>
+<li id="repsense-s14"><b>S14</b> Google Play: search for "repsense" (no matching app) and package guesses such as net.boringapps.repsense (404): <a rel="noopener" href="https://play.google.com/store/search?q=repsense&amp;c=apps">https://play.google.com/store/search?q=repsense&amp;c=apps</a> (accessed 2026-12-11; official store, absence)</li>
+<li id="repsense-s15"><b>S15</b> WebSearch results for Repsense reviews, Reddit, press and developer mentions (no independent coverage found; surfaced the unrelated repsense.io vendor): <a rel="noopener" href="https://www.g2.com/sellers/repsense">https://www.g2.com/sellers/repsense</a> (accessed 2026-12-11; third-party, via WebSearch)</li>
+<li id="repsense-s16"><b>S16</b> BoringApps.net: site app-data bundle (Repsense record has an appStoreUrl but no playStoreUrl; CueUp, Huedoku and Pastel Pathways have Play links): <a rel="noopener" href="https://boringapps.net/assets/apps-hgosaNK0.js">https://boringapps.net/assets/apps-hgosaNK0.js</a> (accessed 2026-12-11; official)</li>
+</ul></details></div>
+    <div class="panel" role="tabpanel" id="prism" aria-labelledby="t-prism" hidden><p class="asof">As of 2026-12 · Researched by Claude for PainLess · Overall confidence: Low-Medium (the adaptation claims, prices, policies, release notes and six in-app screenshots are first-party and current, but no onboarding screen, rating prompt or threshold is visible anywhere, and the FAQ answers, preview video and Play screenshots sit on hosts this session could not reach)</p>
+<div class="md"><p><strong>Name clash.</strong> Hinge Health sells an unrelated employer benefit also called "PRISM" <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s22">S22</a>. Everything below is about the consumer iOS/Android app sold by PRISM Health and Wellness, LLC. Sources about Hinge's PRISM, PRISM Physical Therapy clinics and other "Prism" apps were excluded (§6).</p>
+<h2 id="prism-1-snapshot">1. Snapshot</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Detail</th>
+<th>Evidence</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Company / HQ / Founded</td>
+<td>PRISM Health and Wellness, LLC, the seller on both stores, based in Redondo Beach, CA (developer address; California arbitration; US-only). PRISM names its founder and CEO as Dr. Jesse Phillips, a DPT and Board-Certified Sports Clinical Specialist with "10+ Years NBA Experience". Founding date unknown; the legal documents are dated Sep 26, 2025</td>
+<td><span class="ev ev-o" title="Observed">O</span> / <span class="ev ev-i" title="Inferred">I</span></td>
+<td><a class="src" href="#prism-s17">S17</a> <a class="src" href="#prism-s10">S10</a> <a class="src" href="#prism-s6">S6</a> <a class="src" href="#prism-s13">S13</a></td>
+</tr>
+<tr>
+<td>Platforms</td>
+<td>iPhone (iOS 15.1+, 111 MB, English) and Android 7.0+. Play listing first published <strong>Feb 6, 2026</strong>; iOS <strong>1.0 on Mar 5, 2026</strong>. Current: iOS 2.0.5 (Oct 11), Android 2.0.0 (Oct 9). No web app</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#prism-s1">S1</a> <a class="src" href="#prism-s2">S2</a> <a class="src" href="#prism-s17">S17</a></td>
+</tr>
+<tr>
+<td>Sales channel</td>
+<td>Direct-to-consumer subscriptions "billed through Apple and Google", though the privacy policy also lists Stripe. An "Employers" page exists, but it renders only in the browser and could not be read</td>
+<td><span class="ev ev-o" title="Observed">O</span> / <span class="ev ev-i" title="Inferred">I</span></td>
+<td><a class="src" href="#prism-s10">S10</a> <a class="src" href="#prism-s11">S11</a> <a class="src" href="#prism-s16">S16</a></td>
+</tr>
+<tr>
+<td>Target user</td>
+<td>"active adults with knee pain, arthritis, mobility issues, joint stiffness, weakness or balance deficits who want to stay independent". The Disclaimer limits use to adults 18+ with "chronic, activity-related, or age-related knee pain", who are "not recovering from surgery or managing acute trauma". Reviewers include someone "in my 70s" and a grandchild buying for grandparents</td>
+<td><span class="ev ev-o" title="Observed">O</span> / <span class="ev ev-r" title="Reported">R</span></td>
+<td><a class="src" href="#prism-s5">S5</a> <a class="src" href="#prism-s9">S9</a> <a class="src" href="#prism-s4">S4</a></td>
+</tr>
+<tr>
+<td>Pricing &amp; trial</td>
+<td><strong>Stores:</strong> PRISM Monthly $9.99, PRISM Yearly $79.99 (Play: "$9.99 - $79.99 per item"). <strong>Website conflicts:</strong> $11.99/mo, $99/yr. Free: "Try four exercises free—no account needed". A free trial is advertised, length unpublished. "No refunds are offered". I trust the store prices, since they are what is charged in-app</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#prism-s1">S1</a> <a class="src" href="#prism-s17">S17</a> <a class="src" href="#prism-s7">S7</a> <a class="src" href="#prism-s2">S2</a> <a class="src" href="#prism-s3">S3</a> <a class="src" href="#prism-s10">S10</a></td>
+</tr>
+<tr>
+<td>Ratings &amp; review count</td>
+<td>iOS <strong>5.0★ from 27 ratings</strong>, with 10 written reviews, all 5★, dated Mar 11 to May 15, 2026 (7 of them between Mar 11 and Mar 19). Play shows no average; 4 reviews (three 5★, one 1★). Both the rating count and prices match a copy saved on Dec 1</td>
+<td><span class="ev ev-o" title="Observed">O</span> / <span class="ev ev-r" title="Reported">R</span></td>
+<td><a class="src" href="#prism-s1">S1</a> <a class="src" href="#prism-s4">S4</a> <a class="src" href="#prism-s19">S19</a></td>
+</tr>
+<tr>
+<td>Scale signals</td>
+<td>Play: <strong>500+ downloads</strong> (the page data holds 688). A tracker places it outside the US top 30. No revenue, user or funding figures. A very small app</td>
+<td><span class="ev ev-o" title="Observed">O</span> / <span class="ev ev-r" title="Reported">R</span> / <span class="ev ev-i" title="Inferred">I</span></td>
+<td><a class="src" href="#prism-s17">S17</a> <a class="src" href="#prism-s21">S21</a></td>
+</tr>
+<tr>
+<td>Regulatory status</td>
+<td>"strictly a wellness support tool"; "not HIPAA-compliant". No FDA claim. App Store: "Infrequent Medical Treatment information"</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#prism-s9">S9</a> <a class="src" href="#prism-s1">S1</a></td>
+</tr>
+<tr>
+<td>Positioning one-liner</td>
+<td>"The Adaptive Knee Pain App. Created by an NBA Physical Therapist"; "the in-home knee health app that adapts to your pain and difficulty after every movement"; "No equipment. No guesswork."</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#prism-s3">S3</a> <a class="src" href="#prism-s5">S5</a> <a class="src" href="#prism-s1">S1</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="prism-2-onboarding-teardown">2. Onboarding teardown</h2>
+<h3 id="prism-2-1-summary-metrics">2.1 Summary metrics</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+<th>Evidence</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total steps/screens</td>
+<td><strong>Unknown.</strong> None of the six screenshots shows onboarding. The flow was reworked five times in 2026: 1.0.10 (May 7), 1.1.1 (May 20), 1.1.2 (Jun 2, free exercises), 1.1.4 (Jun 12, "account and subscription setup") and 2.0.0 (Aug 13, "A simpler setup for new users")</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#prism-s2">S2</a> <a class="src" href="#prism-s3">S3</a></td>
+</tr>
+<tr>
+<td>Time to complete</td>
+<td>Unknown; no recording or walkthrough is reachable</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#prism-s3">S3</a></td>
+</tr>
+<tr>
+<td>Account creation position</td>
+<td>Since 2.0, <strong>after</strong> the free sample ("no account needed"). The account holds name, email, age, gender and zip</td>
+<td><span class="ev ev-o" title="Observed">O</span> / <span class="ev ev-i" title="Inferred">I</span></td>
+<td><a class="src" href="#prism-s2">S2</a> <a class="src" href="#prism-s11">S11</a></td>
+</tr>
+<tr>
+<td>Paywall position + type</td>
+<td>Subscription with free trial ("START YOUR FREE TRIAL"; "Start Your Free Trial Today"). Most likely shown after the fourth free exercise, together with account setup. A hard gate on the program after a 4-exercise sample <span class="ev ev-i" title="Inferred">I</span>. Trial length unknown</td>
+<td><span class="ev ev-o" title="Observed">O</span> / <span class="ev ev-i" title="Inferred">I</span></td>
+<td><a class="src" href="#prism-s3">S3</a> <a class="src" href="#prism-s5">S5</a> <a class="src" href="#prism-s2">S2</a></td>
+</tr>
+<tr>
+<td>Permission prompts</td>
+<td>Notifications (push since Apr–May 2026; placement unknown). Photos: both privacy labels list photos, probably for the Home avatar <span class="ev ev-i" title="Inferred">I</span>. No Apple Health, Google Fit or camera evidence</td>
+<td><span class="ev ev-o" title="Observed">O</span> / <span class="ev ev-i" title="Inferred">I</span></td>
+<td><a class="src" href="#prism-s2">S2</a> <a class="src" href="#prism-s1">S1</a> <a class="src" href="#prism-s18">S18</a> <a class="src" href="#prism-s3">S3</a></td>
+</tr>
+<tr>
+<td>Safety/medical screening</td>
+<td>"automated red flag symptom prompts that notify users when to seek in-person care". The Terms exclude under-18s, "post-operative patients, individuals with acute trauma, or those with complex neurological disorders". Whether onboarding asks about these is unknown</td>
+<td><span class="ev ev-o" title="Observed">O</span> / <span class="ev ev-i" title="Inferred">I</span></td>
+<td><a class="src" href="#prism-s9">S9</a> <a class="src" href="#prism-s10">S10</a></td>
+</tr>
+<tr>
+<td>Time to first workout/value</td>
+<td>Probably a free exercise within minutes, before any account. Unverified</td>
+<td><span class="ev ev-i" title="Inferred">I</span></td>
+<td><a class="src" href="#prism-s2">S2</a></td>
+</tr>
+<tr>
+<td>Personalization inputs collected</td>
+<td>"Self-reported condition type", age, gender, zip; then "Pain scores and exertion scores" and "difficulty ratings" during use. Condition options probably mirror the site's list (pain, arthritis, stiffness, mobility, weakness, balance) <span class="ev ev-i" title="Inferred">I</span>. No goal, equipment, schedule or baseline-function question evidenced</td>
+<td><span class="ev ev-o" title="Observed">O</span> / <span class="ev ev-i" title="Inferred">I</span></td>
+<td><a class="src" href="#prism-s11">S11</a> <a class="src" href="#prism-s5">S5</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="prism-2-2-screen-by-screen">2.2 Screen-by-screen</h3>
+<p>The only screen-level evidence is the App Store's six iPhone screenshots and the poster frame of its preview video. The video itself sits on a blocked host (§6). They are marketing captures of in-app screens, numbered here in listing order; <strong>none is an onboarding screen</strong>, so the order of use is inferred <span class="ev ev-i" title="Inferred">I</span>. The Progress Tracker's "Jul 20 – Jul 26" runs Monday to Sunday, which fits July 2026, so the set was probably refreshed for the 2.0 rebuild <span class="ev ev-i" title="Inferred">I</span>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Screen</th>
+<th>Asks / shows</th>
+<th>Input type</th>
+<th>Data captured → what it drives</th>
+<th>Friction / UX note</th>
+<th>Evidence</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P</td>
+<td>Preview video poster</td>
+<td>PRISM logo, "The Adaptive Knee Pain App" on teal</td>
+<td>—</td>
+<td>—</td>
+<td>Video content not viewable</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#prism-s3">S3</a></td>
+</tr>
+<tr>
+<td>1</td>
+<td>Exercise: "Standing Body-on-Knee Flexion"</td>
+<td>Caption "THE ADAPTIVE KNEE PAIN APP / Created by an NBA Physical Therapist". Header "PRISM Knee", back, heart. "Phase Progress · 47% Complete" bar. Video of a clinician coaching a model at a chair. <strong>"Sets &amp; Reps" steppers: Sets 1, Reps 10</strong>, minus buttons greyed, plus active. "About This Exercise: Set-up: Stand with your foot on a chair or step and support nearby. Action: Move your body forward and drive…". "Next" button</td>
+<td>Steppers, tap Next</td>
+<td>Sets/reps (logged or adjusted, unclear) → volume; Next → rating step (inferred)</td>
+<td>A chair serves as step and support, the only "equipment"</td>
+<td><span class="ev ev-o" title="Observed">O</span> / <span class="ev ev-i" title="Inferred">I</span></td>
+<td><a class="src" href="#prism-s3">S3</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Exercise: "Standing Soleus Stretch, Forward Step"</td>
+<td>Caption "FOLLOW ALONG STEP BY STEP". Phase Progress 77%. Heart filled (favourited). <strong>Sets 2, Reps 5</strong>, here minus active and plus greyed. Set-up "Stride stance, bend rear knee slightly." Action "Step your front foot forward and backward."</td>
+<td>Steppers, heart, Next</td>
+<td>Favourite → Favorites tab</td>
+<td>The greyed buttons imply per-exercise min/max bounds on sets and reps <span class="ev ev-i" title="Inferred">I</span></td>
+<td><span class="ev ev-o" title="Observed">O</span> / <span class="ev ev-i" title="Inferred">I</span></td>
+<td><a class="src" href="#prism-s3">S3</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Exercise + <strong>"Program Adapted" overlay</strong></td>
+<td>Caption "PRISM ADAPTS TO YOU". "Dynamic Balance: Single Leg, Overhead Reaches", Phase Progress 33%. Modal with brain icon: <strong>"Program Adapted / Based on your pain and difficulty feedback / Continue"</strong>. Set-Up: "Stand on your affected leg." Action: "While maintaining your balance, reach forward as far as you can and then overhead as far as you can."</td>
+<td>Tap Continue</td>
+<td>Shows the output of a rating that already happened</td>
+<td>The notice does not say what changed or by how much</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#prism-s3">S3</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Exercise: "Seated Quad Set"</td>
+<td>Caption "NO EQUIPMENT REQUIRED". Phase Progress 21%. <strong>Sets 2, Reps 10</strong> (minus greyed). Set-up "Sit comfortably with leg straight and heel resting." Action "Tighten the front of your thigh to straighten your knee."</td>
+<td>Steppers, Next</td>
+<td>Sets/reps</td>
+<td>An isometric hold is dosed in reps; no hold-time field shown</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#prism-s3">S3</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>PRISM AI chat</td>
+<td>Caption "GET GUIDANCE ANYTIME". Header "PRISM AI", trash icon. User: "Can you help me with my quad set exercise?" Reply: "Absolutely! For the quad set, sit comfortably with your knee extended… hold that contraction for a few seconds… <strong>If you feel any pain, remember to rate it in the app so PRISM can</strong>…" (cut off). Field "Ask PRISM AI anything…"</td>
+<td>Free text, keyboard</td>
+<td>Chat text → OpenAI API; may be logged</td>
+<td>The AI points back to the rating loop rather than changing the plan itself</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#prism-s3">S3</a> <a class="src" href="#prism-s11">S11</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Home</td>
+<td>Caption "START YOUR FREE TRIAL". "Good evening, [first name]", avatar, search. Card <strong>"PRISM PROGRESS · 3 Active Weeks · 2 more sessions this week"</strong> with a "3 Weeks" ring. Program card <strong>"PRISM Knee · Start Program → · 3 phases · 2x / week"</strong>. <strong>"Progress Tracker"</strong>, week "Jul 20 – Jul 26" with arrows, toggles <strong>Pain, RPE, Exercise Volume</strong>, 0–10 y-axis, Mon–Sun line chart, share icon. Bottom bar: Home, centre PRISM logo button, Favorites</td>
+<td>Tap card, toggles, week arrows, share</td>
+<td>Weekly pain/RPE/volume → feedback to the user; active weeks → streak</td>
+<td>Demo data shows pain 10/10 on Monday falling to 4 by Sunday, with daily points despite a 2x/week plan</td>
+<td><span class="ev ev-o" title="Observed">O</span> / <span class="ev ev-i" title="Inferred">I</span></td>
+<td><a class="src" href="#prism-s3">S3</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Steps known only from text (no screen seen)</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What is known</th>
+<th>Evidence</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td>"A simpler setup for new users" (2.0); content unknown</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#prism-s2">S2</a></td>
+</tr>
+<tr>
+<td>Intake</td>
+<td>Condition type, age, gender, zip collected; screens and wording unseen</td>
+<td><span class="ev ev-o" title="Observed">O</span> / <span class="ev ev-i" title="Inferred">I</span></td>
+<td><a class="src" href="#prism-s11">S11</a></td>
+</tr>
+<tr>
+<td>Free sample</td>
+<td>Four exercises, no account, "see how PRISM adapts based on your feedback" (1.1.2)</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#prism-s2">S2</a></td>
+</tr>
+<tr>
+<td>Rating prompt</td>
+<td>Pain and difficulty "after every movement"; control type, wording and scale labels unseen</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#prism-s5">S5</a></td>
+</tr>
+<tr>
+<td>Account + subscription</td>
+<td>Bundled "account and subscription setup"; Firebase handles authentication</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#prism-s2">S2</a> <a class="src" href="#prism-s11">S11</a></td>
+</tr>
+<tr>
+<td>Red-flag prompt</td>
+<td>Exists per the disclaimer; trigger and wording unseen</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#prism-s9">S9</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="prism-2-3-onboarding-flow-diagram">2.3 Onboarding flow diagram</h3>
+<p>Mostly inferred from release notes and policies; nodes marked "inferred" have no screen evidence.</p>
+<div class="scroll diagram"><pre class="mermaid">flowchart TD
+  A1[&quot;Install and open&quot;] --&gt; A2[&quot;Simpler setup for new users, content unknown&quot;]
+  A2 --&gt; A3[&quot;Intake: condition type, age, gender, zip (inferred position)&quot;]
+  A3 --&gt; F1[&quot;Free exercise, no account (4 in total)&quot;]
+  F1 --&gt; R1[&quot;Rate pain and difficulty (wording unseen)&quot;]
+  R1 --&gt; D1{&quot;Red-flag answer? (inferred trigger)&quot;}
+  D1 --&gt;|&quot;yes&quot;| X1[&quot;Prompt to seek in-person care&quot;]
+  D1 --&gt;|&quot;no&quot;| D2{&quot;Too hard or uncomfortable?&quot;}
+  D2 --&gt;|&quot;yes&quot;| G1[&quot;Program Adapted: gentler option&quot;]
+  D2 --&gt;|&quot;no&quot;| N1[&quot;Next exercise&quot;]
+  G1 --&gt; N1
+  N1 --&gt; D3{&quot;Four free exercises done?&quot;}
+  D3 --&gt;|&quot;no&quot;| F1
+  D3 --&gt;|&quot;yes&quot;| P1[&quot;Account and subscription setup (inferred position)&quot;]
+  P1 --&gt; P2[&quot;Free trial, then 9.99 USD per month or 79.99 USD per year&quot;]
+  P2 --&gt; H1[&quot;Home: PRISM Knee, 3 phases, 2x per week&quot;]
+  H1 --&gt; S1[&quot;Start Program: first paid session&quot;]
+</pre></div>
+<h3 id="prism-2-4-onboarding-patterns-worth-noting">2.4 Onboarding patterns worth noting</h3>
+<ul>
+<li><strong>The sample is the mechanic.</strong> Four exercises, with the rate-and-adapt loop, come before any account or payment <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s2">S2</a>. That is the opposite of [P]rehab's pay-first flow, and it demos exactly what PainLess sells <span class="ev ev-i" title="Inferred">I</span>.</li>
+<li><strong>Onboarding is still being reworked.</strong> Five onboarding or setup changes between May 7 and Aug 13 suggest sign-up or conversion trouble <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s2">S2</a> <span class="ev ev-i" title="Inferred">I</span>.</li>
+<li><strong>The intake is thin:</strong> no evidence of a baseline function measure, goals, a schedule or contraindication questions. The weekly pain line is the only outcome view <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s11">S11</a> <a class="src" href="#prism-s3">S3</a> <span class="ev ev-i" title="Inferred">I</span>.</li>
+<li><strong>Eligibility lives in legal text.</strong> The Terms say the app is "not designed for post-operative patients", while the FAQ asks "Can I use PRISM after knee surgery or a knee replacement??" (answer unreadable). Unless onboarding asks, users self-screen <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s10">S10</a> <a class="src" href="#prism-s8">S8</a> <span class="ev ev-i" title="Inferred">I</span>.</li>
+<li><strong>Older users need large type.</strong> A 1★ Play review (Apr 2026): "Font too faint for me to read. they should know people with knee trouble likely also have vision trouble." The developer replied that it "increased the font size", and 1.0.10 added "Larger text for readability" <span class="ev ev-r" title="Reported">R</span> <a class="src" href="#prism-s19">S19</a> <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s2">S2</a>.</li>
+<li><strong>A data-stance contradiction.</strong> The app collects condition type and pain scores, yet "Users agree not to enter confidential personal or medical data into the app" <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s9">S9</a> <a class="src" href="#prism-s11">S11</a>.</li>
+</ul>
+<h2 id="prism-3-core-workflows">3. Core workflows</h2>
+<h3 id="prism-3-1-daily-session-loop">3.1 Daily session loop</h3>
+<p>Home shows the "PRISM Knee" card ("Start Program", "3 phases", "2x / week") and a weekly target ("2 more sessions this week") <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s3">S3</a>. Each exercise screen has a phase-progress bar, a clinician-led video, bounded Sets and Reps steppers, set-up/action text and "Next" <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s3">S3</a>. The user rates pain and difficulty "after every movement" <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s5">S5</a> <span class="ev ev-r" title="Reported">R</span> <a class="src" href="#prism-s20">S20</a>. If that triggers a change, a "Program Adapted" overlay appears <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s3">S3</a>. PRISM AI is one tap away for form questions <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s1">S1</a> <a class="src" href="#prism-s3">S3</a>. The end of a session is not shown; Home counts "Active Weeks" <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s3">S3</a> <span class="ev ev-i" title="Inferred">I</span>. Session length is unpublished (the FAQ answer could not be read) <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s8">S8</a>.</p>
+<div class="scroll diagram"><pre class="mermaid">flowchart TD
+  H1[&quot;Home: PRISM Knee card, 2 more sessions this week&quot;] --&gt; S1[&quot;Start Program&quot;]
+  S1 --&gt; E1[&quot;Exercise screen: video, sets and reps, set-up and action&quot;]
+  E1 --&gt; Q1{&quot;Question about form?&quot;}
+  Q1 --&gt;|&quot;yes&quot;| AI[&quot;PRISM AI chat&quot;]
+  AI --&gt; E1
+  Q1 --&gt;|&quot;no&quot;| N1[&quot;Tap Next&quot;]
+  N1 --&gt; R1[&quot;Rate pain and difficulty (control unseen)&quot;]
+  R1 --&gt; D1{&quot;Engine changes the plan?&quot;}
+  D1 --&gt;|&quot;yes&quot;| M1[&quot;Program Adapted overlay, Continue&quot;]
+  D1 --&gt;|&quot;no&quot;| E2[&quot;Next exercise&quot;]
+  M1 --&gt; E2
+  E2 --&gt; E1
+  E2 --&gt; W1[&quot;Session done: Active Week counted (inferred)&quot;]
+  W1 --&gt; T1[&quot;Progress Tracker: pain, RPE, volume&quot;]
+</pre></div>
+<h3 id="prism-3-2-autoregulation-loop">3.2 Autoregulation loop</h3>
+<p><strong>Finding: PRISM claims a per-exercise pain and effort loop, the closest consumer analogue to PainLess, but it adapts the exercise, not a load.</strong> The stated rules are quoted in §4.5: pain and difficulty feedback after every exercise, a "gentler option" when something is "too difficult or uncomfortable", and changes "in real-time" <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s1">S1</a> <a class="src" href="#prism-s5">S5</a>.</p>
+<p><strong>Inputs.</strong> The privacy policy lists "Pain scores and exertion scores", and separately "difficulty ratings" <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s11">S11</a>. The Progress Tracker plots <strong>Pain</strong> and <strong>RPE</strong> on a <strong>0–10</strong> axis, so both are probably 0–10 ratings <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s3">S3</a> <span class="ev ev-i" title="Inferred">I</span>. Whether difficulty, exertion and RPE are one input or two, and the question wording, are unknown <span class="ev ev-i" title="Inferred">I</span>. Fractional daily points in the demo chart (pain about 7.5) suggest averages of per-exercise ratings <span class="ev ev-i" title="Inferred">I</span> <a class="src" href="#prism-s3">S3</a>.</p>
+<p><strong>Outputs.</strong>
+1. A "gentler option", meaning an easier exercise variant <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s1">S1</a>.
+2. "Personalize exercise progressions", meaning harder variants or later phases <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s11">S11</a>.
+3. A "Program Adapted" overlay <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s3">S3</a>.
+4. Possibly sets and reps. The steppers stop at different limits per exercise (minus greyed at 1 set in one, plus greyed at 2 sets in another), so the dose seems to move within set bounds <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s3">S3</a> <span class="ev ev-i" title="Inferred">I</span>.</p>
+<p><strong>Not found:</strong> changes to load, tempo, range of motion or hold time; any equipment; any published threshold <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s1">S1</a> <a class="src" href="#prism-s5">S5</a> <span class="ev ev-i" title="Inferred">I</span>.</p>
+<div class="scroll diagram"><pre class="mermaid">flowchart LR
+  I1[&quot;Pain score, probably 0-10&quot;] --&gt; E1[&quot;Adaptive Intelligence Engine&quot;]
+  I2[&quot;Difficulty or exertion, plotted as RPE 0-10&quot;] --&gt; E1
+  I3[&quot;What you complete&quot;] --&gt; E1
+  E1 --&gt; O1[&quot;Gentler variant if too hard or uncomfortable&quot;]
+  E1 --&gt; O2[&quot;Progression: harder variant or phase advance (rule unknown)&quot;]
+  E1 --&gt; O3[&quot;Sets and reps within per-exercise bounds (inferred)&quot;]
+  E1 --&gt; O4[&quot;Program Adapted overlay&quot;]
+  E1 --&gt; O5[&quot;Red-flag prompt to seek care&quot;]
+  G1[&quot;Not found: load, equipment, thresholds&quot;] -.-&gt; E1
+</pre></div>
+<h3 id="prism-3-3-pain-flare-regression-handling">3.3 Pain flare / regression handling</h3>
+<p><strong>Verdict: automatic regression on in-session pain is a stated rule; flare handling between sessions is unknown.</strong>
+- <strong>In session:</strong> "too difficult or uncomfortable" triggers an automatic adjustment and a "gentler option" <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s1">S1</a>. Earlier store copy promised "a safer, easier option" when an exercise "feels too painful" <span class="ev ev-r" title="Reported">R</span> <a class="src" href="#prism-s20">S20</a>. A reviewer in their 70s: "I like that the exercises adjust based on my pain level" <span class="ev ev-r" title="Reported">R</span> <a class="src" href="#prism-s4">S4</a>.
+- <strong>Escalation:</strong> "automated red flag symptom prompts that notify users when to seek in-person care" <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s9">S9</a> and "non-urgent automated alerts based on user responses" <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s11">S11</a>. A Yelp "provider directory integration" suggests a find-a-clinician step <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s11">S11</a> <span class="ev ev-i" title="Inferred">I</span>.
+- <strong>Unknown:</strong> which pain level triggers a red flag versus a gentler option; whether a flare holds or resets the phase; any next-day check, rest-day rule or deload. The FAQ asks "What happens if my knee pain gets worse during an exercise?", but the answer is on a blocked host <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s8">S8</a> <span class="ev ev-i" title="Inferred">I</span>.
+- <strong>Regression stays inside the program:</strong> variants swap within "PRISM Knee"; there is no evidence of a gentler program to drop to <span class="ev ev-i" title="Inferred">I</span> <a class="src" href="#prism-s3">S3</a> <a class="src" href="#prism-s7">S7</a>.</p>
+<div class="scroll diagram"><pre class="mermaid">flowchart TD
+  P1[&quot;Exercise hurts or feels too hard&quot;] --&gt; R1[&quot;User rates pain and difficulty&quot;]
+  R1 --&gt; D1{&quot;Red-flag pattern? (trigger unknown)&quot;}
+  D1 --&gt;|&quot;yes&quot;| A1[&quot;Prompt: seek in-person care&quot;]
+  A1 --&gt; A2[&quot;Provider directory via Yelp (inferred)&quot;]
+  D1 --&gt;|&quot;no&quot;| D2{&quot;Too hard or uncomfortable?&quot;}
+  D2 --&gt;|&quot;yes&quot;| A3[&quot;Automatic gentler option, Program Adapted&quot;]
+  D2 --&gt;|&quot;no&quot;| A4[&quot;Continue or progress&quot;]
+  Z1[&quot;Unknown: next-day check, deload, phase reset&quot;]
+</pre></div>
+<h3 id="prism-3-4-program-completion-progression">3.4 Program completion &amp; progression</h3>
+<p>The core program is <strong>"PRISM Knee": 3 phases at 2 sessions a week</strong> <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s3">S3</a>. The site calls it the "PRISM 3-Phase Path", followed by "Functional Programs", which the pricing page lists separately <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s5">S5</a> <a class="src" href="#prism-s7">S7</a>. Since 2.0 there are "New progress visuals for every Functional Program" <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s2">S2</a>. Exercise screens show "Phase Progress" percentages (21% to 77%) <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s3">S3</a>, and completion counts toward progression ("what you complete") <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s6">S6</a>. Phase names, lengths, the advance rule and the content of the Functional Programs are unknown. Site image layers named "Lunge" and "Triangle squat", and a testimonial about squats and lunges, hint at task-based programs <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s5">S5</a> <a class="src" href="#prism-s12">S12</a> <span class="ev ev-i" title="Inferred">I</span>. There is no sign of non-knee programs or loaded progressions <span class="ev ev-i" title="Inferred">I</span>.</p>
+<div class="scroll diagram"><pre class="mermaid">flowchart LR
+  P1[&quot;PRISM Knee: Phase 1&quot;] --&gt;|&quot;phase progress 100 percent (rule unknown)&quot;| P2[&quot;Phase 2&quot;]
+  P2 --&gt; P3[&quot;Phase 3&quot;]
+  P3 --&gt; F1[&quot;Functional Programs, each with progress visuals&quot;]
+  R1[&quot;Pain and difficulty ratings&quot;] -.-&gt; P1
+  R1 -.-&gt; P2
+  R1 -.-&gt; P3
+</pre></div>
+<h3 id="prism-3-5-re-engagement-retention-mechanics">3.5 Re-engagement &amp; retention mechanics</h3>
+<p>Mechanics found:
+- Push notifications (1.0.7 Apr 7 "Enhanced push notifications"; 1.0.10 May 7 "Push notifications") <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s2">S2</a>.
+- "Active Week streak tracking" (1.0.10), shown as "3 Active Weeks" with "2 more sessions this week" <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s2">S2</a> <a class="src" href="#prism-s3">S3</a>.
+- The Progress Tracker with a share button <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s3">S3</a>.
+- Favorites <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s3">S3</a>.
+- A newsletter sign-up page ("Join our group for updates!") <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s14">S14</a>.
+- Developer replies to all four visible Play reviews <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s19">S19</a>.</p>
+<p>The weekly streak counts weeks, not days, which suits a 2x/week therapeutic plan <span class="ev ev-i" title="Inferred">I</span>. Neither store copy shows community features, badges or referrals <span class="ev ev-i" title="Inferred">I</span> <a class="src" href="#prism-s1">S1</a> <a class="src" href="#prism-s17">S17</a>. There has been no release since Oct 11 after 24 iOS releases in seven months, which could mean slower development <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s2">S2</a> <span class="ev ev-i" title="Inferred">I</span>.</p>
+<div class="scroll diagram"><pre class="mermaid">flowchart LR
+  N1[&quot;Push notification&quot;] --&gt; H1[&quot;Home: Active Weeks, sessions left this week&quot;]
+  H1 --&gt; S1[&quot;Session with ratings&quot;]
+  S1 --&gt; T1[&quot;Progress Tracker: pain trending down&quot;]
+  T1 --&gt; X1[&quot;Share&quot;]
+  S1 --&gt; W1[&quot;Active Week kept&quot;]
+  W1 --&gt; N1
+</pre></div>
+<h2 id="prism-4-work-backwards-prd">4. Work-backwards PRD</h2>
+<h3 id="prism-4-1-users-jobs-to-be-done">4.1 Users &amp; jobs to be done</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Segment</th>
+<th>Job to be done</th>
+<th>Evidence</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Older adult with chronic or arthritic knee pain</td>
+<td>"help with their daily pain management"; "easier to walk and do my daily activities"; "stay independent"</td>
+<td><span class="ev ev-r" title="Reported">R</span> / <span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#prism-s4">S4</a> <a class="src" href="#prism-s5">S5</a></td>
+</tr>
+<tr>
+<td>Family caregiver</td>
+<td>"I've found personalized, at home care for them [grandparents]"</td>
+<td><span class="ev ev-r" title="Reported">R</span></td>
+<td><a class="src" href="#prism-s4">S4</a></td>
+</tr>
+<tr>
+<td>Former athlete or weekend warrior with an old injury</td>
+<td>Manage "chronic knee pain without the constant back and forth to a clinic"; get "back at 100%"</td>
+<td><span class="ev ev-r" title="Reported">R</span></td>
+<td><a class="src" href="#prism-s4">S4</a></td>
+</tr>
+<tr>
+<td>PT-referred patient</td>
+<td>"This app was recommended by a PT to me"</td>
+<td><span class="ev ev-r" title="Reported">R</span></td>
+<td><a class="src" href="#prism-s4">S4</a></td>
+</tr>
+<tr>
+<td>Person priced out of PT</td>
+<td>"a personally curated product for a fraction of the cost"</td>
+<td><span class="ev ev-r" title="Reported">R</span></td>
+<td><a class="src" href="#prism-s4">S4</a></td>
+</tr>
+<tr>
+<td>Employer (planned)</td>
+<td>An "Employers" page exists; offer unknown</td>
+<td><span class="ev ev-o" title="Observed">O</span> / <span class="ev ev-i" title="Inferred">I</span></td>
+<td><a class="src" href="#prism-s16">S16</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="prism-4-2-feature-inventory-by-tier">4.2 Feature inventory (by tier)</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Feature</th>
+<th>Free / Paid / Clinical tier</th>
+<th>Evidence</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sample</td>
+<td>Four exercises with adaptive feedback, no account</td>
+<td>Free</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#prism-s2">S2</a></td>
+</tr>
+<tr>
+<td>Program</td>
+<td>"3-Phase PRISM Program" (PRISM Knee, 2x/week)</td>
+<td>Paid</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#prism-s7">S7</a> <a class="src" href="#prism-s3">S3</a></td>
+</tr>
+<tr>
+<td>Program</td>
+<td>"Functional Programs" with progress visuals</td>
+<td>Paid</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#prism-s7">S7</a> <a class="src" href="#prism-s2">S2</a></td>
+</tr>
+<tr>
+<td>Adaptation</td>
+<td>"Adaptive Intellignce" [sic]: pain/difficulty ratings → gentler option or progression</td>
+<td>Free sample + Paid</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#prism-s7">S7</a> <a class="src" href="#prism-s1">S1</a> <a class="src" href="#prism-s2">S2</a></td>
+</tr>
+<tr>
+<td>Player</td>
+<td>Clinician video, sets/reps steppers, set-up/action text, favourites</td>
+<td>Paid (sample free)</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#prism-s3">S3</a></td>
+</tr>
+<tr>
+<td>AI</td>
+<td>PRISM AI chat (OpenAI API); "improved" in 2.0</td>
+<td>Paid (free access unknown)</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#prism-s7">S7</a> <a class="src" href="#prism-s11">S11</a> <a class="src" href="#prism-s2">S2</a></td>
+</tr>
+<tr>
+<td>Progress</td>
+<td>Progress Tracker (Pain, RPE, Exercise Volume), Active Week streak, share</td>
+<td>Paid</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#prism-s7">S7</a> <a class="src" href="#prism-s3">S3</a> <a class="src" href="#prism-s2">S2</a></td>
+</tr>
+<tr>
+<td>Safety</td>
+<td>Red-flag prompts, non-urgent alerts, provider directory (Yelp)</td>
+<td>Unknown</td>
+<td><span class="ev ev-o" title="Observed">O</span> / <span class="ev ev-i" title="Inferred">I</span></td>
+<td><a class="src" href="#prism-s9">S9</a> <a class="src" href="#prism-s11">S11</a></td>
+</tr>
+<tr>
+<td>Clinical</td>
+<td>No clinician access, no HIPAA, no clinician portal</td>
+<td>—</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#prism-s9">S9</a> <a class="src" href="#prism-s11">S11</a></td>
+</tr>
+<tr>
+<td>B2B</td>
+<td>Employers page (content unreadable)</td>
+<td>Unknown</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#prism-s16">S16</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="prism-4-3-information-architecture">4.3 Information architecture</h3>
+<ul>
+<li><strong>Bottom bar:</strong> Home · centre PRISM logo button (its action is unknown; probably start session or PRISM AI) · Favorites <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s3">S3</a> <span class="ev ev-i" title="Inferred">I</span></li>
+<li><strong>Home:</strong> greeting + avatar · search · PRISM Progress (Active Weeks, sessions left) · program card (Start Program, phases, frequency) · Progress Tracker (week picker, Pain/RPE/Exercise Volume toggles, share) <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s3">S3</a></li>
+<li><strong>Exercise screen:</strong> back · "PRISM Knee" · heart · Phase Progress · video · Sets &amp; Reps · About This Exercise · Next → rating (inferred) → "Program Adapted" overlay <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s3">S3</a> <span class="ev ev-i" title="Inferred">I</span></li>
+<li><strong>PRISM AI:</strong> back · clear-chat (trash) · message list · "Ask PRISM AI anything…" <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s3">S3</a></li>
+<li><strong>Profile, settings, subscription management, Functional Programs list:</strong> not seen <span class="ev ev-i" title="Inferred">I</span></li>
+</ul>
+<h3 id="prism-4-4-inferred-data-model">4.4 Inferred data model</h3>
+<div class="scroll diagram"><pre class="mermaid">erDiagram
+  USER ||--o| INTAKE : &quot;completes&quot;
+  USER ||--o{ SUBSCRIPTION : &quot;pays&quot;
+  USER ||--o{ ENROLLMENT : &quot;enrolls&quot;
+  PROGRAM ||--o{ ENROLLMENT : &quot;has&quot;
+  PROGRAM ||--|{ PHASE : &quot;contains&quot;
+  PHASE ||--|{ PHASE_EXERCISE : &quot;lists&quot;
+  EXERCISE ||--o{ PHASE_EXERCISE : &quot;used_in&quot;
+  EXERCISE ||--o{ EXERCISE_VARIANT : &quot;regresses_or_progresses_to&quot;
+  ENROLLMENT ||--o{ SESSION : &quot;logs&quot;
+  SESSION ||--|{ EXERCISE_LOG : &quot;contains&quot;
+  EXERCISE_LOG ||--o| ADAPTATION_EVENT : &quot;triggers&quot;
+  EXERCISE_LOG ||--o| RED_FLAG_ALERT : &quot;may_raise&quot;
+  USER ||--o{ AI_MESSAGE : &quot;sends&quot;
+  USER ||--o{ FAVORITE : &quot;saves&quot;
+  USER ||--o{ ACTIVE_WEEK : &quot;earns&quot;
+  USER {
+    string user_id PK
+    string email
+    string name
+    int age
+    string gender
+    string zip
+  }
+  INTAKE {
+    string intake_id PK
+    string user_id FK
+    string condition_type
+  }
+  SUBSCRIPTION {
+    string subscription_id PK
+    string user_id FK
+    string plan
+    string store
+    date trial_end
+  }
+  PROGRAM {
+    string program_id PK
+    string kind
+    int sessions_per_week
+  }
+  PHASE {
+    string phase_id PK
+    string program_id FK
+    int phase_number
+  }
+  ENROLLMENT {
+    string enrollment_id PK
+    string user_id FK
+    string program_id FK
+    string current_phase_id FK
+    float phase_progress
+  }
+  EXERCISE {
+    string exercise_id PK
+    string name
+    string video_url
+    string setup_text
+    string action_text
+  }
+  EXERCISE_VARIANT {
+    string variant_id PK
+    string exercise_id FK
+    string target_exercise_id FK
+    string direction
+  }
+  PHASE_EXERCISE {
+    string phase_exercise_id PK
+    string phase_id FK
+    string exercise_id FK
+    int sets_min
+    int sets_max
+    int reps_min
+    int reps_max
+  }
+  SESSION {
+    string session_id PK
+    string enrollment_id FK
+    datetime completed_at
+  }
+  EXERCISE_LOG {
+    string log_id PK
+    string session_id FK
+    string exercise_id FK
+    int sets_done
+    int reps_done
+    int pain_score
+    int exertion_score
+    int difficulty_rating
+  }
+  ADAPTATION_EVENT {
+    string event_id PK
+    string log_id FK
+    string from_exercise_id FK
+    string to_exercise_id FK
+    string reason
+  }
+  RED_FLAG_ALERT {
+    string alert_id PK
+    string log_id FK
+    string severity
+  }
+  AI_MESSAGE {
+    string message_id PK
+    string user_id FK
+    string role
+    string text
+  }
+  FAVORITE {
+    string favorite_id PK
+    string user_id FK
+    string exercise_id FK
+  }
+  ACTIVE_WEEK {
+    string week_id PK
+    string user_id FK
+    date week_start
+    int sessions_done
+  }
+</pre></div>
+<ul>
+<li><strong>USER holds age, gender and zip; INTAKE holds "self-reported condition type".</strong> Both rest on the privacy policy's list <span class="ev ev-i" title="Inferred">I</span> <a class="src" href="#prism-s11">S11</a>.</li>
+<li><strong>EXERCISE_LOG holds pain, exertion and difficulty as separate fields</strong> because the policy lists "Pain scores and exertion scores" and "difficulty ratings" separately, and the chart plots "RPE". They may be one field <span class="ev ev-i" title="Inferred">I</span> <a class="src" href="#prism-s11">S11</a> <a class="src" href="#prism-s3">S3</a>.</li>
+<li><strong>EXERCISE_VARIANT links exercises in easier/harder chains.</strong> This rests on "gentler option" and "exercise progressions" <span class="ev ev-i" title="Inferred">I</span> <a class="src" href="#prism-s1">S1</a> <a class="src" href="#prism-s11">S11</a>.</li>
+<li><strong>PHASE_EXERCISE carries sets/reps bounds.</strong> This rests on steppers greyed at different values per exercise <span class="ev ev-i" title="Inferred">I</span> <a class="src" href="#prism-s3">S3</a>.</li>
+<li><strong>Activity logs are effectively permanent:</strong> "Core activity data and subjective user inputs… may not be eligible for deletion" <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s11">S11</a>.</li>
+</ul>
+<h3 id="prism-4-5-autoregulation-personalization-logic">4.5 Autoregulation / personalization logic</h3>
+<p>PRISM's own claims:
+- "Every exercise adjusts automatically based on your pain and difficulty feedback. If something feels too hard, PRISM offers a gentler option" <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s1">S1</a>
+- "If an exercise feels too difficult or uncomfortable, PRISM automatically adjusts your plan so you can keep progressing safely" <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s1">S1</a>
+- "PRISM personalizes your program in real-time—based on your pain and difficulty ratings" <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s5">S5</a>
+- "proprietary Adaptive Intelligence Engine… based on your pain, difficulty, and what you complete" <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s6">S6</a>
+- Earlier store copy, via a search index: "After each exercise, you rate your pain and difficulty… PRISM uses that feedback to adjust what comes next so your program always matches how your knee feels that day" <span class="ev ev-r" title="Reported">R</span> <a class="src" href="#prism-s20">S20</a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Rule</th>
+<th>Output</th>
+<th>Known vs inferred</th>
+<th>Evidence</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pain rating after each exercise (likely 0–10)</td>
+<td>Too "uncomfortable" → adjust</td>
+<td>Gentler variant; "Program Adapted" overlay</td>
+<td>Rule stated; scale inferred from the chart axis; threshold unknown</td>
+<td><span class="ev ev-o" title="Observed">O</span> / <span class="ev ev-i" title="Inferred">I</span></td>
+<td><a class="src" href="#prism-s1">S1</a> <a class="src" href="#prism-s3">S3</a></td>
+</tr>
+<tr>
+<td>Difficulty / exertion rating (plotted as RPE 0–10)</td>
+<td>"Too hard" → gentler option</td>
+<td>Easier variant</td>
+<td>Rule stated; threshold unknown</td>
+<td><span class="ev ev-o" title="Observed">O</span> / <span class="ev ev-i" title="Inferred">I</span></td>
+<td><a class="src" href="#prism-s1">S1</a> <a class="src" href="#prism-s3">S3</a> <a class="src" href="#prism-s11">S11</a></td>
+</tr>
+<tr>
+<td>Low pain + manageable difficulty (presumed)</td>
+<td>Progress</td>
+<td>Harder variant or phase advance</td>
+<td>"Personalize exercise progressions" stated; trigger unknown</td>
+<td><span class="ev ev-o" title="Observed">O</span> / <span class="ev ev-i" title="Inferred">I</span></td>
+<td><a class="src" href="#prism-s11">S11</a></td>
+</tr>
+<tr>
+<td>What you complete</td>
+<td>Counts toward progression</td>
+<td>Phase Progress %</td>
+<td>Stated; formula unknown</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#prism-s6">S6</a> <a class="src" href="#prism-s3">S3</a></td>
+</tr>
+<tr>
+<td>Per-exercise dose</td>
+<td>Steppers limited to a range</td>
+<td>Sets/reps within bounds</td>
+<td>Steppers seen; who sets bounds unknown</td>
+<td><span class="ev ev-o" title="Observed">O</span> / <span class="ev ev-i" title="Inferred">I</span></td>
+<td><a class="src" href="#prism-s3">S3</a></td>
+</tr>
+<tr>
+<td>Responses matching red flags</td>
+<td>Automated prompt</td>
+<td>"seek in-person care"; non-urgent alert</td>
+<td>Stated; trigger unknown</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#prism-s9">S9</a> <a class="src" href="#prism-s11">S11</a></td>
+</tr>
+<tr>
+<td>Condition type, age, gender</td>
+<td>Personalization</td>
+<td>Starting program or phase?</td>
+<td>Collected; use unknown</td>
+<td><span class="ev ev-o" title="Observed">O</span> / <span class="ev ev-i" title="Inferred">I</span></td>
+<td><a class="src" href="#prism-s11">S11</a></td>
+</tr>
+<tr>
+<td>PRISM AI chat</td>
+<td>No plan changes shown</td>
+<td>Form tips; tells user to "rate it in the app"</td>
+<td>Seen</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#prism-s3">S3</a></td>
+</tr>
+<tr>
+<td>Load, equipment, readiness</td>
+<td>Not used</td>
+<td>—</td>
+<td>"No equipment" is a stated principle</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#prism-s1">S1</a> <a class="src" href="#prism-s5">S5</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Rule-bearing release notes</strong> <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s2">S2</a>:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Version · date</th>
+<th>Line</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1.2 · Jun 2, 2026</td>
+<td>"Try 4 free exercises and see how PRISM adapts based on your feedback"</td>
+</tr>
+<tr>
+<td>1.1.2 · Jun 2, 2026</td>
+<td>"Improved exercise controls and progress tracking"</td>
+</tr>
+<tr>
+<td>1.0.10 · May 7, 2026</td>
+<td>"Active Week streak tracking"</td>
+</tr>
+<tr>
+<td>2.0.0 · Aug 13, 2026</td>
+<td>"Improved animations as your program adapts to your pain and difficulty feedback"</td>
+</tr>
+<tr>
+<td>2.0.0 · Aug 13, 2026</td>
+<td>"New progress visuals for every Functional Program"; "Try four exercises free—no account needed"</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Assessment:</strong> PRISM is the closest therapeutic analogue to PainLess's pain loop: pain and effort ratings after every exercise drive automatic regression to an easier variant, and the trends are shown back to the user <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s1">S1</a> <a class="src" href="#prism-s3">S3</a>. Its dose lever is the <strong>exercise variant</strong> (plus perhaps bounded sets/reps), never load, and it is knee-only and bodyweight-only <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s1">S1</a> <a class="src" href="#prism-s5">S5</a> <span class="ev ev-i" title="Inferred">I</span>. No thresholds, no explanation of what changed, and no between-session flare logic are visible <span class="ev ev-i" title="Inferred">I</span>.</p>
+<h3 id="prism-4-6-monetization-paywall">4.6 Monetization &amp; paywall</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Plan</th>
+<th>Price</th>
+<th>Trial / refund</th>
+<th>Evidence</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PRISM Monthly (App Store)</td>
+<td>$9.99</td>
+<td>Free trial advertised, length unknown; no refunds</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#prism-s1">S1</a> <a class="src" href="#prism-s3">S3</a> <a class="src" href="#prism-s10">S10</a></td>
+</tr>
+<tr>
+<td>PRISM Yearly (App Store)</td>
+<td>$79.99 (= $6.67/mo, 33% off monthly)</td>
+<td>As above</td>
+<td><span class="ev ev-o" title="Observed">O</span> / <span class="ev ev-i" title="Inferred">I</span></td>
+<td><a class="src" href="#prism-s1">S1</a></td>
+</tr>
+<tr>
+<td>Play</td>
+<td>"$9.99 - $79.99 per item"</td>
+<td>—</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#prism-s17">S17</a></td>
+</tr>
+<tr>
+<td>Website</td>
+<td>$11.99/mo; $99/yr; "Save over 30%"</td>
+<td>"Start Your Free Trial Today"</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#prism-s7">S7</a> <a class="src" href="#prism-s5">S5</a></td>
+</tr>
+<tr>
+<td>Free</td>
+<td>Four exercises, no account</td>
+<td>—</td>
+<td><span class="ev ev-o" title="Observed">O</span></td>
+<td><a class="src" href="#prism-s2">S2</a></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Conflict:</strong> the site charges $2/mo and $19/yr more than the stores. I trust the store prices; the site may be stale or reflect Stripe web checkout <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s7">S7</a> <a class="src" href="#prism-s1">S1</a> <a class="src" href="#prism-s11">S11</a> <span class="ev ev-i" title="Inferred">I</span>.</li>
+<li><strong>Paywall:</strong> sample first, then account, subscription and trial. All features sit in one paid tier <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s2">S2</a> <a class="src" href="#prism-s7">S7</a> <span class="ev ev-i" title="Inferred">I</span>.</li>
+<li><strong>Revenue:</strong> unknown, and likely small at 500+ Play installs and 27 iOS ratings <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s17">S17</a> <a class="src" href="#prism-s1">S1</a> <span class="ev ev-i" title="Inferred">I</span>.</li>
+</ul>
+<h3 id="prism-4-7-integrations">4.7 Integrations</h3>
+<ul>
+<li><strong>Processors:</strong> Firebase ("authentication and analytics"), Stripe ("payment processing"), Yelp ("provider directory integration") and OpenAI ("AI response generation"; "Only the text you enter in the chat interface is transmitted") <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s11">S11</a>.</li>
+<li><strong>Health data:</strong> no Apple Health, Google Fit or wearable integration is mentioned anywhere <span class="ev ev-i" title="Inferred">I</span> <a class="src" href="#prism-s1">S1</a> <a class="src" href="#prism-s11">S11</a> <a class="src" href="#prism-s17">S17</a>.</li>
+<li><strong>Distribution:</strong> an app-download smart link (onelink.to) on every site CTA <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s5">S5</a>. Social channels on Facebook, X, Instagram and YouTube are linked <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s5">S5</a>.</li>
+</ul>
+<h3 id="prism-4-8-safety-clinical-compliance">4.8 Safety, clinical &amp; compliance</h3>
+<ul>
+<li><strong>Positioning:</strong> "not designed to diagnose, treat, cure, or prevent any disease or injury"; "Users must consult a qualified healthcare provider before starting any new exercise" <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s9">S9</a>.</li>
+<li><strong>Screening:</strong> red-flag prompts are "informational only". The eligibility exclusions live in the Terms and Disclaimer, with no evidence the app enforces them <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s9">S9</a> <a class="src" href="#prism-s10">S10</a> <span class="ev ev-i" title="Inferred">I</span>.</li>
+<li><strong>Clinicians:</strong> the founder authored the content and appears in the videos <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s6">S6</a> <a class="src" href="#prism-s3">S3</a>. There is no provider-patient relationship and no live clinician access <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s9">S9</a>.</li>
+<li><strong>HIPAA:</strong> "not a covered entity"; "Do not submit protected health information" <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s11">S11</a>.</li>
+<li><strong>AI:</strong> responses "may be inaccurate, irrelevant, incomplete, offensive, vulgar, or threatening"; inputs and outputs "may be logged" <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s9">S9</a> <a class="src" href="#prism-s10">S10</a>.</li>
+<li><strong>FDA and outcomes:</strong> no FDA status, outcome data or study; only "uses proven techniques to reduce knee pain" <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s1">S1</a> <span class="ev ev-i" title="Inferred">I</span>.</li>
+<li><strong>Policy contradictions:</strong></li>
+<li>Deletion: the privacy policy refuses deletion of "core activity logs", while Play says "You can request that data be deleted" <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s11">S11</a> <a class="src" href="#prism-s18">S18</a>.</li>
+<li>Tracking: the App Store privacy label lists "Contact Info" as "Data Used to Track You", while the policy says it does not do "targeted advertising based on health or wellness inputs" <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s1">S1</a> <a class="src" href="#prism-s11">S11</a>.</li>
+<li>Age: App Store 13+, Play "Everyone", Terms and policy 18+ <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s1">S1</a> <a class="src" href="#prism-s17">S17</a> <a class="src" href="#prism-s10">S10</a>.</li>
+</ul>
+<h3 id="prism-4-9-metrics-they-likely-optimize">4.9 Metrics they likely optimize</h3>
+<ul>
+<li><strong>North star:</strong> paid subscribers in an active week. The product's own headline metric is "Active Weeks" <span class="ev ev-i" title="Inferred">I</span> <a class="src" href="#prism-s3">S3</a>.</li>
+<li><strong>Funnel inputs:</strong> completion of the four-exercise sample → account → trial start → trial-to-paid <span class="ev ev-i" title="Inferred">I</span> <a class="src" href="#prism-s2">S2</a>.</li>
+<li><strong>Engagement:</strong> sessions per week against the 2x target ("2 more sessions this week"); phase progress <span class="ev ev-i" title="Inferred">I</span> <a class="src" href="#prism-s3">S3</a>.</li>
+<li><strong>Outcome proxy:</strong> pain trending down on the Progress Tracker, which is also the screenshot's sales story (10 → 4 in a week) <span class="ev ev-i" title="Inferred">I</span> <a class="src" href="#prism-s3">S3</a>.</li>
+</ul>
+<h2 id="prism-5-strengths-weaknesses-openings-for-painless">5. Strengths, weaknesses, openings for PainLess</h2>
+<p><strong>Strengths</strong>
+- The clearest consumer pitch for pain-aware adaptation: "adapts to your pain and difficulty after every movement", shown with a "Program Adapted" moment <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s5">S5</a> <a class="src" href="#prism-s3">S3</a>.
+- It shows pain <strong>and</strong> RPE trends back to the user each week, closing the loop visibly <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s3">S3</a>.
+- A value-first funnel: four adaptive exercises before an account <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s2">S2</a>.
+- Founder-clinician credibility, with the founder on camera in every video <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s6">S6</a> <a class="src" href="#prism-s3">S3</a>. Reviewers single out the adaptation: "respond and adjust therapy based on my responses of pain and ease with each exercise" <span class="ev ev-r" title="Reported">R</span> <a class="src" href="#prism-s4">S4</a>.
+- Cheap ($79.99/yr) and equipment-free, suited to older adults <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s1">S1</a>.</p>
+<p><strong>Weaknesses</strong>
+- <strong>Thin, launch-clustered social proof:</strong> 27 ratings, 10 written reviews, all 5★, 7 of them from Mar 11–19. One reviewer, apparently a PT, praises "the highest-quality professional that I know" <span class="ev ev-r" title="Reported">R</span> <a class="src" href="#prism-s4">S4</a> <span class="ev ev-i" title="Inferred">I</span>.
+- <strong>Readability:</strong> "Font too faint for me to read" (1★, Play) <span class="ev ev-r" title="Reported">R</span> <a class="src" href="#prism-s19">S19</a>.
+- <strong>Knee-only and bodyweight-only:</strong> no load, no equipment, no path to real strength work. Single-leg balance is the hardest task seen <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s1">S1</a> <a class="src" href="#prism-s3">S3</a> <span class="ev ev-i" title="Inferred">I</span>.
+- <strong>An opaque engine:</strong> no thresholds, and the "Program Adapted" overlay does not say what changed <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s3">S3</a> <span class="ev ev-i" title="Inferred">I</span>.
+- <strong>Contradictory policies</strong> on deletion, tracking, age and post-surgery use; prices differ between site and stores <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s11">S11</a> <a class="src" href="#prism-s18">S18</a> <a class="src" href="#prism-s1">S1</a> <a class="src" href="#prism-s7">S7</a>.
+- <strong>Small scale:</strong> 500+ Play installs <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s17">S17</a>. No release for two months <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s2">S2</a>.</p>
+<p><strong>Openings for PainLess</strong>
+1. <strong>Adapt the load, not just the exercise.</strong> Use the same post-exercise pain and effort pair, but let it move load, sets, reps, tempo and range, so users can graduate to real strength training <span class="ev ev-i" title="Inferred">I</span> <a class="src" href="#prism-s1">S1</a>.
+2. <strong>Explain each change.</strong> Instead of a generic "Program Adapted", say "Pain 6/10 → next set 10% lighter" and publish the rules, such as an acceptable-pain ceiling <span class="ev ev-i" title="Inferred">I</span> <a class="src" href="#prism-s3">S3</a>.
+3. <strong>Handle flares across sessions.</strong> Add next-day pain/soreness check-ins and a hold/deload/re-test policy, which PRISM does not show <span class="ev ev-i" title="Inferred">I</span> <a class="src" href="#prism-s8">S8</a>.
+4. <strong>Cover more than the knee</strong> (back, hip, shoulder) with one engine; PRISM has one program <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s3">S3</a> <span class="ev ev-i" title="Inferred">I</span>.
+5. <strong>Screen in the product, not in legal text.</strong> Ask the red-flag and eligibility questions (surgery, acute trauma) in onboarding with clear routing, plus a readable large-type mode for older users <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s10">S10</a> <span class="ev ev-r" title="Reported">R</span> <a class="src" href="#prism-s19">S19</a>.
+6. <strong>Copy the sample-first funnel</strong>, adding a baseline function test so the free exercises also produce a measurable before/after <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s2">S2</a> <span class="ev ev-i" title="Inferred">I</span>.</p>
+<h2 id="prism-6-gaps-unknowns">6. Gaps &amp; unknowns</h2>
+<ul>
+<li><strong>No onboarding screens</strong> in any reachable source; order and content are inferred from release notes and policies <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s3">S3</a> <a class="src" href="#prism-s2">S2</a>.</li>
+<li><strong>The rating UI is unseen:</strong> sliders, buttons or emoji, scale labels and wording. The 0–10 scale is inferred from the chart axis <span class="ev ev-i" title="Inferred">I</span> <a class="src" href="#prism-s3">S3</a>.</li>
+<li><strong>Thresholds and dose rules are unknown:</strong> what triggers a gentler option, progression or a red flag, and whether the engine or the user changes sets/reps <span class="ev ev-i" title="Inferred">I</span>.</li>
+<li><strong>Also unknown:</strong> the Functional Programs' content and unlock rules <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s7">S7</a>; trial length, the paywall screen and whether PRISM AI is free <span class="ev ev-i" title="Inferred">I</span>.</li>
+<li><strong>Blocked or unreadable sources (not worked around):</strong></li>
+<li>FAQ answers: the questions are in the HTML <a class="src" href="#prism-s8">S8</a>, but the answers load from <code>framerusercontent.com</code>, which the proxy refused (403). WebFetch could not resolve <code>prismwellness.app</code>.</li>
+<li>The Employers page renders entirely client-side, with no readable text <a class="src" href="#prism-s16">S16</a>.</li>
+<li>The App Store preview video at <code>apptrailers.itunes.apple.com</code> was refused (403); only its poster frame was seen <a class="src" href="#prism-s3">S3</a>.</li>
+<li>Google Play screenshots at <code>play-lh.googleusercontent.com</code> were refused (403).</li>
+<li>The only real blog post ("The Best Exercises for Knee Arthritis", May 30, 2026) returned 404 at the guessed URLs. The other blog entries are Framer template placeholders <span class="ev ev-o" title="Observed">O</span> <a class="src" href="#prism-s15">S15</a>.</li>
+<li><code>mwm.ai</code> was used only through WebSearch summaries, as instructed <a class="src" href="#prism-s21">S21</a>.</li>
+<li><strong>The earlier store description</strong> ("After each exercise, you rate your pain and difficulty…") and the earlier app name "PRISM Wellness" were seen only in search-index summaries, not on the live pages <span class="ev ev-r" title="Reported">R</span> <a class="src" href="#prism-s20">S20</a>.</li>
+<li><strong>Excluded as name clashes:</strong> Hinge Health's PRISM <a class="src" href="#prism-s22">S22</a>, PRISM Physical Therapy clinics (Las Vegas, Dallas–Fort Worth), Prism Pain Management, and the PRISM Resilience and PRISM Recovery apps, all of which surfaced in searches.</li>
+<li><strong>Founding date, funding, revenue and team size</strong> are unknown.</li>
+<li><strong>Source conflicts:</strong></li>
+<li>Price: stores $9.99/$79.99 vs site $11.99/$99.</li>
+<li>Free sample: added in 1.1.2 (Jun 2), not 2.0. 2.0 made it account-free, and the "rebuilt" notes appear on 2.0.0 as well as 2.0.1–2.0.2 <a class="src" href="#prism-s2">S2</a>.</li>
+<li>Launch: Android (Feb 6) came before iOS (Mar 5) <a class="src" href="#prism-s17">S17</a> <a class="src" href="#prism-s2">S2</a>.</li>
+<li>Age rating: 13+ / Everyone / 18+.</li>
+<li>Data deletion and tracking statements (§4.8).</li>
+<li>Post-surgery: the FAQ question vs the Terms exclusion.</li>
+<li>Payments: "billed through Apple and Google" vs Stripe.</li>
+</ul></div>
+<details class="sources"><summary>Sources (22)</summary><ul>
+<li id="prism-s1"><b>S1</b> PRISM: The Knee Pain App, App Store listing (description, ratings, in-app purchases, privacy label, age rating, compatibility): <a rel="noopener" href="https://apps.apple.com/us/app/id6738505282">https://apps.apple.com/us/app/id6738505282</a> (accessed 2026-12-11; official)</li>
+<li id="prism-s2"><b>S2</b> PRISM: The Knee Pain App, App Store version history, 24 releases from 1.0 (2026-03-05) to 2.0.5 (2026-10-11): <a rel="noopener" href="https://apps.apple.com/us/app/id6738505282">https://apps.apple.com/us/app/id6738505282</a> (accessed 2026-12-11; official)</li>
+<li id="prism-s3"><b>S3</b> PRISM: The Knee Pain App, App Store screenshots 1–6 and preview poster frame (images served from is1-ssl.mzstatic.com; described in words only): <a rel="noopener" href="https://apps.apple.com/us/app/id6738505282">https://apps.apple.com/us/app/id6738505282</a> (accessed 2026-12-11; official)</li>
+<li id="prism-s4"><b>S4</b> PRISM: The Knee Pain App, App Store written reviews (10 reviews, Mar 11–May 15, 2026): <a rel="noopener" href="https://apps.apple.com/us/app/id6738505282?see-all=reviews">https://apps.apple.com/us/app/id6738505282?see-all=reviews</a> (accessed 2026-12-11; user-review)</li>
+<li id="prism-s5"><b>S5</b> PRISM home page: <a rel="noopener" href="https://prismwellness.app/">https://prismwellness.app/</a> (accessed 2026-12-11; official)</li>
+<li id="prism-s6"><b>S6</b> Meet the Founder: <a rel="noopener" href="https://prismwellness.app/meet-the-founder">https://prismwellness.app/meet-the-founder</a> (accessed 2026-12-11; official)</li>
+<li id="prism-s7"><b>S7</b> PRISM Pricing: <a rel="noopener" href="https://prismwellness.app/pricing">https://prismwellness.app/pricing</a> (accessed 2026-12-11; official)</li>
+<li id="prism-s8"><b>S8</b> PRISM FAQ (questions only; answers not readable): <a rel="noopener" href="https://prismwellness.app/faq">https://prismwellness.app/faq</a> (accessed 2026-12-11; official)</li>
+<li id="prism-s9"><b>S9</b> Medical Disclaimer (last updated Sep 26, 2025): <a rel="noopener" href="https://prismwellness.app/medical-disclaimer">https://prismwellness.app/medical-disclaimer</a> (accessed 2026-12-11; official)</li>
+<li id="prism-s10"><b>S10</b> Terms &amp; Conditions (last updated Sep 26, 2025): <a rel="noopener" href="https://prismwellness.app/terms-and-conditions">https://prismwellness.app/terms-and-conditions</a> (accessed 2026-12-11; official)</li>
+<li id="prism-s11"><b>S11</b> Privacy Policy (last updated Feb 18, 2026): <a rel="noopener" href="https://prismwellness.app/privacy-policy">https://prismwellness.app/privacy-policy</a> (accessed 2026-12-11; official)</li>
+<li id="prism-s12"><b>S12</b> PRISM Reviews (testimonials page): <a rel="noopener" href="https://prismwellness.app/testimonials">https://prismwellness.app/testimonials</a> (accessed 2026-12-11; official)</li>
+<li id="prism-s13"><b>S13</b> Legal Documents index: <a rel="noopener" href="https://prismwellness.app/legal">https://prismwellness.app/legal</a> (accessed 2026-12-11; official)</li>
+<li id="prism-s14"><b>S14</b> Newsletter sign-up and sitemap: <a rel="noopener" href="https://prismwellness.app/sign-up-for-newsletter">https://prismwellness.app/sign-up-for-newsletter</a> and <a rel="noopener" href="https://prismwellness.app/sitemap.xml">https://prismwellness.app/sitemap.xml</a> (accessed 2026-12-11; official)</li>
+<li id="prism-s15"><b>S15</b> PRISM blog index: <a rel="noopener" href="https://prismwellness.app/blog">https://prismwellness.app/blog</a> (accessed 2026-12-11; official)</li>
+<li id="prism-s16"><b>S16</b> Employers page (client-rendered, no readable text): <a rel="noopener" href="https://prismwellness.app/employers">https://prismwellness.app/employers</a> (accessed 2026-12-11; official)</li>
+<li id="prism-s17"><b>S17</b> PRISM: The Knee Pain App, Google Play listing (downloads, in-app price range, release and update dates, developer address): <a rel="noopener" href="https://play.google.com/store/apps/details?id=com.prismhealthandwellness.app">https://play.google.com/store/apps/details?id=com.prismhealthandwellness.app</a> (accessed 2026-12-11; official)</li>
+<li id="prism-s18"><b>S18</b> Google Play data safety section: <a rel="noopener" href="https://play.google.com/store/apps/datasafety?id=com.prismhealthandwellness.app">https://play.google.com/store/apps/datasafety?id=com.prismhealthandwellness.app</a> (accessed 2026-12-11; official)</li>
+<li id="prism-s19"><b>S19</b> Google Play reviews and developer replies (4 reviews, Mar–May 2026, embedded in the listing): <a rel="noopener" href="https://play.google.com/store/apps/details?id=com.prismhealthandwellness.app">https://play.google.com/store/apps/details?id=com.prismhealthandwellness.app</a> (accessed 2026-12-11; user-review)</li>
+<li id="prism-s20"><b>S20</b> Search-index summaries of an earlier "PRISM Wellness" store description (via WebSearch): <a rel="noopener" href="https://play.google.com/store/apps/details?id=com.prismhealthandwellness.app&amp;hl=en_US">https://play.google.com/store/apps/details?id=com.prismhealthandwellness.app&amp;hl=en_US</a> and <a rel="noopener" href="https://apps.apple.com/us/app/prism-wellness/id6738505282">https://apps.apple.com/us/app/prism-wellness/id6738505282</a> (accessed 2026-12-11; third-party index of official text)</li>
+<li id="prism-s21"><b>S21</b> mwm.ai app page, seen only through WebSearch summaries (first release Mar 5, 2026; version 1.1.5; outside top 30): <a rel="noopener" href="https://mwm.ai/apps/prism-wellness/6738505282">https://mwm.ai/apps/prism-wellness/6738505282</a> (accessed 2026-12-11; third-party)</li>
+<li id="prism-s22"><b>S22</b> Hinge Health PRISM (unrelated employer benefit, excluded): <a rel="noopener" href="https://www.hingehealth.com/prism">https://www.hingehealth.com/prism</a> (accessed 2026-12-11; third-party)</li>
+</ul></details></div>
+    <div class="panel" role="tabpanel" id="swot" aria-labelledby="t-swot" hidden><p class="asof">As of 2026-12 · Built from the five competitor teardowns in [`competitors/`](competitors/) (three majors; Repsense and PRISM added 2026-12-11), the [synthesis](competitive-synthesis.md), and four emerging apps checked on the App Store on 2026-12-01. PainLess is pre-launch, so its strengths and weaknesses describe what exists today: the concept, the PainLess design system and this research. Anything that depends on facts not in hand is marked **Assumption**. Tags: **[O]** observed, **[R]** reported, **[I]** inferred. `[Sn]` refers to the sources at the end of this file; links point to the teardown section holding the evidence.</p>
 <div class="md"><h2 id="swot-summary">Summary</h2>
 <p><strong>PainLess's strongest asset is a position none of the three major competitors holds.</strong> That position: training load that adapts set by set to both effort and pain, for people training around pain, sold directly to consumers.
 - <strong>Biggest weakness:</strong> nothing is built or proven yet. There is no engine, no outcome data, no audience, and no clinical sign-off on the rules it would run.
@@ -3621,10 +5490,10 @@ footer p{margin:0 0 8px;max-width:80ch}
 </tr>
 <tr>
 <td>T2</td>
-<td><strong>Indie apps converging on the idea.</strong> Repsense, PRISM, FlexPath and RehabFlow each do a slice (<a href="#swot-4-emerging-entrants-watchlist">§4</a>)</td>
+<td><strong>Indie apps converging on the idea.</strong> Repsense, PRISM, FlexPath and RehabFlow each do a slice (<a href="#swot-4-emerging-entrants-watchlist">§4</a>). The teardowns confirm Repsense backs load off on a per-set Pain tap and PRISM swaps in gentler variants on pain ratings</td>
 <td>High (already happening)</td>
-<td>Medium (all tiny today)</td>
-<td><span class="ev ev-o" title="Observed">O</span> <a class="src" href="#swot-s3">S3</a>–<a class="src" href="#swot-s6">S6</a></td>
+<td>Medium (all tiny today; neither combines the parts)</td>
+<td><span class="ev ev-o" title="Observed">O</span> <a class="src" href="#swot-s3">S3</a>–<a class="src" href="#swot-s6">S6</a>; <a href="#repsense-3-3-pain-flare-regression-handling">Repsense 3.3</a>, <a href="#prism-3-2-autoregulation-loop">PRISM 3.2</a></td>
 </tr>
 <tr>
 <td>T3</td>
@@ -3766,8 +5635,56 @@ footer p{margin:0 0 8px;max-width:80ch}
 </tbody>
 </table></div>
 <p><strong>For PainLess:</strong> not a head-on rival for covered users. It is a source of "graduates" who want real strength work, and of clinical patterns worth borrowing: screening, escalation, outcome tracking.</p>
+<h3 id="swot-repsense-emerging-full-teardown">Repsense (emerging; <a href="#repsense">full teardown</a>)</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Strengths</th>
+<th>Weaknesses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pain is a button on every set and backs off load: the only app found that does this <span class="ev ev-o" title="Observed">O</span> (<a href="#repsense-3-2-autoregulation-loop">Repsense 3.2</a>) · Effort buttons anchored to reps in reserve ("4+ / 3 / 2 reps left" = RPE 6 / 7 / 8) <span class="ev ev-o" title="Observed">O</span> · Calibration for new or reintroduced lifts: start light, "two clean exposures", promote <span class="ev ev-o" title="Observed">O</span> (<a href="#repsense-3-4-program-completion-progression">Repsense 3.4</a>) · Data-triggered and planned deloads; a return ramp after breaks <span class="ev ev-o" title="Observed">O</span> · No account, no data collected, $5.99 once <span class="ev ev-o" title="Observed">O</span> (<a href="#repsense-4-6-monetization-paywall">Repsense 4.6</a>)</td>
+<td>Pain is binary and replaces the effort rating; no intensity, location or 24 h check <span class="ev ev-o" title="Observed">O</span><span class="ev ev-i" title="Inferred">I</span> (<a href="#repsense-3-3-pain-flare-regression-handling">Repsense 3.3</a>) · Pain response is load-only and local to one lift; size and duration unpublished <span class="ev ev-o" title="Observed">O</span><span class="ev ev-i" title="Inferred">I</span> · No safety screen or disclaimer despite marketing to returning-injured lifters <span class="ev ev-o" title="Observed">O</span> · Progression bugs fixed only in 1.1.3–1.1.4; contradictory deload copy <span class="ev ev-o" title="Observed">O</span> · Zero ratings; iOS only; no export or sync <span class="ev ev-o" title="Observed">O</span> (<a href="#repsense-5-strengths-weaknesses-openings-for-painless">Repsense 5</a>)</td>
+</tr>
+<tr>
+<td><strong>Opportunities</strong></td>
+<td><strong>Threats</strong></td>
+</tr>
+<tr>
+<td>Grade the pain input and add a check-in, which needs little engineering on its existing per-set loop <span class="ev ev-i" title="Inferred">I</span> · Ship the advertised Android version <span class="ev ev-o" title="Observed">O</span><span class="ev ev-i" title="Inferred">I</span></td>
+<td>One-off revenue funds no clinicians, content or marketing <span class="ev ev-i" title="Inferred">I</span> · Name clash with an unrelated sales-analytics vendor buries it in search <span class="ev ev-o" title="Observed">O</span> (<a href="#repsense-6-gaps-unknowns">Repsense 6</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>For PainLess:</strong> the closest <em>mechanism</em>. It proves a per-set pain button that changes load is cheap to build. PainLess should copy its reps-in-reserve captions and calibration gate, and beat it with graded pain, regressions beyond load, a 24 h re-check, screening and explanations.</p>
+<h3 id="swot-prism-the-knee-pain-app-emerging-full-teardown">PRISM: The Knee Pain App (emerging; <a href="#prism">full teardown</a>)</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Strengths</th>
+<th>Weaknesses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The clearest consumer pitch for pain-aware adaptation: pain and difficulty rated after every exercise trigger an automatic "gentler option" <span class="ev ev-o" title="Observed">O</span> (<a href="#prism-3-2-autoregulation-loop">PRISM 3.2</a>) · Shows weekly pain and effort (RPE) trends back to the user <span class="ev ev-o" title="Observed">O</span> · Value first: 4 free exercises before any account <span class="ev ev-o" title="Observed">O</span> (<a href="#prism-2-4-onboarding-patterns-worth-noting">PRISM 2.4</a>) · Founder-clinician credibility (a DPT with NBA experience, named by PRISM itself) <span class="ev ev-o" title="Observed">O</span> · Cheap ($79.99/yr) and equipment-free <span class="ev ev-o" title="Observed">O</span></td>
+<td>Knee-only and bodyweight-only; never changes load <span class="ev ev-o" title="Observed">O</span> (<a href="#prism-4-5-autoregulation-personalization-logic">PRISM 4.5</a>) · "Program Adapted" doesn't say what changed; no thresholds <span class="ev ev-o" title="Observed">O</span> · No flare logic between sessions <span class="ev ev-i" title="Inferred">I</span> (<a href="#prism-3-3-pain-flare-regression-handling">PRISM 3.3</a>) · Eligibility exclusions only in the Terms; policies contradict each other <span class="ev ev-o" title="Observed">O</span> (<a href="#prism-4-8-safety-clinical-compliance">PRISM 4.8</a>) · Tiny scale: 27 iOS ratings, 500+ Play installs <span class="ev ev-o" title="Observed">O</span></td>
+</tr>
+<tr>
+<td><strong>Opportunities</strong></td>
+<td><strong>Threats</strong></td>
+</tr>
+<tr>
+<td>An "Employers" page hints at a B2B channel <span class="ev ev-o" title="Observed">O</span><span class="ev ev-i" title="Inferred">I</span> (<a href="#prism-4-1-users-jobs-to-be-done">PRISM 4.1</a>) · "Functional Programs" could extend beyond the knee <span class="ev ev-i" title="Inferred">I</span></td>
+<td>No release since Oct 11 after 24 in seven months <span class="ev ev-o" title="Observed">O</span><span class="ev ev-i" title="Inferred">I</span> · Clinician-founder brands such as [P]rehab dwarf its audience <span class="ev ev-i" title="Inferred">I</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>For PainLess:</strong> the closest <em>therapeutic framing</em>. It proves people will pay for "adapts to your pain", so PainLess should copy its sample-first funnel and trend chart. It beats PRISM by adapting real load, explaining each change, handling flares across sessions, screening in the product, and covering more than one joint.</p>
 <h2 id="swot-4-emerging-entrants-watchlist">4. Emerging entrants watchlist</h2>
-<p>Checked on the App Store on 2026-12-01. All are small, but together they show the idea is in the air.</p>
+<p>Checked on the App Store on 2026-12-01; Repsense and PRISM torn down in full on 2026-12-11. All are small, but together they show the idea is in the air.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -3780,17 +5697,17 @@ footer p{margin:0 0 8px;max-width:80ch}
 </thead>
 <tbody>
 <tr>
-<td><strong>Repsense</strong></td>
-<td>Each set is logged Easy / Controlled / Hard / <strong>Pain</strong>; load "backs off the moment something hurts"; deloads are triggered by data; a "gentle return ramp" after a break</td>
-<td>$5.99 one-off; version 1.1.4 (Oct 2026); not enough ratings to show</td>
-<td>A binary pain flag, not a scale; no 24 h re-check or safety screen; aimed at lifters, not therapy</td>
+<td><strong>Repsense</strong> (<a href="#repsense">teardown</a>)</td>
+<td>Each set is logged Easy / Controlled / Hard / <strong>Pain</strong> (stated as RPE 6 / 7 / 8 / stop); load "backs off the moment something hurts"; deloads are triggered by data and planned every 5-week block; a "gentle return ramp" after a break</td>
+<td>$5.99 once; no account; version 1.1.4 (Oct 2026); zero ratings</td>
+<td>A binary pain flag that replaces the effort rating; back-off local to one lift; no 24 h re-check or safety screen; aimed at lifters, not therapy</td>
 <td><span class="ev ev-o" title="Observed">O</span> <a class="src" href="#swot-s3">S3</a></td>
 </tr>
 <tr>
-<td><strong>PRISM: The Knee Pain App</strong></td>
-<td>"Every exercise adjusts automatically based on your pain and difficulty feedback"; created by an NBA physical therapist</td>
-<td>Free with in-app purchases; 27 ratings</td>
-<td>Knee only; no equipment, so no load progression</td>
+<td><strong>PRISM: The Knee Pain App</strong> (<a href="#prism">teardown</a>)</td>
+<td>Pain and difficulty rated after every exercise; "too difficult or uncomfortable" triggers a "gentler option"; weekly pain and effort trend chart; red-flag prompts claimed</td>
+<td>4 free exercises, then $9.99/mo or $79.99/yr; 5.0★ from 27 iOS ratings; 500+ Play installs</td>
+<td>Knee only; bodyweight only, so no load; adaptation unexplained; no flare logic between sessions</td>
 <td><span class="ev ev-o" title="Observed">O</span> <a class="src" href="#swot-s4">S4</a></td>
 </tr>
 <tr>
@@ -3809,7 +5726,7 @@ footer p{margin:0 0 8px;max-width:80ch}
 </tr>
 </tbody>
 </table></div>
-<p><strong>What it means:</strong> the core idea is easy to copy at a basic level. PainLess's defensibility has to come from depth: a graded pain scale plus effort plus load, the 24 h re-check, flare mode, the safety screen and explained changes, plus content quality, clinical credibility and trust. Being first with the idea is not enough. Worth a full teardown later: Repsense and PRISM <span class="ev ev-i" title="Inferred">I</span>.</p>
+<p><strong>What it means:</strong> the core idea is easy to copy at a basic level. PainLess's defensibility has to come from depth: a graded pain scale plus effort plus load, the 24 h re-check, flare mode, the safety screen and explained changes, plus content quality, clinical credibility and trust. Being first with the idea is not enough. Repsense and PRISM are now torn down in full (see the SWOTs in §3 and synthesis §9); FlexPath and RehabFlow have only been checked from their listings <span class="ev ev-i" title="Inferred">I</span>.</p>
 <h2 id="swot-5-inputs-needed-from-the-painless-team">5. Inputs needed from the PainLess team</h2>
 <p>The internal half of this SWOT rests on assumptions. These answers would firm it up:
 1. Team and clinical advisors: who sets and signs off the pain thresholds and the safety screen?
@@ -3842,7 +5759,7 @@ footer p{margin:0 0 8px;max-width:80ch}
   <div class="wrap">
     <h2>How this was made</h2>
     <p>Sources: timed onboarding captures (ScreensDesign), App Store and Google Play listings and reviews, official sites and help centers, Hinge Health's SEC filings, and independent reviews. No accounts or trials were created and no competitor screenshots were copied.</p>
-    <p>Checks: every source reference resolves, 22 of 22 diagrams render, and 9 claims were re-checked against their sources (8 confirmed, 1 citation corrected). Hinge's US enrollment screens are reconstructed from its manual because that site sits behind an employer gate.</p>
+    <p>Checks: every source reference resolves, 36 of 36 diagrams render, and 15 claims were re-checked against their sources (14 confirmed, 1 citation corrected). Repsense and PRISM have no screen recordings online, so their teardowns describe App Store screenshots and rate themselves Low-Medium confidence. Hinge's US enrollment screens are reconstructed from its manual because that site sits behind an employer gate.</p>
     <p>The SWOT adds four small apps checked on the App Store on 1 Dec 2026. Its internal half rests on assumptions until the PainLess team confirms team, clinical advisors, stage and launch scope.</p>
     <p>Product research only, not clinical or legal advice. The markdown versions live in <code>docs/research/</code> of the PainLess repository.</p>
   </div>

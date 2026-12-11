@@ -1,5 +1,5 @@
-# PainLess competitor synthesis: JuggernautAI, [P]rehab, Hinge Health
-> As of 2026-12 · Built from the three teardowns in [`competitors/`](competitors/). Every row links to the teardown section that holds its evidence and sources. Abbreviations: **J** = JuggernautAI, **P** = [P]rehab, **H** = Hinge Health. Evidence tags inside the teardowns: **[O]** observed, **[R]** reported, **[I]** inferred.
+# PainLess competitor synthesis: JuggernautAI, [P]rehab, Hinge Health, plus Repsense and PRISM
+> As of 2026-12 · Built from the five teardowns in [`competitors/`](competitors/): three major competitors (sections 1–8) and two small emerging apps (section 9, added 2026-12-11). Every row links to the teardown section that holds its evidence and sources. Abbreviations: **J** = JuggernautAI, **P** = [P]rehab, **H** = Hinge Health. Evidence tags inside the teardowns: **[O]** observed, **[R]** reported, **[I]** inferred.
 
 ## The finding
 
@@ -14,6 +14,12 @@ All three publish pain-monitoring advice as *content*, but none runs it as *logi
 - Prehab has a "Muscle Soreness Vs Bad Pain" video ([P 3.3](competitors/prehab.md#33-pain-flare--regression-handling)).
 
 That gap is PainLess's opening: **adjust real training load, set by set, from both effort and pain, for people training around pain, sold direct.**
+
+**Two small 2026 apps already do part of it** ([§9](#9-emerging-entrants-compared-repsense-and-prism)):
+- Repsense backs load off after a binary per-set "Pain" rating.
+- PRISM swaps knee exercises for gentler variants after pain and difficulty ratings, with no load.
+
+Neither grades pain, re-checks it the next day, screens for safety in the product, or explains what changed. So the opening is narrower than "nobody does this", and the combination is what has to differentiate PainLess.
 
 ## 1. Where each product sits
 
@@ -144,13 +150,13 @@ Sources: §3.2 and §4.5 of each teardown.
 
 **Where not to compete yet:** human care teams at scale, employer sales, and medical-device claims (Hinge's moat; see [H 4.6](competitors/hinge-health.md#46-monetization--paywall) and [H 4.8](competitors/hinge-health.md#48-safety-clinical--compliance)).
 
-**Emerging entrants (added 2026-12-01).** The finding above covers the three major competitors. Four small apps checked on the App Store each do a slice of the PainLess idea, though none combines the parts:
-- Repsense: a per-set "Pain" rating that backs off load.
-- PRISM: knee exercises that adapt to pain and difficulty feedback.
+**Emerging entrants (added 2026-12-01; two torn down 2026-12-11).** The finding above covers the three major competitors. Four small apps checked on the App Store each do a slice of the PainLess idea, though none combines the parts:
+- Repsense: a per-set "Pain" rating that backs off load ([full teardown](competitors/repsense.md)).
+- PRISM: knee exercises that adapt to pain and difficulty feedback ([full teardown](competitors/prism.md)).
 - FlexPath: effort and pain notes that generate the next session.
 - RehabFlow: tracks pain before and after each session.
 
-The idea is easy to copy at a basic level, so depth and trust have to carry the difference. See the [SWOT watchlist](swot.md#4-emerging-entrants-watchlist).
+The idea is easy to copy at a basic level, so depth and trust have to carry the difference. See [§9](#9-emerging-entrants-compared-repsense-and-prism) and the [SWOT watchlist](swot.md#4-emerging-entrants-watchlist).
 
 ## 7. Pricing reference
 
@@ -159,8 +165,10 @@ The idea is easy to copy at a basic level, so depth and trust have to carry the 
 | JuggernautAI | $34.99 | $349.99 (web) | 2 weeks, web only | Referral $31.99/mo; annual bonuses (consult, seminars) |
 | [P]rehab | $49.99 | $199.99 (shown as "$16.67/mo") | 7 days, annual only | HSA/FSA via Truemed; BFCM $149.99 for year one |
 | Hinge Health | $0 to member | ~$995 per member per year to the payer (inferred) | n/a | Annual per-member fee plus per-session fees; outcome guarantees |
+| Repsense | n/a | n/a: $5.99 once (AU$9.99) | None; no in-app purchases | No account; Family Sharing |
+| PRISM | $9.99 | $79.99 | 4 free exercises with no account, then a free trial of unpublished length | Website shows $11.99 / $99; no refunds |
 
-Sources: [J 4.6](competitors/juggernautai.md#46-monetization--paywall) · [P 4.6](competitors/prehab.md#46-monetization--paywall) · [H 4.6](competitors/hinge-health.md#46-monetization--paywall).
+Sources: [J 4.6](competitors/juggernautai.md#46-monetization--paywall) · [P 4.6](competitors/prehab.md#46-monetization--paywall) · [H 4.6](competitors/hinge-health.md#46-monetization--paywall) · [Repsense 4.6](competitors/repsense.md#46-monetization--paywall) · [PRISM 4.6](competitors/prism.md#46-monetization--paywall).
 
 ## 8. Decisions only the PainLess team can make
 
@@ -170,12 +178,53 @@ Sources: [J 4.6](competitors/juggernautai.md#46-monetization--paywall) · [P 4.6
 4. **Channel.** Consumer only, or a B2B path later? Prehab added enterprise sales in 2026; Hinge shows the payer model ([P 1](competitors/prehab.md#1-snapshot), [H 4.6](competitors/hinge-health.md#46-monetization--paywall)).
 5. **Outcome instruments.** Which validated pain and function measures PainLess will report.
 
-## 9. Confidence
+## 9. Emerging entrants compared: Repsense and PRISM
+
+Two small 2026 apps already put pain into the loop, each in a narrow way. This section compares them with the PainLess target; evidence is in each teardown's §3.2, §3.3 and §4.5 ([Repsense](competitors/repsense.md#45-autoregulation--personalization-logic), [PRISM](competitors/prism.md#45-autoregulation--personalization-logic)).
+
+| Dimension | Repsense | PRISM: The Knee Pain App | PainLess target [I] |
+|---|---|---|---|
+| Who it's for | Barbell lifters past linear progression; returning lifters | Adults with chronic or age-related knee pain, many of them older | People training around pain or injury |
+| Platforms, price | iOS only (Android advertised, not found); $5.99 once, no account, no data leaves the phone | iOS and Android; 4 free exercises with no account, then $9.99/mo or $79.99/yr | Consumer app (decision open) |
+| Effort input | Per set: Easy "4+ reps left", Controlled "3", Hard "2" = RPE 6 / 7 / 8 (stated) | Per exercise: difficulty or exertion, plotted as RPE 0–10 | Per set, reps-in-reserve anchored |
+| Pain input | **A fourth button, "Pain", that replaces the effort rating** and maps to "stop": no intensity or location | **A pain rating after every exercise**, probably 0–10 (scale inferred from the chart) | 0–10 with location, before, during and after sets, plus 24 h later |
+| What changes | **Load** on that exercise and role: up, hold, or back off; missed reps step load down | **Exercise variant** (gentler or harder) and perhaps sets/reps within bounds; never load | Load, sets, reps, tempo, range and variant |
+| Pain response scope | Local to one lift's weight track; size and duration of the back-off unpublished; not a deload input | In-session swap to a gentler option; nothing between sessions shown | Graded thresholds, cross-lift carry-over, flare mode |
+| 24 h re-check | No | No | Yes |
+| Systemic layer | Data-triggered deload (fatigue, RPE drift, volume ceilings) plus a planned deload every 5-week block; "gentle return ramp" after a break | 3 phases at 2x/week, then "Functional Programs"; no deload evidence | Flare mode, deloads, return ramps with published sizes |
+| Reintroducing a lift | Calibration: start light, hold for "two clean exposures", then promote | Not described | Reuse as a graded-exposure gate defined by pain response |
+| Safety screen | "Any injuries" question that filters exercises; no disclaimer or red flags | Red-flag prompts claimed; eligibility exclusions only in the Terms | Red-flag screen in onboarding, with clear routes out |
+| Explains changes | No | A generic "Program Adapted" overlay that doesn't say what changed | One line per change ("Adapted from yesterday's pain score") |
+| Scale and proof | 0 ratings; no reviews or press | 5.0★ from 27 iOS ratings; 500+ Play installs | — |
+| Confidence | Low-Medium | Low-Medium | — |
+
+**What this changes for PainLess**
+- **The core loop is not unique on its own.** Repsense proves a per-set pain button that changes load ships in a $5.99 app; PRISM proves consumers pay for pain-and-difficulty adaptation in a therapeutic framing. PainLess's edge has to be the **combination**:
+  - graded pain *and* effort on the same set;
+  - real load *and* regressions beyond load (range, tempo, variant);
+  - a 24 h re-check, flare mode and a safety screen;
+  - explanations of every change;
+  - breadth beyond one joint.
+- **Borrow:**
+  - Repsense's reps-in-reserve captions on effort buttons ("4+ / 3 / 2 reps left").
+  - Repsense's calibration gate for new or returning lifts.
+  - PRISM's sample-first funnel: four exercises before any account.
+  - PRISM's weekly pain and effort trend chart.
+  - PRISM's "Active Weeks" streak, which suits a 2x/week plan.
+- **Avoid:**
+  - Pain as an *alternative* to an effort rating (Repsense): a set can't be both "Controlled" and mildly painful.
+  - An opaque adaptation notice (PRISM).
+  - Eligibility rules that live only in legal text (PRISM).
+  - Rule copy that contradicts itself across listing, help and app (Repsense's deload claim).
+
+## 10. Confidence
 
 | Teardown | Confidence | Main gap |
 |---|---|---|
 | JuggernautAI | Medium-High | Screens after the paywall; load change per RPE point; missed-session handling |
 | [P]rehab | Medium | Only a Nov 2024 screen recording; how Prehab Coach works |
 | Hinge Health | Medium | US enrollment screens reconstructed (gated host); progression thresholds |
+| Repsense | Low-Medium | No onboarding screenshots; pain back-off size and scope unpublished; no reviews |
+| PRISM | Low-Medium | No onboarding or rating-prompt screens; thresholds unknown; FAQ answers on a blocked host |
 
 Method, verification and limitations: [README](README.md).
