@@ -6,7 +6,7 @@
 
 ## One-page summary
 
-Approved by the founder as written on 2026-12-11. The sections after it hold the detail.
+Approved by the founder as written on 2026-12-11. Later that day, with the founder's approval, rows 3 and 7 were reworded to match §3 and §7. The sections after it hold the detail.
 
 **What this decides:** how PainLess stores workout and pain data. Building happens in follow-ups F1–F10 ([list](#follow-up-implementation-issues)).
 
@@ -14,11 +14,11 @@ Approved by the founder as written on 2026-12-11. The sections after it hold the
 |---|---|---|
 | 1 | Accounts | No sign-up wall: the app starts anonymously on first launch. After the first session, "Save your progress" adds Apple, Google or a 6-digit email code. The user id stays the same, so no data has to move. No passwords, no SMS ([§1](#1-accounts-and-sign-in)) |
 | 2 | Offline | The phone keeps its own copy and syncs in the background, so logging works in a gym with no signal. No second company holds the health data ([§2](#2-offline-and-sync)) |
-| 3 | Data model | 10 tables: profile, consents, safety screen, programs, sessions, exercises, sets, readiness check-ins, pain scores and plan changes with their reasons. Pain scores can be taken during a set, after a set, after a session, the next day or any time. Pain scores and plan changes are never overwritten ([§3](#3-data-model)) |
+| 3 | Data model | 10 tables: profile, consents, safety screen, programs, sessions, exercises, sets, readiness check-ins, pain scores and plan changes with their reasons. Pain scores can be taken at a check-in, during a set, after a set, after a session, the next day or any time. The owner can correct a pain score. Plan changes are never overwritten, and each keeps a copy of the pain scores and readings behind it ([§3](#3-data-model)) |
 | 4 | Who can see what | Only the owner can read or write their data, and the database enforces it. The database refuses health data until the user has consented. The founder sees user data only in the Supabase dashboard, to answer that user's support request ([§4](#4-access-rules-rls)) |
 | 5 | Keys | The public key ships in the app. The secret key never leaves the Supabase dashboard, and nothing we build needs it ([§5](#5-keys-and-config)) |
 | 6 | Database changes | SQL files in `supabase/` at the repo root, tested in CI on a local database. The founder pushes them from their own computer, to dev first and then to prod ([§6](#6-migrations-and-ci)) |
-| 7 | Privacy | No HIPAA: it doesn't cover a consumer app, and setting it up costs about $1k+/month. Instead it's built for the FTC's health-breach rule and Washington's health-data law: consent first, export and deletion inside the app, and no ad or analytics tool ever receives health data. US launch only ([§7](#7-privacy-retention-and-deletion)) |
+| 7 | Privacy | No HIPAA: it doesn't cover a consumer app, and setting it up costs about $1k+/month. Instead it's built for the FTC's health-breach rule and Washington's health-data law: consent first, export and deletion inside the app, and no third-party tool or SDK besides Supabase ever receives health data. US launch only ([§7](#7-privacy-retention-and-deletion)) |
 
 **Six product calls** that the issue didn't ask about, approved as written:
 1. Deleting a workout deletes its sets and pain scores. The plan changes it caused stay in the history.
@@ -95,7 +95,7 @@ Not a reason: the founder reading identifiable pain data. v1 has no read path fo
 | 1 | Accounts | (a) sign up before using · (b) no accounts, phone only · (c) **start anonymously, attach a sign-in later** | **(c)**, my pick | No account wall, yet every row has an owner from the first tap, so RLS works the same before and after sign-up. Linking keeps the same user id, so nothing has to be migrated |
 | 1b | Sign-in methods | Apple · Google · email one-time code · email + password · SMS code | **Apple (iOS), Google (iOS and Android), email 6-digit code.** No passwords, no SMS. My pick | Apple's guideline 4.8 wants a private-email option such as Apple whenever Google is offered on iOS. A code is easier than a magic link on mobile, with no deep-link setup. Passwords mean resets and leaks. SMS costs money per message |
 | 2 | Offline | (a) online-only · (b) **phone keeps a local copy in SQLite and syncs through Supabase's API** · (c) PowerSync · (d) Legend-State's Supabase plugin · (e) WatermelonDB, TinyBase, ElectricSQL | **(b)**, my pick | Gyms often have no signal, and pain during a set is the core input. The data is mostly append-only with one writer (one person), so sync stays simple. No second vendor holds health data, and it works in Expo Go. Why the others lose: [§2](#2-offline-and-sync) |
-| 3 | Data model | (a) one wide table per screen · (b) **normalised tables, append-only event tables, reference content shipped in the app** | **(b)**, my pick | Pain readings and plan changes become a history that is never overwritten. Exercise and program content is reviewed in PRs, not edited in a dashboard |
+| 3 | Data model | (a) one wide table per screen · (b) **normalised tables, append-only event tables, reference content shipped in the app** | **(b)**, my pick | Plan changes become a history that is never overwritten. Each keeps a copy of the readings behind it, so correcting a pain score later can't rewrite why the plan changed. Exercise and program content is reviewed in PRs, not edited in a dashboard |
 | 4 | Access rules | (a) **owner-only** · (b) owner plus clinician shares now | **(a)**, my pick | Nobody else reads the data in v1. Shares get their own ADR when there's a clinician to share with ([§4](#4-access-rules-rls)) |
 | 5 | Keys | publishable key in app config · **secret key nowhere we control** | As the issue says | Supabase documents the publishable key as safe to ship in a mobile app, as long as RLS is on for every table. Nothing we build needs the secret key |
 | 6 | Migrations | (a) **`supabase/` at the root, CLI migrations, local Postgres in CI, founder deploys** · (b) GitHub Actions deploys on merge · (c) Supabase's GitHub integration deploys | **(a)**, my pick | Keeps production credentials out of GitHub. Move to (b) once schema changes are frequent; Supabase documents it |
