@@ -521,25 +521,25 @@ Not legal advice. A lawyer reviews the privacy policy and the regulatory stance 
 
 ## Follow-up implementation issues
 
-Numbered F1–F10 here so they aren't confused with GitHub issue numbers. Each becomes one GitHub issue, one branch and one PR. **Ask first** marks the approvals each one carries.
+Numbered F1–F10 here so they aren't confused with GitHub issue numbers. Each is a GitHub issue (opened 2026-12-11, linked below) and becomes one branch and one PR. **Ask first** marks the approvals each one carries.
 - **Nothing on `main` blocks them any more:** PR #4 (merged 2026-12-01) added `package.json`, the CI workflow and the `.gitignore`. The order below still applies.
 - **F1 adds a `db` commit scope** to AGENTS.md, so the later titles follow the rules.
 - **The cloud-session notes** (Supabase hosts blocked, testing SQL with the sandbox's Postgres) go in `CLAUDE.md` through [PR #8](https://github.com/ryanklopfer/painless/pull/8), not through F1.
 
 | # | Title | What | Ask first |
 |---|---|---|---|
-| F1 | `docs(claude): add supabase/, src/data/ and the db scope to AGENTS.md` | Structure rows; commands; new boundaries: "Ask first: schema or RLS changes"; "Never: the secret key in the app or repo; never edit a merged migration" | rules |
-| F2 | `chore(db): create Supabase dev and prod projects` | Founder steps (below). Turn on anonymous sign-ins and Manual Linking; configure Apple, Google and email-code providers, SMTP and both email templates; sign the DPA; spend cap and a database-size alert; `supabase init` → `supabase/` with `config.toml` and the `README.md` runbook (pinned CLI version); `.env.example` | picks the SMTP provider |
-| F3 | `feat(db): add initial schema, RLS and pgTAP tests` | First migration: the tables in §3, policies and grants in §4, the `private` helpers (`stamp_row`, soft-delete spread, `has_health_consent`), `delete_my_account()` (proved first), generated types, the §6 pgTAP list | schema |
-| F4 | `ci(db): add database job` | Pinned CLI, local Postgres, migrations, pgTAP, `db lint`, `db advisors`, types drift check | `.github/` |
-| F5 | `feat(app): add Supabase client and session storage` | `@supabase/supabase-js`, `expo-secure-store` with the LargeSecureStore adapter, client in `src/data/` | dependencies |
-| F6 | `feat(app): add local SQLite store and sync` | `expo-sqlite` schema and migrations, outbox, push (batch splitting, consent gating) and pull (`(updated_at, id)` cursor, overlap, 30-day full resync), soft deletes, Jest tests | dependencies |
-| F7 | `feat(app): add anonymous start and account linking` | Spike native ID-token linking first. Then silent anonymous sign-in, the "Save your progress" sheet (Apple, Google, email code), the existing-account merge, the lost-session path, sign-out. Google needs an EAS development build | dependencies (`expo-apple-authentication`, `@react-native-google-signin/google-signin`); `eas` for the dev build |
-| F8 | `feat(app): add account deletion and data export` | Confirmation sheet, the RPC call, local wipe, Apple-ID instructions, export through the share sheet | |
-| F9 | `chore(db): add scheduled cleanup jobs` | `pg_cron`: purge soft-deleted rows after 30 days; delete anonymous accounts 12 months after their latest row change (30 days if they have no rows); nightly report of unusually busy users | retention values |
-| F10 | `docs(docs): add privacy policy, health-data policy, consent copy and deletion page` | Plain-language consent screen text, policies, a web page for deletion requests, breach runbook. Needs legal review | legal review |
+| F1 ([#12](https://github.com/ryanklopfer/painless/issues/12)) | `docs(claude): add supabase/, src/data/ and the db scope to AGENTS.md` | Structure rows; commands; new boundaries: "Ask first: schema or RLS changes"; "Never: the secret key in the app or repo; never edit a merged migration" | rules |
+| F2 ([#13](https://github.com/ryanklopfer/painless/issues/13)) | `chore(db): create Supabase dev and prod projects` | Founder steps (below). Turn on anonymous sign-ins and Manual Linking; configure Apple, Google and email-code providers, SMTP and both email templates; sign the DPA; spend cap and a database-size alert; `supabase init` → `supabase/` with `config.toml` and the `README.md` runbook (pinned CLI version); `.env.example` | picks the SMTP provider |
+| F3 ([#14](https://github.com/ryanklopfer/painless/issues/14)) | `feat(db): add initial schema, RLS and pgTAP tests` | First migration: the tables in §3, policies and grants in §4, the `private` helpers (`stamp_row`, soft-delete spread, `has_health_consent`), `delete_my_account()` (proved first), generated types, the §6 pgTAP list | schema |
+| F4 ([#15](https://github.com/ryanklopfer/painless/issues/15)) | `ci(db): add database job` | Pinned CLI, local Postgres, migrations, pgTAP, `db lint`, `db advisors`, types drift check | `.github/` |
+| F5 ([#16](https://github.com/ryanklopfer/painless/issues/16)) | `feat(app): add Supabase client and session storage` | `@supabase/supabase-js`, `expo-secure-store` with the LargeSecureStore adapter, client in `src/data/` | dependencies |
+| F6 ([#17](https://github.com/ryanklopfer/painless/issues/17)) | `feat(app): add local SQLite store and sync` | `expo-sqlite` schema and migrations, outbox, push (batch splitting, consent gating) and pull (`(updated_at, id)` cursor, overlap, 30-day full resync), soft deletes, Jest tests | dependencies |
+| F7 ([#18](https://github.com/ryanklopfer/painless/issues/18)) | `feat(app): add anonymous start and account linking` | Spike native ID-token linking first. Then silent anonymous sign-in, the "Save your progress" sheet (Apple, Google, email code), the existing-account merge, the lost-session path, sign-out. Google needs an EAS development build | dependencies (`expo-apple-authentication`, `@react-native-google-signin/google-signin`); `eas` for the dev build |
+| F8 ([#19](https://github.com/ryanklopfer/painless/issues/19)) | `feat(app): add account deletion and data export` | Confirmation sheet, the RPC call, local wipe, Apple-ID instructions, export through the share sheet | |
+| F9 ([#20](https://github.com/ryanklopfer/painless/issues/20)) | `chore(db): add scheduled cleanup jobs` | `pg_cron`: purge soft-deleted rows after 30 days; delete anonymous accounts 12 months after their latest row change (30 days if they have no rows); nightly report of unusually busy users | retention values |
+| F10 ([#21](https://github.com/ryanklopfer/painless/issues/21)) | `docs(docs): add privacy policy, health-data policy, consent copy and deletion page` | Plain-language consent screen text, policies, a web page for deletion requests, breach runbook. Needs legal review | legal review |
 
-F1 and F2 can run in parallel. F3 and F4 come after F2. F5 and F6 can run in parallel after F3. The engine job is independent of all of them, because it only sees plain objects.
+F1 and F2 can run in parallel. F3 and F4 come after F2. F5 and F6 can run in parallel after F3. F7 comes after F5 and F6, and F8 after F7, because deletion starts a fresh anonymous user. F9 comes after F3. F10 can start any time and must be done before launch. The engine job is independent of all of them, because it only sees plain objects.
 
 ## Steps only the founder does
 
