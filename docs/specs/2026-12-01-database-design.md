@@ -1,8 +1,43 @@
 # PainLess: database design on Supabase
 
-> Status: **draft, awaiting the founder's approval** · Owner: the founder · Issue: [#5](https://github.com/ryanklopfer/painless/issues/5) · Decision record: [ADR 0005](../decisions/0005-supabase-database.md) (Proposed)
+> Status: **Accepted 2026-12-11** · Owner: the founder · Issue: [#5](https://github.com/ryanklopfer/painless/issues/5) · Decision record: [ADR 0005](../decisions/0005-supabase-database.md) (Accepted)
 >
-> The founder asked for a complete draft with my picks (2026-12-01). Every pick is marked **my pick** so it can be overturned. Facts about Supabase, the app stores and the law were checked against the sources at the end on 2026-12-01. No code, migration or package is added until this is approved.
+> The founder asked for a complete draft with my picks (2026-12-01), then approved the one-page summary below and the six product calls as written (2026-12-11). Picks are still marked **my pick** to show where each came from. Facts about Supabase, the app stores and the law were checked against the sources at the end on 2026-12-01.
+
+## One-page summary
+
+Approved by the founder as written on 2026-12-11. The sections after it hold the detail.
+
+**What this decides:** how PainLess stores workout and pain data. Building happens in follow-ups F1–F10 ([list](#follow-up-implementation-issues)).
+
+| # | Question | Decision |
+|---|---|---|
+| 1 | Accounts | No sign-up wall: the app starts anonymously on first launch. After the first session, "Save your progress" adds Apple, Google or a 6-digit email code. The user id stays the same, so no data has to move. No passwords, no SMS ([§1](#1-accounts-and-sign-in)) |
+| 2 | Offline | The phone keeps its own copy and syncs in the background, so logging works in a gym with no signal. No second company holds the health data ([§2](#2-offline-and-sync)) |
+| 3 | Data model | 10 tables: profile, consents, safety screen, programs, sessions, exercises, sets, readiness check-ins, pain scores and plan changes with their reasons. Pain scores can be taken during a set, after a set, after a session, the next day or any time. Pain scores and plan changes are never overwritten ([§3](#3-data-model)) |
+| 4 | Who can see what | Only the owner can read or write their data, and the database enforces it. The database refuses health data until the user has consented. The founder sees user data only in the Supabase dashboard, to answer that user's support request ([§4](#4-access-rules-rls)) |
+| 5 | Keys | The public key ships in the app. The secret key never leaves the Supabase dashboard, and nothing we build needs it ([§5](#5-keys-and-config)) |
+| 6 | Database changes | SQL files in `supabase/` at the repo root, tested in CI on a local database. The founder pushes them from their own computer, to dev first and then to prod ([§6](#6-migrations-and-ci)) |
+| 7 | Privacy | No HIPAA: it doesn't cover a consumer app, and setting it up costs about $1k+/month. Instead it's built for the FTC's health-breach rule and Washington's health-data law: consent first, export and deletion inside the app, and no ad or analytics tool ever receives health data. US launch only ([§7](#7-privacy-retention-and-deletion)) |
+
+**Six product calls** that the issue didn't ask about, approved as written:
+1. Deleting a workout deletes its sets and pain scores. The plan changes it caused stay in the history.
+2. Signing in on a phone that already has workouts merges the two histories. Choosing "Don't keep" discards the phone's workouts.
+3. Consent is the first onboarding screen. Withdrawing it stops new recording, and existing data stays until the account is deleted.
+4. Deleting an account takes one confirmation, with an offer to export first. It happens immediately, with no grace period.
+5. The phone's copy is included in iCloud and Google backups, so a restored phone gets its history back.
+6. Why a backend: data survives a lost phone, and sharing with a clinician can come later. This was my guess at the founder's reason.
+
+**Cost and the founder's part:**
+- **Cost:** two projects. `painless-dev` is free; `painless-prod` moves to Pro (about $25/month) before the first outside user.
+- **Setup:** the founder creates the projects, sets up Apple and Google sign-in, picks an email sender and signs Supabase's data processing agreement.
+- **Ongoing:** the founder pushes database changes, and a lawyer reviews the privacy policy before launch.
+
+**Known risks** ([detail](#open-risks)):
+- Deleting an account from inside the app relies on a method Supabase doesn't document. F3 tests it before anything depends on it.
+- Apple asks apps to revoke Apple sign-in when an account is deleted, and the phone can't do that. App Review will decide whether it matters.
+
+Either one could need one small Supabase server function, which would reopen ADR 0001 (no server code of ours).
 
 ## Context
 
@@ -350,9 +385,9 @@ Supabase renamed its keys: **publishable** (`sb_publishable_…`) replaces anon,
 
 | Value | Where it lives | Notes |
 |---|---|---|
-| `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | `.env` locally (gitignored); names only in a committed `.env.example`; EAS environment variables per build profile. PR #4's `.gitignore` ignores `.env*` but allows `.env.example`. `main` has no `.gitignore` until PR #4 merges | Built into the app bundle, so public by design. Supabase documents it as safe in a mobile app, as long as RLS is on everywhere |
+| `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | `.env` locally (gitignored); names only in a committed `.env.example`; EAS environment variables per build profile. The `.gitignore` ignores `.env` and `.env.*` but allows `.env.example` | Built into the app bundle, so public by design. Supabase documents it as safe in a mobile app, as long as RLS is on everywhere |
 | Secret key | Supabase dashboard only | Never in the app, the repo, EAS or GitHub. Nothing in this design needs it |
-| Apple and Google sign-in credentials | Supabase dashboard (Auth → Providers) | PR #4's `.gitignore` also ignores `*.p8` key files |
+| Apple and Google sign-in credentials | Supabase dashboard (Auth → Providers) | The `.gitignore` also ignores `*.p8` key files |
 | SMTP credentials | Supabase dashboard | |
 | Session tokens on the phone | iOS Keychain / Android Keystore, through `expo-secure-store` | The refresh token keeps working after the phone is lost. Supabase's quickstart stores it unencrypted (an `expo-sqlite` localStorage shim). Its "LargeSecureStore" pattern keeps an encryption key in SecureStore, because SecureStore holds only about 2 KB. **My pick:** LargeSecureStore. It needs a small AES library, which is the dependency ask in F5. The fallback is the quickstart's default |
 | Local SQLite database | App sandbox, protected by the OS's disk encryption | SQLCipher would need a development build. Revisit if a threat model needs it |
@@ -377,8 +412,8 @@ supabase/
 - **No `supabase/functions/`** (ADR 0001).
 - **Rules for migrations:** create them with `supabase migration new <name>`. Each table's RLS policies, grants and pgTAP tests go in the same PR as the table. Fixes are new migrations, never edits to merged ones.
 - **CLI v3 is local by default.** Commands that touch a hosted project need `--remote`, which keeps a slip from hitting production.
-- **Generated types:** `supabase gen types typescript` (local) writes to the data layer, proposed as `src/data/database.types.ts`. CI fails if the committed file is stale, following Supabase's own CI example.
-- **Proposed layout addition:** `src/data/` holds the Supabase client, the local SQLite schema, sync and the generated types. AGENTS.md's structure table gets a row for it, and one for `supabase/`.
+- **Generated types:** `supabase gen types typescript` (local) writes to the data layer, as `src/data/database.types.ts`. CI fails if the committed file is stale, following Supabase's own CI example.
+- **Layout addition:** `src/data/` holds the Supabase client, the local SQLite schema, sync and the generated types. F1 adds a row for it to AGENTS.md's structure table, and one for `supabase/`.
 - **CI** (changes `.github/`, so it waits for its own approved issue): a separate `database` job.
   - It installs a **pinned** Supabase CLI and starts local Postgres in Docker (`supabase db start`).
   - It applies every migration, then runs `supabase test db` (pgTAP), `supabase db lint` and `supabase db advisors`.
@@ -415,7 +450,7 @@ supabase/
   - full resync after 30 days offline
   - the existing-account merge and the lost-anonymous-session path
 
-  I propose the same 90% coverage bar as `src/engine/`.
+  Sync gets the same 90% coverage bar as `src/engine/`.
 
 ### 7. Privacy, retention and deletion
 
@@ -487,9 +522,9 @@ Not legal advice. A lawyer reviews the privacy policy and the regulatory stance 
 ## Follow-up implementation issues
 
 Numbered F1–F10 here so they aren't confused with GitHub issue numbers. Each becomes one GitHub issue, one branch and one PR. **Ask first** marks the approvals each one carries.
-- **All of them wait for PR #4,** which adds `package.json`, the CI workflow and the `.gitignore`.
+- **Nothing on `main` blocks them any more:** PR #4 (merged 2026-12-01) added `package.json`, the CI workflow and the `.gitignore`. The order below still applies.
 - **F1 adds a `db` commit scope** to AGENTS.md, so the later titles follow the rules.
-- **The cloud-session notes** (Supabase hosts blocked, testing SQL with the sandbox's Postgres) go in `CLAUDE.md` through their own PR, not through F1.
+- **The cloud-session notes** (Supabase hosts blocked, testing SQL with the sandbox's Postgres) go in `CLAUDE.md` through [PR #8](https://github.com/ryanklopfer/painless/pull/8), not through F1.
 
 | # | Title | What | Ask first |
 |---|---|---|---|
