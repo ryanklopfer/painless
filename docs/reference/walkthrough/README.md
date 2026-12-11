@@ -79,7 +79,7 @@ These are the things to fix, not copy.
 
 1. ~~Which theme: Pebble, Instrument, Lamplight, or a mix?~~ **Answered 2026-12-01:** Pebble, which is now the PainLess design system. Its tab bar is Today, Plan, Progress and You, replacing the walkthrough's five tabs. See [ADR 0004](../../decisions/0004-pebble-design-system.md).
 2. What's in v1? The six screens above, plus Profile, the check-in flow and workout logging?
-3. Where does data live: only on the phone, or a backend with accounts?
+3. ~~Where does data live: only on the phone, or a backend with accounts?~~ **Answered 2026-12-11:** in Supabase. Accounts start anonymously and a sign-in is linked later. The phone keeps a local copy, so logging works offline. Only the owner can read their data. See [ADR 0005](../../decisions/0005-supabase-database.md).
 4. Should autoregulation follow real rules (which ones?) or run on demo data?
 5. ~~Where does the app's code live in this repo: at the root, or in a folder such as `app/`?~~ **Answered 2026-12-01:** at the repo root, with routes in `src/app/`. See [ADR 0001](../../decisions/0001-single-app-at-root.md).
 6. Where does the Learn content come from, and who reviews it clinically?

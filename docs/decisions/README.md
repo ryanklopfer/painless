@@ -21,3 +21,4 @@ Don't edit an accepted record's decision. Write a new one that supersedes it.
 | [0002](0002-private-repo-github-pro.md) | Private repo on GitHub Pro | Accepted |
 | [0003](0003-ci-github-checks-eas-builds.md) | GitHub Actions for checks, EAS Workflows for builds | Accepted |
 | [0004](0004-pebble-design-system.md) | Pebble design system; tokens flow from the design system into the repo | Accepted |
+| [0005](0005-supabase-database.md) | Supabase with anonymous-first accounts, a local-first phone copy and owner-only access | Accepted |
