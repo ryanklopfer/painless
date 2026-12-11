@@ -1,5 +1,5 @@
 # PainLess competitor research
-> As of 2026-12-01 · 3 competitors · 119 cited sources · 22 diagrams · Every claim tagged Observed / Reported / Inferred
+> As of 2026-12-11 · 5 competitors (3 major, 2 emerging) · 157 cited sources · 36 diagrams · Every claim tagged Observed / Reported / Inferred
 
 PainLess is an auto-regulating, therapeutic strength-training app: *therapeutic exercise that adapts to you.* This folder tears down three competitors. For each, it covers how onboarding works screen by screen, and a PRD-style breakdown worked backwards from the product: features, navigation, data model, adaptation logic, pricing, safety and core workflows.
 
@@ -12,7 +12,9 @@ PainLess is an auto-regulating, therapeutic strength-training app: *therapeutic 
 | [competitors/juggernautai.md](competitors/juggernautai.md) | JuggernautAI teardown: AI powerlifting coach with the deepest effort-based autoregulation |
 | [competitors/prehab.md](competitors/prehab.md) | [P]rehab teardown: consumer rehab app built by physical therapists; routes users by pain band into fixed programs |
 | [competitors/hinge-health.md](competitors/hinge-health.md) | Hinge Health teardown: employer-paid digital MSK leader with clinical screening and a care team |
-| [report.html](report.html) | The same research as one designed web page (synthesis first, full teardowns in tabs). Published privately at https://claude.ai/artifact/FKxxJy8r8PXM3GFDdsZiEP (the owner shares it from the page's Share menu) |
+| [competitors/repsense.md](competitors/repsense.md) | Repsense teardown (emerging): a $5.99 lifting app whose per-set Easy / Controlled / Hard / Pain rating moves load; pain is a binary "stop" |
+| [competitors/prism.md](competitors/prism.md) | PRISM teardown (emerging): a knee-pain app whose pain and difficulty ratings swap in gentler bodyweight variants; no load |
+| [report.html](report.html) | The same research as one designed web page (synthesis first, all five teardowns and the full SWOT in tabs). Published privately at https://claude.ai/artifact/FKxxJy8r8PXM3GFDdsZiEP (the owner shares it from the page's Share menu) |
 
 Every teardown follows one template:
 1. Snapshot
@@ -47,7 +49,11 @@ Every teardown follows one template:
 6. Explain every change in one line ("Adapted from yesterday's pain score").
 7. Show value before the paywall, with one trial rule for every plan.
 
-**The window is narrowing.** Four small apps launched in 2025–26 each do a slice of this: Repsense, PRISM, FlexPath and RehabFlow. None combines a graded pain scale, effort, real load, a safety screen and therapeutic positioning. PainLess's edge has to be depth and trust; see the [SWOT](swot.md).
+**The window is narrowing.** Four small apps launched in 2025–26 each do a slice of this: Repsense, PRISM, FlexPath and RehabFlow. The two closest were torn down in full ([synthesis §9](competitive-synthesis.md#9-emerging-entrants-compared-repsense-and-prism)):
+- **Repsense** backs load off after a per-set "Pain" tap, but pain is binary, replaces the effort rating and stays local to one lift.
+- **PRISM** swaps knee exercises for gentler variants after pain and difficulty ratings, but never changes load and never says what changed.
+
+None combines a graded pain scale, effort, real load, a 24 h re-check, a safety screen and therapeutic positioning. PainLess's edge has to be that combination, plus depth and trust; see the [SWOT](swot.md).
 
 **Decisions for the team** (detailed in the synthesis, §8): primary user; how involved clinicians are; wellness vs medical-device stance; consumer only or B2B later; which outcome measures to report.
 
@@ -70,16 +76,23 @@ Every teardown follows one template:
    - Official sites, the JuggernautAI help center (36 articles) and the Hinge Health user manual and support pages.
    - Hinge Health's 10-K, 10-Q and IPO prospectus on SEC EDGAR, plus independent reviews.
 3. **Research.** Three research agents worked in parallel from one shared template and the same evidence rules. Each wrote only its own teardown.
-4. **Boundaries.** No accounts, sign-ups or trials were created. No company was contacted. No competitor screenshots or videos were copied; screens are described in words and linked. Requests used a generic user agent.
+4. **Emerging entrants (2026-12-11).** Repsense and PRISM have no screen recordings online. Their teardowns rest on:
+   - App Store screenshots, viewed and described in words;
+   - full version histories;
+   - the developers' own sites, privacy policies and terms;
+   - store reviews.
+
+   Both are rated Low-Medium confidence.
+5. **Boundaries.** No accounts, sign-ups, purchases or trials were created. No company was contacted. No competitor screenshots or videos were copied; screens are described in words and linked. Requests used a generic user agent.
 
 ## Verification (run before every commit)
 
 | Check | Result |
 |---|---|
-| Citation lint: every `[Sn]` defined, every source used, no empty Evidence/Source cells | Pass: 119 sources across 3 teardowns |
-| Diagram render (each Mermaid block rendered in Chromium) | 22 of 22 render |
+| Citation lint: every `[Sn]` defined, every source used, no empty Evidence/Source cells | Pass: 157 sources across 5 teardowns |
+| Diagram render (each Mermaid block rendered in Chromium) | 36 of 36 render |
 | Link check (every section link in the synthesis resolves) | Pass |
-| Independent spot-checks (sources re-fetched and compared) | 9 claims checked: **8 confirmed, 1 corrected** (below) |
+| Independent spot-checks (sources re-fetched and compared) | 15 claims checked: **14 confirmed, 1 corrected** (below) |
 
 | Competitor | Claim | Result |
 |---|---|---|
@@ -92,11 +105,18 @@ Every teardown follows one template:
 | Hinge Health | 3 calibration stretches rated "Easy / Moderate / Hard"; "Too easy / Too hard" feedback "cannot be taken back or undone" | Confirmed in the user manual |
 | Hinge Health | 4.9★ from ~180K ratings | Confirmed on the App Store |
 | Hinge Health | After the last level: restart at Level 1 with 2–5 more reps; resistance from "cans of soup" | **Corrected:** true, but the "cans of soup" quote comes from a separate Hinge tips article. Citation fixed (source S46) |
+| Repsense | Developer site: "Easy / Controlled / Hard / Pain maps to RPE 6 / 7 / 8 / stop" | Confirmed, verbatim |
+| Repsense | Support page: onboarding asks for "available equipment, units, and any injuries"; new lifts need "two clean exposures at moderate effort" | Confirmed, verbatim |
+| Repsense | Set screen buttons read Easy "4+ reps left", Controlled "3 reps left", Hard "2 reps left", and Pain | Confirmed in the App Store screenshot |
+| PRISM | App Store: PRISM Monthly $9.99, PRISM Yearly $79.99; 27 ratings | Confirmed on the App Store |
+| PRISM | Disclaimer: "strictly a wellness support tool"; "automated red flag symptom prompts that notify users when to seek in-person care" | Confirmed, verbatim; the founder is named on PRISM's own site |
+| PRISM | A "Program Adapted / Based on your pain and difficulty feedback" overlay that doesn't say what changed | Confirmed in the App Store screenshot |
 
 ## Limitations
 
 - **No hands-on use.** Screens after a paywall or enrollment gate are known from documentation, not from use.
 - **Captures are dated.** Prehab's recording is from Nov 2024; JuggernautAI's from Sep 2026. Each teardown notes later changes it found.
+- **The emerging-app teardowns show no onboarding screens.** Repsense's and PRISM's store screenshots show only in-app screens, so their onboarding order is inferred; neither publishes its thresholds; PRISM's FAQ answers, preview video and Play screenshots sit on hosts this environment can't reach.
 - **Hinge's US enrollment screens are reconstructed** from the global user manual and US FAQs, because its enrollment site and help center were not reachable from this research environment.
 - **Reviews are under-sampled.** App stores show curated reviews and Reddit could not be fetched, so the negative-review picture is partial.
 - **Revenue and scale estimates conflict** across trackers; the teardowns show each figure with its source rather than picking one.

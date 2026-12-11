@@ -1,5 +1,5 @@
 # PainLess SWOT analysis
-> As of 2026-12 · Built from the three competitor teardowns in [`competitors/`](competitors/), the [synthesis](competitive-synthesis.md), and four emerging apps checked on the App Store on 2026-12-01. PainLess is pre-launch, so its strengths and weaknesses describe what exists today: the concept, the PainLess design system and this research. Anything that depends on facts not in hand is marked **Assumption**. Tags: **[O]** observed, **[R]** reported, **[I]** inferred. `[Sn]` refers to the sources at the end of this file; links point to the teardown section holding the evidence.
+> As of 2026-12 · Built from the five competitor teardowns in [`competitors/`](competitors/) (three majors; Repsense and PRISM added 2026-12-11), the [synthesis](competitive-synthesis.md), and four emerging apps checked on the App Store on 2026-12-01. PainLess is pre-launch, so its strengths and weaknesses describe what exists today: the concept, the PainLess design system and this research. Anything that depends on facts not in hand is marked **Assumption**. Tags: **[O]** observed, **[R]** reported, **[I]** inferred. `[Sn]` refers to the sources at the end of this file; links point to the teardown section holding the evidence.
 
 ## Summary
 
@@ -54,7 +54,7 @@ The window is open but narrowing. PainLess wins on **depth and trust** (a graded
 | # | Threat | Likelihood | Impact | Evidence |
 |---|---|---|---|---|
 | T1 | **Incumbents bolt on pain input.** JuggernautAI already has rehab protocols and a written 3–4/10 rule; Hinge has the Robin flare assistant and 106M activity sessions; [P]rehab launched an AI coach in 2026 | Medium-High | High | [O] [J §3.3](competitors/juggernautai.md#33-pain-flare--regression-handling), [H §3.3](competitors/hinge-health.md#33-pain-flare--regression-handling), [H §3.2](competitors/hinge-health.md#32-autoregulation-loop); [R] [P §3.2](competitors/prehab.md#32-autoregulation-loop) |
-| T2 | **Indie apps converging on the idea.** Repsense, PRISM, FlexPath and RehabFlow each do a slice ([§4](#4-emerging-entrants-watchlist)) | High (already happening) | Medium (all tiny today) | [O] [S3]–[S6] |
+| T2 | **Indie apps converging on the idea.** Repsense, PRISM, FlexPath and RehabFlow each do a slice ([§4](#4-emerging-entrants-watchlist)). The teardowns confirm Repsense backs load off on a per-set Pain tap and PRISM swaps in gentler variants on pain ratings | High (already happening) | Medium (all tiny today; neither combines the parts) | [O] [S3]–[S6]; [Repsense 3.3](competitors/repsense.md#33-pain-flare--regression-handling), [PRISM 3.2](competitors/prism.md#32-autoregulation-loop) |
 | T3 | **A $0 alternative.** Hinge is free to covered members, so covered users have little reason to pay | High | Medium | [O] [H §1](competitors/hinge-health.md#1-snapshot) |
 | T4 | **Safety and liability.** A dosing error or a missed red flag could injure someone and damage trust | Low-Medium | High | [I]; contrast Hinge's screen [H §4.8](competitors/hinge-health.md#48-safety-clinical--compliance) |
 | T5 | **Medical-device rules.** Claims to treat conditions may need clearance; Hinge's global app is CE-marked and Enso is FDA-cleared | Medium | High | [O] [H §4.8](competitors/hinge-health.md#48-safety-clinical--compliance); [I] for PainLess |
@@ -100,17 +100,35 @@ Likelihood and impact are our judgment [I], meant to set priorities, not to fore
 
 **For PainLess:** not a head-on rival for covered users. It is a source of "graduates" who want real strength work, and of clinical patterns worth borrowing: screening, escalation, outcome tracking.
 
+### Repsense (emerging; [full teardown](competitors/repsense.md))
+| Strengths | Weaknesses |
+|---|---|
+| Pain is a button on every set and backs off load: the only app found that does this [O] ([Repsense 3.2](competitors/repsense.md#32-autoregulation-loop)) · Effort buttons anchored to reps in reserve ("4+ / 3 / 2 reps left" = RPE 6 / 7 / 8) [O] · Calibration for new or reintroduced lifts: start light, "two clean exposures", promote [O] ([Repsense 3.4](competitors/repsense.md#34-program-completion--progression)) · Data-triggered and planned deloads; a return ramp after breaks [O] · No account, no data collected, $5.99 once [O] ([Repsense 4.6](competitors/repsense.md#46-monetization--paywall)) | Pain is binary and replaces the effort rating; no intensity, location or 24 h check [O][I] ([Repsense 3.3](competitors/repsense.md#33-pain-flare--regression-handling)) · Pain response is load-only and local to one lift; size and duration unpublished [O][I] · No safety screen or disclaimer despite marketing to returning-injured lifters [O] · Progression bugs fixed only in 1.1.3–1.1.4; contradictory deload copy [O] · Zero ratings; iOS only; no export or sync [O] ([Repsense 5](competitors/repsense.md#5-strengths-weaknesses-openings-for-painless)) |
+| **Opportunities** | **Threats** |
+| Grade the pain input and add a check-in, which needs little engineering on its existing per-set loop [I] · Ship the advertised Android version [O][I] | One-off revenue funds no clinicians, content or marketing [I] · Name clash with an unrelated sales-analytics vendor buries it in search [O] ([Repsense 6](competitors/repsense.md#6-gaps--unknowns)) |
+
+**For PainLess:** the closest *mechanism*. It proves a per-set pain button that changes load is cheap to build. PainLess should copy its reps-in-reserve captions and calibration gate, and beat it with graded pain, regressions beyond load, a 24 h re-check, screening and explanations.
+
+### PRISM: The Knee Pain App (emerging; [full teardown](competitors/prism.md))
+| Strengths | Weaknesses |
+|---|---|
+| The clearest consumer pitch for pain-aware adaptation: pain and difficulty rated after every exercise trigger an automatic "gentler option" [O] ([PRISM 3.2](competitors/prism.md#32-autoregulation-loop)) · Shows weekly pain and effort (RPE) trends back to the user [O] · Value first: 4 free exercises before any account [O] ([PRISM 2.4](competitors/prism.md#24-onboarding-patterns-worth-noting)) · Founder-clinician credibility (a DPT with NBA experience, named by PRISM itself) [O] · Cheap ($79.99/yr) and equipment-free [O] | Knee-only and bodyweight-only; never changes load [O] ([PRISM 4.5](competitors/prism.md#45-autoregulation--personalization-logic)) · "Program Adapted" doesn't say what changed; no thresholds [O] · No flare logic between sessions [I] ([PRISM 3.3](competitors/prism.md#33-pain-flare--regression-handling)) · Eligibility exclusions only in the Terms; policies contradict each other [O] ([PRISM 4.8](competitors/prism.md#48-safety-clinical--compliance)) · Tiny scale: 27 iOS ratings, 500+ Play installs [O] |
+| **Opportunities** | **Threats** |
+| An "Employers" page hints at a B2B channel [O][I] ([PRISM 4.1](competitors/prism.md#41-users--jobs-to-be-done)) · "Functional Programs" could extend beyond the knee [I] | No release since Oct 11 after 24 in seven months [O][I] · Clinician-founder brands such as [P]rehab dwarf its audience [I] |
+
+**For PainLess:** the closest *therapeutic framing*. It proves people will pay for "adapts to your pain", so PainLess should copy its sample-first funnel and trend chart. It beats PRISM by adapting real load, explaining each change, handling flares across sessions, screening in the product, and covering more than one joint.
+
 ## 4. Emerging entrants watchlist
-Checked on the App Store on 2026-12-01. All are small, but together they show the idea is in the air.
+Checked on the App Store on 2026-12-01; Repsense and PRISM torn down in full on 2026-12-11. All are small, but together they show the idea is in the air.
 
 | App | Overlap with PainLess | Scale | Gap versus PainLess | Source |
 |---|---|---|---|---|
-| **Repsense** | Each set is logged Easy / Controlled / Hard / **Pain**; load "backs off the moment something hurts"; deloads are triggered by data; a "gentle return ramp" after a break | $5.99 one-off; version 1.1.4 (Oct 2026); not enough ratings to show | A binary pain flag, not a scale; no 24 h re-check or safety screen; aimed at lifters, not therapy | [O] [S3] |
-| **PRISM: The Knee Pain App** | "Every exercise adjusts automatically based on your pain and difficulty feedback"; created by an NBA physical therapist | Free with in-app purchases; 27 ratings | Knee only; no equipment, so no load progression | [O] [S4] |
+| **Repsense** ([teardown](competitors/repsense.md)) | Each set is logged Easy / Controlled / Hard / **Pain** (stated as RPE 6 / 7 / 8 / stop); load "backs off the moment something hurts"; deloads are triggered by data and planned every 5-week block; a "gentle return ramp" after a break | $5.99 once; no account; version 1.1.4 (Oct 2026); zero ratings | A binary pain flag that replaces the effort rating; back-off local to one lift; no 24 h re-check or safety screen; aimed at lifters, not therapy | [O] [S3] |
+| **PRISM: The Knee Pain App** ([teardown](competitors/prism.md)) | Pain and difficulty rated after every exercise; "too difficult or uncomfortable" triggers a "gentler option"; weekly pain and effort trend chart; red-flag prompts claimed | 4 free exercises, then $9.99/mo or $79.99/yr; 5.0★ from 27 iOS ratings; 500+ Play installs | Knee only; bodyweight only, so no load; adaptation unexplained; no flare logic between sessions | [O] [S4] |
 | **FlexPath** | Rate every exercise for effort (RPE) plus pain or discomfort notes; "your next session is generated from that feedback"; partners with PT clinics | Free with in-app purchases; 5 ratings | A companion to PT care; pain recorded as notes rather than a dosing scale | [O] [S5] |
 | **RehabFlow** | Pain rated 1–10 before and after every session, with a trend chart | Free with in-app purchases and a 7-day trial | Tracks pain but doesn't change the dose ("No AI coaching") | [O] [S6] |
 
-**What it means:** the core idea is easy to copy at a basic level. PainLess's defensibility has to come from depth: a graded pain scale plus effort plus load, the 24 h re-check, flare mode, the safety screen and explained changes, plus content quality, clinical credibility and trust. Being first with the idea is not enough. Worth a full teardown later: Repsense and PRISM [I].
+**What it means:** the core idea is easy to copy at a basic level. PainLess's defensibility has to come from depth: a graded pain scale plus effort plus load, the 24 h re-check, flare mode, the safety screen and explained changes, plus content quality, clinical credibility and trust. Being first with the idea is not enough. Repsense and PRISM are now torn down in full (see the SWOTs in §3 and [synthesis §9](competitive-synthesis.md#9-emerging-entrants-compared-repsense-and-prism)); FlexPath and RehabFlow have only been checked from their listings [I].
 
 ## 5. Inputs needed from the PainLess team
 The internal half of this SWOT rests on assumptions. These answers would firm it up:
