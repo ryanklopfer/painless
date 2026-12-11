@@ -1,0 +1,8 @@
+docs/
+dist/
+.expo/
+coverage/
+package-lock.json
+design/tokens.json
+src/theme/tokens.ts
+.superpowers/

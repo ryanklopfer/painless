@@ -1,6 +1,6 @@
 # PainLess
 
-*Therapeutic exercise that adapts to you.*
+_Therapeutic exercise that adapts to you._
 
 PainLess is an auto-regulating therapeutic strength-training app for iOS and Android. It adjusts what you lift next from how hard the last sets felt **and** how much they hurt, using a pain-monitoring rule as the gate for progression. It's built with Expo (SDK 58) and Expo Router.
 
@@ -12,7 +12,7 @@ npm start
 npm run check
 ```
 
-`npm start` opens the Expo dev server; scan the QR code with Expo Go on your phone. `npm run check` runs the type check, lint, format check and tests that CI runs on every pull request.
+`npm start` opens the Expo dev server; scan the QR code with Expo Go on your phone. `npm run check` runs the type check, lint, format check, design-token drift check and tests. CI runs those on every pull request, plus test coverage, `expo-doctor` and a web export.
 
 ## Working in this repo
 
