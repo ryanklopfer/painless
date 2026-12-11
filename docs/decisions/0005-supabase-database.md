@@ -1,6 +1,6 @@
 # 0005: Supabase with anonymous-first accounts, a local-first phone copy and owner-only access
 
-- **Status:** Accepted, 2026-12-11 (proposed 2026-12-01; the founder approved the spec as written)
+- **Status:** Accepted, 2026-12-11 (proposed 2026-12-01; the founder approved the spec's one-page summary and six product calls as written)
 - **Spec:** [database design](../specs/2026-12-01-database-design.md)
 
 ## Context

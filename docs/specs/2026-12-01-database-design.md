@@ -80,7 +80,7 @@ Not a reason: the founder reading identifiable pain data. v1 has no read path fo
   - **Native Google sign-in doesn't.** `@react-native-google-signin/google-signin` needs a development build. Store builds are EAS builds anyway, so Google gets tested in an EAS preview build.
 - **Cloud sessions can't reach Supabase:**
   - `supabase.com`, `api.supabase.com` and `*.supabase.co` are all blocked (checked 2026-12-01).
-  - So cloud sessions work against a local Supabase only, or CI, and read Supabase's docs from their GitHub source.
+  - Cloud sessions also have no Docker, so no local Supabase stack. They work against plain local Postgres, or CI, and read Supabase's docs from their GitHub source.
   - The founder applies migrations to the hosted projects from their own computer.
 - **Supabase CLI v3** (released 2026-11-02) changed commands and flags. Most tutorials still show v2. Pin the CLI version in CI and in the runbook.
 - **Solo founder:** low running cost, few vendors, nothing that needs on-call.
@@ -101,7 +101,7 @@ Not a reason: the founder reading identifiable pain data. v1 has no read path fo
 | 6 | Migrations | (a) **`supabase/` at the root, CLI migrations, local Postgres in CI, founder deploys** · (b) GitHub Actions deploys on merge · (c) Supabase's GitHub integration deploys | **(a)**, my pick | Keeps production credentials out of GitHub. Move to (b) once schema changes are frequent; Supabase documents it |
 | 7 | Privacy | (a) HIPAA setup now (Team plan plus add-on, about $1k+/month) · (b) **no HIPAA, but build to the consumer health-data laws** | **(b)**, my pick ([§7](#7-privacy-retention-and-deletion)) | HIPAA doesn't reach a consumer app that isn't working for a clinic or insurer, but the FTC's rule and state health-data laws do |
 
-**Product calls I made that the issue didn't ask about** (please check these first):
+**Product calls I made that the issue didn't ask about** (approved as written on 2026-12-11):
 
 1. **Deleting a workout** deletes its exercises, sets and pain scores. The plan changes made from it stay in the plan history ([§3](#3-data-model)).
 2. **Signing in to an existing account on a phone that already has workouts** merges the two histories:
@@ -534,12 +534,12 @@ Numbered F1–F10 here so they aren't confused with GitHub issue numbers. Each i
 | F4 ([#15](https://github.com/ryanklopfer/painless/issues/15)) | `ci(db): add database job` | Pinned CLI, local Postgres, migrations, pgTAP, `db lint`, `db advisors`, types drift check | `.github/` |
 | F5 ([#16](https://github.com/ryanklopfer/painless/issues/16)) | `feat(app): add Supabase client and session storage` | `@supabase/supabase-js`, `expo-secure-store` with the LargeSecureStore adapter, client in `src/data/` | dependencies |
 | F6 ([#17](https://github.com/ryanklopfer/painless/issues/17)) | `feat(app): add local SQLite store and sync` | `expo-sqlite` schema and migrations, outbox, push (batch splitting, consent gating) and pull (`(updated_at, id)` cursor, overlap, 30-day full resync), soft deletes, Jest tests | dependencies |
-| F7 ([#18](https://github.com/ryanklopfer/painless/issues/18)) | `feat(app): add anonymous start and account linking` | Spike native ID-token linking first. Then silent anonymous sign-in, the "Save your progress" sheet (Apple, Google, email code), the existing-account merge, the lost-session path, sign-out. Google needs an EAS development build | dependencies (`expo-apple-authentication`, `@react-native-google-signin/google-signin`); `eas` for the dev build |
-| F8 ([#19](https://github.com/ryanklopfer/painless/issues/19)) | `feat(app): add account deletion and data export` | Confirmation sheet, the RPC call, local wipe, Apple-ID instructions, export through the share sheet | |
+| F7 ([#18](https://github.com/ryanklopfer/painless/issues/18)) | `feat(app): add anonymous start and account linking` | Spike native ID-token linking first. Then silent anonymous sign-in, the consent screen first in onboarding (writes the `consents` row; placeholder copy until F10's text lands), the "Save your progress" sheet (Apple, Google, email code, with both email templates tested), the existing-account merge, the lost-session path, sign-out. Google needs an EAS development build | dependencies (`expo-apple-authentication`, `@react-native-google-signin/google-signin`); `eas` for the dev build |
+| F8 ([#19](https://github.com/ryanklopfer/painless/issues/19)) | `feat(app): add account deletion and data export` | Confirmation sheet, the RPC call, local wipe, Apple-ID instructions, export through the share sheet; withdrawing consent (stops recording, offers export and deletion) | |
 | F9 ([#20](https://github.com/ryanklopfer/painless/issues/20)) | `chore(db): add scheduled cleanup jobs` | `pg_cron`: purge soft-deleted rows after 30 days; delete anonymous accounts 12 months after their latest row change (30 days if they have no rows); nightly report of unusually busy users | retention values |
 | F10 ([#21](https://github.com/ryanklopfer/painless/issues/21)) | `docs(docs): add privacy policy, health-data policy, consent copy and deletion page` | Plain-language consent screen text, policies, a web page for deletion requests, breach runbook. Needs legal review | legal review |
 
-F1 and F2 can run in parallel. F3 and F4 come after F2. F5 and F6 can run in parallel after F3. F7 comes after F5 and F6, and F8 after F7, because deletion starts a fresh anonymous user. F9 comes after F3. F10 can start any time and must be done before launch. The engine job is independent of all of them, because it only sees plain objects.
+F1 and F2 can run in parallel. F4 comes after F2, and F3 after F4: cloud sessions have no Docker, so F3's Supabase-specific checks (proving `delete_my_account()`, `db lint`, `db advisors`, the generated types) run in F4's CI job or on the founder's computer. F5 and F6 can run in parallel after F3. F7 comes after F5 and F6, and F8 after F7, because deletion starts a fresh anonymous user. F9 comes after F3. F10 can start any time and must be done before launch. The engine job is independent of all of them, because it only sees plain objects.
 
 ## Steps only the founder does
 
